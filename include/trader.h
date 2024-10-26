@@ -1,11 +1,12 @@
 #ifndef TRADER_H
 #define TRADER_H
 
+
+#include <memory>  
+#include <vector>  
 #include "stock.h"
 #include "orderFactory.h"
 #include "orderBook.h"
-#include <memory>  
-#include <vector>  
 #include "order.h"
 
 

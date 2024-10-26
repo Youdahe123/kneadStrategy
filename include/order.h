@@ -1,7 +1,7 @@
 #ifndef ORDER_H
 #define ORDER_H
 
-
+#include <string>
 
 
 
@@ -20,7 +20,7 @@ class Order{
     private:
 
 
-        string getOrderType();
+        std::string getOrderType();
         int getTrader_ID();
         double getPrice();
         int getQuantity();
