@@ -1,9 +1,10 @@
 #ifndef LIMITORDER_H
 #define LIMITORDER_H
 #include <string>
+#include "order.h"
 
 
-class LimitOrder{
+class LimitOrder : public Order{
 
 
     private:
