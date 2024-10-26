@@ -2,6 +2,7 @@
 #define ORDERMS_H
 
 #include <vector>
+#include <memory>
 #include "order.h"
 
 
@@ -11,7 +12,7 @@ class OrderMatchingStrategy{
     private:
 
 
-        void matchOrders(vector<shared_ptr<Order>> &a, std::vector<shared_ptr<Order>>&b);
+        void matchOrders(std::vector<std::shared_ptr<Order>> &a, std::vector<std::shared_ptr<Order>>&b);
         // redefine parameters
 
 
