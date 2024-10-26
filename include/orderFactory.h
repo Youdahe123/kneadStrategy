@@ -10,7 +10,7 @@ class OrderFactory {
     public:
 
 
-        std::unique_ptr<Order> createOrder(int, double, int);
+        std::unique_ptr<Order> createOrder(int a, double b, int c);
         
 
 
