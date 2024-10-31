@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  engine:
+    image: engine:latest
+    deploy:
+      replicas: 1
+    secrets:
+      - alpaca_api_key
+      - alpaca_secret_key
+    environment:
+      ALPACA_API_KEY_FILE: /run/secrets/alpaca_api_key
+      ALPACA_SECRET_KEY_FILE: /run/secrets/alpaca_secret_key
+
+secrets:
+  alpaca_api_key:
+    external: true
+  alpaca_secret_key:
+    external: true

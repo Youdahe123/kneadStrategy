@@ -1,14 +1,27 @@
 #include <iostream>
-#include <cstdlib>
+#include <fstream>
+#include <string>
 
-int main(){
+using namespace std;
 
-    const char* alpaca_key = std::getenv("ALPACA_API_KEY");
-    const char* alpaca_secret = std::getenv("ALPACA_SECRET_KEY");
+string read_secret(const std::string& filepath) {
+    ifstream file(filepath);
+    string secret;
+    if (file.is_open()) {
+        getline(file, secret);
+        file.close();
+    } else {
+        cerr << "Unable to open secret file: " << filepath << endl;
+    }
+    return secret;
+}
 
-    
+int main() {
+    string alpaca_key = read_secret("/run/secrets/alpaca_api_key");
+    string alpaca_secret = read_secret("/run/secrets/alpaca_secret_key");
 
+    cout << "ALPACA_API_KEY: " << alpaca_key << endl;
+    cout << "ALPACA_SECRET_KEY: " << alpaca_secret << endl;
 
-
-
+    return 0;
 }
