@@ -3,4 +3,7 @@ project(EngineProject)
 
 set(CMAKE_CXX_STANDARD 17)
 
-add_executable(testing main.cpp) 
+find_package(Boost REQUIRED COMPONENTS system thread) 
+
+add_executable(testing main.cpp)
+target_link_libraries(testing Boost::system Boost::thread) 

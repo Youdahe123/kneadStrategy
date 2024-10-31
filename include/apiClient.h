@@ -3,6 +3,8 @@
 
 #include <boost/beast.hpp>
 #include <boost/asio.hpp>
+#include <string>
+
 
 
 class ApiClient {
