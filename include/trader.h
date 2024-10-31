@@ -8,6 +8,7 @@
 #include "orderFactory.h"
 #include "orderBook.h"
 #include "order.h"
+#include "apiClient.h"
 
 
 
@@ -33,7 +34,11 @@ public:
     std::vector<Stock> stocks;  
     OrderFactory* orderFactory;
     OrderBook* orderBook;
-    std::vector<std::shared_ptr<Order>> orders;  
+    std::vector<std::shared_ptr<Order>> orders;
+    void buy(Stock, int amount);
+    void sell(Stock, int amount);  
+    const std::vector<std::shared_ptr<Order>>& getOrders();  
+
 
 
 
@@ -42,16 +47,11 @@ public:
 private:
 
 
-
-
-
-    void buy(Stock, int amount);
-    void sell(Stock, int amount);
-    void trade(double x, double y, int a, int b); 
+     
     int getID();
-    const std::vector<std::shared_ptr<Order>>& getOrders();  
     void addStock(Stock);
-    std::vector<Stock> getStocks();  
+    std::vector<Stock> getStocks();
+    std::unique_ptr<alpaca::ApiClient> alpacaClient;  
 
 
     
