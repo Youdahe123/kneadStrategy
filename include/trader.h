@@ -25,7 +25,8 @@ class Trader {
 
 public:
 
-
+    // Constructor:
+    Trader(const std::string& api_key, const std::string& api_secret_key);
 
     int id_counter();
     int id;

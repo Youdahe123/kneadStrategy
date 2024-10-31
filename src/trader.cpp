@@ -2,6 +2,17 @@
 
 
 
+Trader::Trader(const std::string& api_key, const std::string& api_secret_key){
+    alpacaClient = std::make_unique<alpaca::ApiClient>(api_key, api_secret_key);
+    id = 0; 
+}
+
+
+int Trader::id_counter(){
+    return ++id; // unique IDs for everyone
+
+}
+
 void Trader::buy(Stock, int amount){
 
 
@@ -14,12 +25,7 @@ void Trader::sell(Stock, int amount){
 
 }
 
-void Trader::trade(double x, double y, int a, int b){
 
-
-
-
-}
 
 int Trader::getID(){
 
