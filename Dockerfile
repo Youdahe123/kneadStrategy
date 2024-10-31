@@ -25,11 +25,13 @@ RUN mkdir build && cd build && \
 CMD ["./build/testing"]
 
 
-
+################################################################################
 
 # workflow:
 
 # docker build -t name_of_container .  (builds initial image for docker)
+
+################################################################################
 
 # docker-compose up  (starts multicontainer environment) 
 #docker-comopose down  (ends the environment) 
@@ -39,4 +41,14 @@ CMD ["./build/testing"]
 # --build: Rebuild images before starting the containers.
 # --remove-orphans: Remove containers for services not defined in the docker-compose.yml.
 
+################################################################################
 
+# docker run --rm engine 
+
+# docker run --rm engine : runs a Docker container from the image named engine.
+
+# docker run : This command starts a new container from a specified image.
+
+# --rm  : This flag tells Docker to automatically remove the container once it stops running. 
+
+# engine in our case is just the name of the container 
