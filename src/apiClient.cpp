@@ -33,7 +33,6 @@ namespace alpaca {
             http::response<http::string_body> res;
             http::read(stream, buffer, res);
 
-            
             stream.socket().shutdown(net::ip::tcp::socket::shutdown_both);
 
             return res;
@@ -45,5 +44,35 @@ namespace alpaca {
     }
 
     http::response<http::string_body> AlpacaClient::sendPostRequest(const std::string& target, const std::string& body) {
+        try {
+            net::io_context ioc;
+            net::ip::tcp::resolver resolver(ioc);
+            boost::beast::tcp_stream stream(ioc);
+
+            auto const results = resolver.resolve(host_, port_);
+            stream.connect(results);
+
+            http::request<http::string_body> req{http::verb::post, target, 11};
+            req.set(http::field::host, host_);
+            req.set(http::field::user_agent, BOOST_BEAST_VERSION_STRING);
+            req.set("APCA-API-KEY-ID", api_key_);
+            req.set("APCA-API-SECRET-KEY", secret_key_);
+            req.body() = body;
+            req.prepare_payload();
+
+            http::write(stream, req);
+
+            boost::beast::flat_buffer buffer;
+            http::response<http::string_body> res;
+            http::read(stream, buffer, res);
+
+            stream.socket().shutdown(net::ip::tcp::socket::shutdown_both);
+
+            return res;
+
+        } catch (const std::exception& e) {
+            std::cerr << "Error in POST request: " << e.what() << std::endl;
+            throw;
+        }
     }
-} 
+}
