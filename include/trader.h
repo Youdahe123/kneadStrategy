@@ -28,11 +28,11 @@ public:
     // Constructor:
     Trader(const std::string& api_key, const std::string& api_secret_key);
 
-    void buy(Stock, int amount);
-    void sell(Stock, int amount);  
+    void buy(const Stock& stock, int amount);
+    void sell(const Stock& stock, int amount);  
 
-    const std::vector<std::shared_ptr<Order>>& getOrders();  
-    std::vector<Stock> getStocks();
+    const std::vector<std::shared_ptr<Order>>& getOrders() const;  
+    std::vector<Stock> getStocks() const;
 
     int id_counter();
 

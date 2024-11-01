@@ -17,17 +17,19 @@ class Stock {
 
         Stock(std::string name = "", double price=0.0);
 
-        std::string stockName;
-        double priceStock;
-
+       
 
 
         void setName(std::string name); // sets name for stock
         void setPrice(double price); // sets price for stock
-        std::string getName(); // returns name of stock
-        double getPrice(); // returns price of stock
+        std::string getName() const; // returns name of stock
+        double getPrice() const; // returns price of stock
 
 
+    private:
+
+        std::string stockName;
+        double priceStock;
 
 
 };

@@ -19,14 +19,14 @@ void Stock::setPrice(double price){
     this->priceStock = price;
 }
 
-std::string Stock::getName(){
+std::string Stock::getName() const{
 
     return stockName;
 
 }
 
 
-double Stock::getPrice(){
+double Stock::getPrice() const{
 
 
     return priceStock;

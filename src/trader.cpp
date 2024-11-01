@@ -13,23 +13,20 @@ int Trader::id_counter(){
 
 }
 
-void Trader::buy(Stock, int amount){
-
+void Trader::buy(const Stock& stock, int amount) {
     std::string target = "/v2/orders";
     std::string body = "{\"symbol\":\"" + stock.getName() + "\", \"qty\":" + std::to_string(amount) + ", \"side\":\"buy\"}";
 
     auto response = alpacaClient->sendPostRequest(target, body);
-    if(response.result() == boost::beast::http::status::ok){
+    if (response.result() == boost::beast::http::status::ok) {
         addStock(stock);
-        std::cout << "Buy order placed successfully for " << response.body() << std::endl;
-
-    }else {
+        std::cout << "Buy order placed successfully for " << stock.getName() << ": " << response.body() << std::endl;
+    } else {
         std::cerr << "Failed to place buy order: " << response.body() << std::endl;
     }
-
 }
 
-void Trader::sell(Stock, int amount){
+void Trader::sell(const Stock& stock, int amount){
 
     std::string target = "/v2/orders"; 
     std::string body = "{\"symbol\":\"" + stock.getName() + "\", \"qty\":" + std::to_string(amount) + ", \"side\":\"sell\"}";
@@ -46,19 +43,20 @@ void Trader::sell(Stock, int amount){
 
 
 
+
 int Trader::getID(){
 
 
     return this->id;
 }
 
-const std::vector<std::shared_ptr<Order>>& Trader::getOrders(){
+const std::vector<std::shared_ptr<Order>>& Trader::getOrders() const{
 
 
    return orders;
 }
 
-void Trader::addStock(Stock){
+void Trader::addStock(const Stock& stock){
 
     stocks.push_back(stock);
 
@@ -67,7 +65,7 @@ void Trader::addStock(Stock){
 
 
 
-std::vector<Stock> TradeR::getStocks(){
+std::vector<Stock> Trader::getStocks() const{
 
     return stocks;
 
