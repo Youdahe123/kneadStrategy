@@ -4,11 +4,14 @@ project(EngineProject)
 set(CMAKE_CXX_STANDARD 17)
 
 
-find_package(Boost REQUIRED COMPONENTS system thread)
+find_package(Boost 1.74 REQUIRED COMPONENTS system thread)
 if (NOT Boost_FOUND)
     message(FATAL_ERROR "Boost libraries not found!")
 endif()
 
+find_package(OpenSSL REQUIRED)
+include_directories(${Boost_INCLUDE_DIRS})
+include_directories(${OPENSSL_INCLUDE_DIR})
 
 include_directories(include)
 
@@ -29,4 +32,4 @@ set(SOURCES
 add_executable(testing ${SOURCES})
 
 
-target_link_libraries(testing Boost::system Boost::thread)
+target_link_libraries(testing ${Boost_LIBRARIES} OpenSSL::SSL OpenSSL::Crypto)

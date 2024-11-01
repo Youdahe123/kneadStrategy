@@ -29,6 +29,7 @@ namespace alpaca {
         std::string api_secret_key_;
         std::string host_;
         std::string port_;
+        net::ssl::context ssl_context_; // allows us to use https since alpaca paper trading is https endpoints only
     };
 }
 

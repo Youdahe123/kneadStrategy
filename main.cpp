@@ -20,6 +20,7 @@ int main() {
     string alpaca_key = read_secret("/run/secrets/alpaca_api_key");
     string alpaca_secret = read_secret("/run/secrets/alpaca_secret_key");
 
+    const std::string base_url = "https://paper-api.alpaca.markets";
     cout << "ALPACA_API_KEY: " << alpaca_key << endl;
     cout << "ALPACA_SECRET_KEY: " << alpaca_secret << endl;
 
