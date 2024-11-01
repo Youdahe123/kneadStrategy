@@ -52,3 +52,10 @@ CMD ["./build/testing"]
 # --rm  : This flag tells Docker to automatically remove the container once it stops running. 
 
 # engine in our case is just the name of the container 
+
+################################################################################
+
+
+# We are using docker secrets, so make sure you deploy in Docker Swarm Mode:
+
+# docker stack deploy -c docker-compose.yml engine
