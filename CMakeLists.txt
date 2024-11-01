@@ -21,12 +21,7 @@ set(SOURCES
     src/apiClient.cpp  
     src/client.cpp
     src/environment.cpp
-    src/limitOrder.cpp 
-    src/marketOrder.cpp 
-    src/orderBook.cpp 
-    src/orderFactory.cpp 
-    src/orderMS.cpp 
-    src/priceTimeOrderMS.cpp 
+    
     
 )
 
