@@ -5,7 +5,9 @@
 #include <boost/asio.hpp>
 #include <string>
 
-
+namespace alpaca {
+    namespace http = boost::beast::http;
+    namespace net = boost::asio;
 
 class ApiClient {
 
@@ -34,7 +36,7 @@ class ApiClient {
 
 
 };
-
+}
 
 
 #endif

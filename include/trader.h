@@ -28,18 +28,20 @@ public:
     // Constructor:
     Trader(const std::string& api_key, const std::string& api_secret_key);
 
-    int id_counter();
-    int id;
-
-    std::string name;
-    std::vector<Stock> stocks;  
-    OrderFactory* orderFactory;
-    OrderBook* orderBook;
-    std::vector<std::shared_ptr<Order>> orders;
     void buy(Stock, int amount);
     void sell(Stock, int amount);  
-    const std::vector<std::shared_ptr<Order>>& getOrders();  
 
+    const std::vector<std::shared_ptr<Order>>& getOrders();  
+    std::vector<Stock> getStocks();
+
+    int id_counter();
+
+    
+    
+    
+    
+    
+    
 
 
 
@@ -48,12 +50,16 @@ public:
 private:
 
 
-     
+    int id;
+    std::string name;
+    std::vector<Stock> stocks;  
+    std::vector<std::shared_ptr<Order>> orders;
     int getID();
-    void addStock(Stock);
-    std::vector<Stock> getStocks();
+    void addStock(const Stock& stock);
+    
     std::unique_ptr<alpaca::ApiClient> alpacaClient;  
-
+    std::unique_ptr<OrderFactory> orderFactory;
+    std::unique_ptr<OrderBook> orderBook;
 
     
 };

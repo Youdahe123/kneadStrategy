@@ -52,10 +52,16 @@ void Order::reduceQuantity(){
 
 
 
-OrderType Order::getOrderType(){
+std::string Order::getOrderTypeString() const{
 
+    if (orderType_ == OrderType::BUY){
+        return "BUY";
 
+    } else if (orderType_ == OrderType::SELL){
+        return "SELL";
+    }
 
+return "UNKNOWN";
 
 }
 

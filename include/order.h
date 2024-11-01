@@ -3,7 +3,10 @@
 
 #include <string>
 
-
+enum class OrderType {
+    BUY, 
+    SELL
+};
 
 class Order{
 
@@ -14,8 +17,8 @@ class Order{
         double price;
         int quantity;
         time_t timestamp;
-        OrderType ordertype;
-
+        OrderType orderType_;
+        std::string getOrderTypeString() const;
 
     private:
 
@@ -26,8 +29,8 @@ class Order{
         int getQuantity();
         time_t getTimestamp();
         void reduceQuantity();
-        OrderType getOrderType();
         void setOrderType();
+        
 
 
 

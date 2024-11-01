@@ -15,12 +15,15 @@ class Stock {
 
     public:
 
+        Stock(std::string name = "", double price=0.0){
+            stockName = name;
+            priceStock = price;
+        }
+
         std::string stockName;
         double priceStock;
 
 
-
-    private:
 
         void setName(std::string name); // sets name for stock
         void setPrice(double price); // sets price for stock
