@@ -1,7 +1,7 @@
 #include "stock.h"
 
 
-Stock::Stock(std::string name = "", double price=0.0){
+Stock::Stock(std::string name, double price){
     this->stockName = name;
     this->priceStock = price;
 }

@@ -1,4 +1,4 @@
-#include "include/apiClient.h"
+#include "../include/apiClient.h"
 #include <boost/beast/core.hpp>
 #include <boost/beast/http.hpp>
 #include <boost/beast/version.hpp>
@@ -9,10 +9,10 @@ namespace alpaca {
     namespace http = boost::beast::http;
     namespace net = boost::asio;
 
-    AlpacaClient::AlpacaClient(const std::string& api_key, const std::string& secret_key)
-        : api_key_(api_key), secret_key_(secret_key), host_("paper-api.alpaca.markets"), port_("443") {}
+    ApiClient::ApiClient(const std::string& api_key, const std::string& secret_key)
+        : api_key_(api_key), api_secret_key_(secret_key), host_("paper-api.alpaca.markets"), port_("443") {}
 
-    http::response<http::string_body> AlpacaClient::sendGetRequest(const std::string& target) {
+    http::response<http::string_body> ApiClient::sendGetRequest(const std::string& target) {
         try {
             net::io_context ioc;
             net::ip::tcp::resolver resolver(ioc);
@@ -25,7 +25,7 @@ namespace alpaca {
             req.set(http::field::host, host_);
             req.set(http::field::user_agent, BOOST_BEAST_VERSION_STRING);
             req.set("APCA-API-KEY-ID", api_key_);
-            req.set("APCA-API-SECRET-KEY", secret_key_);
+            req.set("APCA-API-SECRET-KEY", api_secret_key_);
 
             http::write(stream, req);
 
@@ -43,7 +43,7 @@ namespace alpaca {
         }
     }
 
-    http::response<http::string_body> AlpacaClient::sendPostRequest(const std::string& target, const std::string& body) {
+    http::response<http::string_body> ApiClient::sendPostRequest(const std::string& target, const std::string& body) {
         try {
             net::io_context ioc;
             net::ip::tcp::resolver resolver(ioc);
@@ -56,7 +56,7 @@ namespace alpaca {
             req.set(http::field::host, host_);
             req.set(http::field::user_agent, BOOST_BEAST_VERSION_STRING);
             req.set("APCA-API-KEY-ID", api_key_);
-            req.set("APCA-API-SECRET-KEY", secret_key_);
+            req.set("APCA-API-SECRET-KEY", api_secret_key_);
             req.body() = body;
             req.prepare_payload();
 

@@ -22,22 +22,24 @@ double Order::getPrice(){
 
 
 
-    // get price
+    return 0.0;
 }
 
 
 int Order::getQuantity(){
 
 
-
+    return 0;
 
 }
 
 
 time_t Order::getTimestamp(){
 
+    return time_t();
 
 
+    
 
 }
 
