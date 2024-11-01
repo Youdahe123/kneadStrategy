@@ -1,7 +1,10 @@
 #include "stock.h"
 
 
-
+Stock::Stock(std::string name = "", double price=0.0){
+    this->stockName = name;
+    this->priceStock = price;
+}
 
 void Stock::setName(std::string name){
 
@@ -18,7 +21,7 @@ void Stock::setPrice(double price){
 
 std::string Stock::getName(){
 
-    return this->stockName;
+    return stockName;
 
 }
 
@@ -26,6 +29,6 @@ std::string Stock::getName(){
 double Stock::getPrice(){
 
 
-    return this->priceStock;
+    return priceStock;
 
 }

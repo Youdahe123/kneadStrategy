@@ -15,10 +15,7 @@ class Stock {
 
     public:
 
-        Stock(std::string name = "", double price=0.0){
-            stockName = name;
-            priceStock = price;
-        }
+        Stock(std::string name = "", double price=0.0);
 
         std::string stockName;
         double priceStock;
