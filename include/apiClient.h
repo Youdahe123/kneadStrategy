@@ -4,6 +4,7 @@
 #include <boost/beast.hpp>
 #include <boost/asio.hpp>
 #include <boost/asio/ssl/context.hpp>
+#include <boost/beast/core/detail/base64.hpp>
 #include <string>
 
 namespace alpaca {
@@ -20,7 +21,6 @@ namespace alpaca {
         ApiClient(const std::string& api_key, const std::string& api_secret_key);
 
         
-
 
         http::response<http::string_body> sendGetRequest(const std::string& target);
         http::response<http::string_body> sendPostRequest(const std::string& target, const std::string& body);

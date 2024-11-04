@@ -37,6 +37,8 @@ namespace alpaca {
             http::request<http::string_body> req{http::verb::get, target, 11};
             req.set(http::field::host, host_);
             req.set(http::field::user_agent, BOOST_BEAST_VERSION_STRING);
+
+            // Add Alpaca API Key and Secret headers
             req.set("APCA-API-KEY-ID", api_key_);
             req.set("APCA-API-SECRET-KEY", api_secret_key_);
 
@@ -46,7 +48,10 @@ namespace alpaca {
             http::response<http::string_body> res;
             http::read(stream, buffer, res);
 
-            stream.shutdown();
+            if (stream.next_layer().is_open()) {
+                stream.shutdown();
+                stream.next_layer().close();
+            }
 
             return res;
 
@@ -76,6 +81,7 @@ namespace alpaca {
             req.set(http::field::user_agent, BOOST_BEAST_VERSION_STRING);
             req.set("APCA-API-KEY-ID", api_key_);
             req.set("APCA-API-SECRET-KEY", api_secret_key_);
+            req.set(http::field::content_type, "application/json");
             req.body() = body;
             req.prepare_payload();
 
@@ -85,7 +91,10 @@ namespace alpaca {
             http::response<http::string_body> res;
             http::read(stream, buffer, res);
 
-            stream.shutdown();
+            if (stream.next_layer().is_open()) {
+                stream.shutdown();
+                stream.next_layer().close();
+            }
 
             return res;
 
