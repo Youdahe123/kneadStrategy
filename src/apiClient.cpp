@@ -15,8 +15,36 @@ namespace alpaca {
 
     ApiClient::ApiClient(const std::string& api_key, const std::string& secret_key)
         : api_key_(api_key), api_secret_key_(secret_key), host_("paper-api.alpaca.markets"), port_("443"), ssl_context_(net::ssl::context::tlsv12_client) {
-        ssl_context_.set_verify_mode(net::ssl::verify_none);
+        
+        
+        
+        
+        ssl_context_.set_verify_mode(net::ssl::verify_peer);
         ssl_context_.set_default_verify_paths();
+
+        
+    
+
+    }
+
+    bool ApiClient::authenticate(const std::string& target ){
+        try{
+
+           auto response =  sendGetRequest(target);
+           if (response.result() == boost::beast::http::status::ok){
+            std::cout << "Successfully authenticated user" << std::endl;
+            return true;
+           } else {
+            std::cerr << "Failed to authenticate user" << std::endl;
+            return false;
+           }
+        } catch (const std::exception& e){
+            std::cerr << e.what() << endl;
+            std::cerr << "Error running try block for authentication" << std::endl;
+            // Comprehensive error handling BABOOM
+
+        }
+        
     }
 
     http::response<http::string_body> ApiClient::sendGetRequest(const std::string& target) {
@@ -32,7 +60,12 @@ namespace alpaca {
             auto const results = resolver.resolve(host_, port_);
             net::connect(stream.next_layer(), results.begin(), results.end());
 
-            stream.handshake(ssl::stream_base::client);
+            try {
+                stream.handshake(ssl::stream_base::client);
+
+            } catch (const std::exception& e){
+                std::cerr << e.what() << "Failed handshake" << std::endl;
+            }
 
             http::request<http::string_body> req{http::verb::get, target, 11};
             req.set(http::field::host, host_);

@@ -21,6 +21,7 @@ namespace alpaca {
         ApiClient(const std::string& api_key, const std::string& api_secret_key);
 
         
+        bool authenticate(const std::string& target = "/v2/account" );
 
         http::response<http::string_body> sendGetRequest(const std::string& target);
         http::response<http::string_body> sendPostRequest(const std::string& target, const std::string& body);

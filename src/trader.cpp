@@ -1,9 +1,10 @@
 #include "trader.h"
-
+#include "apiClient.h"
 
 
 Trader::Trader(const std::string& api_key, const std::string& api_secret_key){
     alpacaClient = std::make_unique<alpaca::ApiClient>(api_key, api_secret_key);
+    authenticate();
     id = 0; 
 }
 
