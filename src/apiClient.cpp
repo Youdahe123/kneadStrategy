@@ -4,6 +4,7 @@
 #include <boost/beast/version.hpp>
 #include <boost/beast/ssl.hpp>
 #include <boost/asio/connect.hpp>
+#include <boost/asio/ssl/context.hpp>
 #include <boost/asio/ssl.hpp>
 #include <iostream>
 
@@ -13,15 +14,15 @@ namespace alpaca {
     namespace ssl = boost::asio::ssl;
 
     ApiClient::ApiClient(const std::string& api_key, const std::string& secret_key)
-        : api_key_(api_key), api_secret_key_(secret_key), host_("paper-api.alpaca.markets"), port_("443"), ssl_ctx_(ssl::context::tlsv12_client) {
-        ssl_ctx_.set_verify_mode(ssl::verify_peer);
-        ssl_ctx_.set_default_verify_paths();
+        : api_key_(api_key), api_secret_key_(secret_key), host_("paper-api.alpaca.markets"), port_("443"), ssl_context_(net::ssl::context::tlsv12_client) {
+        ssl_context_.set_verify_mode(net::ssl::verify_none);
+        ssl_context_.set_default_verify_paths();
     }
 
     http::response<http::string_body> ApiClient::sendGetRequest(const std::string& target) {
         try {
             net::io_context ioc;
-            ssl::stream<net::ip::tcp::socket> stream(ioc, ssl_ctx_);
+            ssl::stream<net::ip::tcp::socket> stream(ioc, ssl_context_);
 
             if (!SSL_set_tlsext_host_name(stream.native_handle(), host_.c_str())) {
                 throw std::runtime_error("Failed to set SNI hostname");
@@ -58,7 +59,7 @@ namespace alpaca {
     http::response<http::string_body> ApiClient::sendPostRequest(const std::string& target, const std::string& body) {
         try {
             net::io_context ioc;
-            ssl::stream<net::ip::tcp::socket> stream(ioc, ssl_ctx_);
+            ssl::stream<net::ip::tcp::socket> stream(ioc, ssl_context_);
 
             if (!SSL_set_tlsext_host_name(stream.native_handle(), host_.c_str())) {
                 throw std::runtime_error("Failed to set SNI hostname");

@@ -3,6 +3,7 @@
 
 #include <boost/beast.hpp>
 #include <boost/asio.hpp>
+#include <boost/asio/ssl/context.hpp>
 #include <string>
 
 namespace alpaca {
