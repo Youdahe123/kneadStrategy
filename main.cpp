@@ -1,7 +1,11 @@
 #include <iostream>
 #include <fstream>
 #include <string>
+#include <chrono>
+#include <thread>
 #include "include/trader.h"
+
+
 using namespace std;
 
 string read_secret(const std::string& filepath) {
@@ -38,6 +42,17 @@ int main() {
         int buy_amount = 1;
         cout << "Placing a test buy order for the Alpaca paper trading API: " << test_stock.getName() << endl;
         phillip.buy(test_stock, buy_amount);
+        
+
+        // we get a "wash trade detected" error which truncates stream and shuts down websocket if sell orders are too close to buy orders
+        // Since c++ is super low latency our sell orders are happening within milliseconds of buy orders so for testing purposes only introduce 
+        // Chrono library to delay sell orders
+
+
+        // use time delay on this thread
+
+        this_thread::sleep_for(chrono::seconds(20));
+
 
         int sell_amount = 1;
         cout << "Placing a test sell order for the Alpaca paper trading API: " << test_stock.getName() << endl;

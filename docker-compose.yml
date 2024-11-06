@@ -17,10 +17,8 @@ services:
         max-size: "1m"   
         max-file: "3"
 
-
 secrets:
   alpaca_api_key:
     external: true
   alpaca_secret_key:
     external: true
-

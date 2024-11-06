@@ -36,7 +36,8 @@ void Trader::buy(const Stock& stock, int amount) {
 void Trader::sell(const Stock& stock, int amount){
 
     std::string target = "/v2/orders"; 
-    std::string body = "{\"symbol\":\"" + stock.getName() + "\", \"qty\":" + std::to_string(amount) + ", \"side\":\"sell\"}";
+    std::string body = "{\"symbol\":\"" + stock.getName() + "\", \"qty\":" + std::to_string(amount) + 
+                       ", \"side\":\"sell\", \"type\":\"market\", \"time_in_force\":\"day\"}";
 
     
     auto response = alpacaClient->sendPostRequest(target, body);
