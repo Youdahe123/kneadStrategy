@@ -2,21 +2,11 @@
 
 
 
-std::vector<std::shared_ptr<Order>> OrderBook::book(){
+        std::string OrderBook::orderResponse(std::string status, unsigned int limit, time_t after, time_t until, std::string direction, bool nested, std::string tickers, std::string side){
+            
 
 
 
 
-}
+        }
 
-
-
-
-
-
-OrderMatchingStrategy* OrderBook::strategy(){
-
-
-
-    
-}

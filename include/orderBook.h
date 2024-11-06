@@ -15,8 +15,7 @@ class OrderBook {
 
     public:
 
-        std::vector<std::shared_ptr<Order>> book;
-        OrderMatchingStrategy* strategy;
+        std::string orderResponse(std::string status, unsigned int limit, time_t after, time_t until, std::string direction, bool nested, std::string tickers, std::string side);
 
 
     private:
