@@ -59,9 +59,7 @@ int main() {
         phillip.sell(test_stock, sell_amount);
 
         cout << "Stocks in phillip's portfolio are: " << endl;
-        for (auto& stock : phillip.getStocks()){
-            cout << stock.getName() << endl;
-        }
+        phillip.getStocks();
 
     } catch (const exception &e){
         cerr << e.what() << endl;
