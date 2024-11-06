@@ -4,6 +4,7 @@
 
 #include <memory>  
 #include <vector>  
+#include <map>
 #include "stock.h"
 #include "orderFactory.h"
 #include "orderBook.h"
@@ -32,7 +33,7 @@ public:
     void sell(const Stock& stock, int amount);  
 
     const std::vector<std::shared_ptr<Order>>& getOrders() const;  
-    std::vector<Stock> getStocks() const;
+    std::map<std::string, int> getStocks() const;
 
     int id_counter();
 
@@ -52,10 +53,10 @@ private:
 
     int id;
     std::string name;
-    std::vector<Stock> stocks;  
+    std::map<std::string, int> stocks;
     std::vector<std::shared_ptr<Order>> orders;
     int getID();
-    void addStock(const Stock& stock);
+    void addStock(const Stock& stock, int amount);
     
     std::unique_ptr<alpaca::ApiClient> alpacaClient;  
     std::unique_ptr<OrderFactory> orderFactory;
