@@ -26,7 +26,7 @@ void Trader::buy(const Stock& stock, int amount) {
 
     auto response = alpacaClient->sendPostRequest(target, body);
     if (response.result() == boost::beast::http::status::ok) {
-        addStock(stock);
+        addStock(stock, amount);
         std::cout << "Buy order placed successfully for " << stock.getName() << ": " << response.body() << std::endl;
     } else {
         std::cerr << "Failed to place buy order: " << response.body() << std::endl;
@@ -64,18 +64,23 @@ const std::vector<std::shared_ptr<Order>>& Trader::getOrders() const{
    return orders;
 }
 
-void Trader::addStock(const Stock& stock){
+void Trader::addStock(const Stock& stock, int amount){
 
-    stocks.push_back(stock);
+    stocks[stock.getName()] += amount;
 
 
 }
 
 
 
-std::vector<Stock> Trader::getStocks() const{
+std::map<std::string, int> Trader::getStocks() const{
+
+    for (const auto& ticker : stocks){
+        std::cout << ticker.first << ": " << ticker.second << std::endl;
+    }
 
     return stocks;
+    
 
     
 }
