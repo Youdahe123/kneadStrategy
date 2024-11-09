@@ -18,10 +18,10 @@ namespace alpaca {
     public:
 
 
-        ApiClient(const std::string& api_key, const std::string& api_secret_key);
+        ApiClient(const std::string& api_key, const std::string& api_secret_key, const std::string& host);
 
-        
-        bool authenticate(const std::string& target = "/v2/account" );
+        std::string createAuthHeader() const;
+        bool authenticate(const std::string& target = "/v1/accounts" );
 
         http::response<http::string_body> sendGetRequest(const std::string& target);
         http::response<http::string_body> sendPostRequest(const std::string& target, const std::string& body);

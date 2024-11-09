@@ -49,6 +49,8 @@
         "__node_handle": "cpp",
         "charconv": "cpp",
         "optional": "cpp",
-        "unordered_map": "cpp"
+        "unordered_map": "cpp",
+        "__tree": "cpp",
+        "map": "cpp"
     }
 }

@@ -31,6 +31,16 @@ public:
 
     void buy(const Stock& stock, int amount);
     void sell(const Stock& stock, int amount);  
+    void assets();
+    void getAllAccounts();
+    void getAccountByID(std::string AccountID);
+    void closeAccount(std::string AccountID);
+    void getAccountTradingDetails(std::string AccountID);
+
+
+
+
+
 
     const std::vector<std::shared_ptr<Order>>& getOrders() const;  
     std::map<std::string, int> getStocks() const;

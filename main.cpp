@@ -4,6 +4,8 @@
 #include <chrono>
 #include <thread>
 #include "include/trader.h"
+#include "include/authorization.h"
+#include "include/marketData.h"
 
 
 using namespace std;
@@ -28,20 +30,20 @@ int main() {
 
         cout << "error checkpoint 1" << endl;
         Trader phillip(alpaca_key, alpaca_secret);
+        marketStock example(alpaca_key, alpaca_secret);
+
+        
+        
         
         cout << "error checkpoint 2" << endl;
 
 
-        Stock test_stock;
-        cout << "stock created" << endl;
-        test_stock.setName("AAPL");
-        cout << "stock name set" << endl;
-        test_stock.setPrice(150.0);
-        cout << "stock price set" << endl;
+        
 
-        int buy_amount = 1;
-        cout << "Placing a test buy order for the Alpaca paper trading API: " << test_stock.getName() << endl;
-        phillip.buy(test_stock, buy_amount);
+
+        
+
+       
         
 
         // we get a "wash trade detected" error which truncates stream and shuts down websocket if sell orders are too close to buy orders
@@ -54,12 +56,7 @@ int main() {
         this_thread::sleep_for(chrono::seconds(20));
 
 
-        int sell_amount = 1;
-        cout << "Placing a test sell order for the Alpaca paper trading API: " << test_stock.getName() << endl;
-        phillip.sell(test_stock, sell_amount);
-
-        cout << "Stocks in phillip's portfolio are: " << endl;
-        phillip.getStocks();
+       
 
     } catch (const exception &e){
         cerr << e.what() << endl;

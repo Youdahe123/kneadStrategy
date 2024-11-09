@@ -22,8 +22,8 @@ set(SOURCES
     src/stock.cpp
     src/order.cpp      
     src/apiClient.cpp  
-    src/client.cpp
-    src/environment.cpp
+    src/marketData.cpp
+    
     
     
     
