@@ -7,6 +7,7 @@
 #include "include/authorization.h"
 #include "include/marketData.h"
 #include "include/calendar.h"
+#include "include/assets.h"
 
 using namespace std;
 
@@ -47,10 +48,15 @@ int main() {
         cout << "calendar" << endl;
 
         retrieveMarketCalendar(alpaca_key_broker, alpaca_secret_broker, "2022-01-01", "2022-01-28", "trading");
-
-
         
 
+        cout << "assets retrieval: " << endl;
+
+        //retrieveAllAssets(alpaca_key_broker, alpaca_secret_broker, {"ptp_no_exception", "ipo"});
+        
+        //retrieveAssetsIdSymbol(alpaca_key_broker, alpaca_secret_broker, "AAPL");
+        
+        retrieveEntryRequirementsAssets(alpaca_key_broker, alpaca_secret_broker, {"AAPL", "AMZN", "SPY"});
 
 
        

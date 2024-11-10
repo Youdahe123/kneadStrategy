@@ -24,6 +24,7 @@ set(SOURCES
     src/apiClient.cpp  
     src/marketData.cpp
     src/calendar.cpp
+    src/assets.cpp
     
     
     
