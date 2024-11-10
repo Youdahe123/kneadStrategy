@@ -46,8 +46,8 @@ int main() {
 
         cout << "calendar" << endl;
 
-        retrieveMarketCalendar(alpaca_key_broker, alpaca_secret_broker);
-        
+        retrieveMarketCalendar(alpaca_key_broker, alpaca_secret_broker, "2022-01-01", "2022-01-28", "trading");
+
 
         
 
