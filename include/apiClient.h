@@ -18,7 +18,7 @@ namespace alpaca {
     public:
 
 
-        ApiClient(const std::string& api_key, const std::string& api_secret_key, const std::string& host);
+        ApiClient(const std::string& api_key, const std::string& api_secret_key, const std::string& host, const bool& base64_);
 
         std::string createAuthHeader() const;
         bool authenticate(const std::string& target = "/v1/accounts" );
@@ -32,6 +32,7 @@ namespace alpaca {
         std::string host_;
         std::string port_;
         net::ssl::context ssl_context_; // allows us to use https since alpaca paper trading is https endpoints only
+        const bool& base64;
     };
 }
 

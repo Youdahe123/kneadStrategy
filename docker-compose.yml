@@ -11,8 +11,10 @@ services:
       - alpaca_api_key_trader
       - alpaca_secret_key_trader
     environment:
-      ALPACA_API_KEY_FILE: /run/secrets/alpaca_api_key
-      ALPACA_SECRET_KEY_FILE: /run/secrets/alpaca_secret_key
+      ALPACA_API_KEY_BROKER_FILE: /run/secrets/alpaca_api_key_broker
+      ALPACA_SECRET_KEY_BROKER_FILE: /run/secrets/alpaca_secret_key_broker
+      ALPACA_API_KEY_TRADER_FILE: /run/secrets/alpaca_api_key_trader
+      ALPACA_SECRET_KEY_TRADER_FILE: /run/secrets/alpaca_secret_key_trader
     logging:
       driver: "json-file"
       options:
@@ -20,7 +22,11 @@ services:
         max-file: "3"
 
 secrets:
-  alpaca_api_key:
+  alpaca_api_key_broker:
     external: true
-  alpaca_secret_key:
+  alpaca_secret_key_broker:
+    external: true
+  alpaca_api_key_trader:
+    external: true
+  alpaca_secret_key_trader:
     external: true

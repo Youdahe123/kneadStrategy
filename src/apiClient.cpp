@@ -13,7 +13,6 @@ namespace alpaca {
     namespace net = boost::asio;
     namespace ssl = boost::asio::ssl;
 
-    // Function to encode a string to Base64
     std::string base64_encode(const std::string& str) {
         static const char* base64_chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
         std::string result;
@@ -31,17 +30,19 @@ namespace alpaca {
         return result;
     }
 
-    ApiClient::ApiClient(const std::string& api_key, const std::string& secret_key, const std::string& host)
-        : api_key_(api_key), api_secret_key_(secret_key), host_(host), port_("443"), ssl_context_(net::ssl::context::sslv23_client) {
+    ApiClient::ApiClient(const std::string& api_key, const std::string& secret_key, const std::string& host, const bool& base64_)
+        : api_key_(api_key), api_secret_key_(secret_key), base64(base64_), host_(host), port_("443"), ssl_context_(net::ssl::context::sslv23_client) {
         
         ssl_context_.set_verify_mode(net::ssl::verify_none);
         ssl_context_.set_default_verify_paths();
     }
 
-    // Helper function to set the Authorization header with Base64 encoding
+    
     std::string ApiClient::createAuthHeader() const {
+        
         std::string credentials = api_key_ + ":" + api_secret_key_;
         return "Basic " + base64_encode(credentials);
+        
     }
 
     bool ApiClient::authenticate(const std::string& target) {
@@ -95,7 +96,13 @@ namespace alpaca {
             http::request<http::string_body> req{http::verb::get, target, 11};
             req.set(http::field::host, host_);
             req.set(http::field::user_agent, BOOST_BEAST_VERSION_STRING);
-            req.set(http::field::authorization, createAuthHeader());
+            if (base64){
+                req.set(http::field::authorization, createAuthHeader());
+            } else {
+                req.set("APCA-API-KEY-ID", api_key_);
+                req.set("APCA-API-SECRET-KEY", api_secret_key_);
+            }
+            
             std::cout << "Request prepared for GET request to: " << target << std::endl;
 
             try {
@@ -176,7 +183,12 @@ namespace alpaca {
             http::request<http::string_body> req{http::verb::post, target, 11};
             req.set(http::field::host, host_);
             req.set(http::field::user_agent, BOOST_BEAST_VERSION_STRING);
-            req.set(http::field::authorization, createAuthHeader());
+            if (base64){
+                req.set(http::field::authorization, createAuthHeader());
+            } else {
+                req.set("APCA-API-KEY-ID", api_key_);
+                req.set("APCA-API-SECRET-KEY", api_secret_key_);
+            }
             req.set(http::field::content_type, "application/json");
             req.body() = body;
             req.prepare_payload();

@@ -23,6 +23,7 @@ set(SOURCES
     src/order.cpp      
     src/apiClient.cpp  
     src/marketData.cpp
+    src/calendar.cpp
     
     
     

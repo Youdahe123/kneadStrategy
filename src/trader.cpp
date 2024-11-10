@@ -3,7 +3,7 @@
 
 
 Trader::Trader(const std::string& api_key, const std::string& api_secret_key){
-    alpacaClient = std::make_unique<alpaca::ApiClient>(api_key, api_secret_key, "broker-api.sandbox.alpaca.markets");
+    alpacaClient = std::make_unique<alpaca::ApiClient>(api_key, api_secret_key, "broker-api.sandbox.alpaca.markets", true);
     
     // authenticate before using api:
 

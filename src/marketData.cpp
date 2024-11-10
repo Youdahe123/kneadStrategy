@@ -4,7 +4,7 @@
 
 marketStock::marketStock(const std::string& api_key, const std::string& api_secret_key){
 
-    alpacaClient = std::make_unique<alpaca::ApiClient>(api_key, api_secret_key, "data.alpaca.markets");
+    alpacaClient = std::make_unique<alpaca::ApiClient>(api_key, api_secret_key, "data.alpaca.markets", false);
     
     // authenticate before using api:
 
@@ -19,10 +19,11 @@ void marketStock::historicalAuctions(const std::vector<std::string>& symbols, co
     // one symbol: AAPL
     // three: AAPL%2C%20GOOG%2C%20TSLA& 
 
-    std::string final_symbol_name = symbols.at(0);
+    std::string final_symbol_name = "symbols=";
+    final_symbol_name += symbols.at(0);
     if (symbols.size() > 1){
         for (int i = 1; i < symbols.size(); ++i){
-            std::string new_symbol = "%2C20" + symbols.at(i);
+            std::string new_symbol = "%2C" + symbols.at(i);
             final_symbol_name += new_symbol;
             
         }

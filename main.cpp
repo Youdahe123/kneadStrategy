@@ -6,7 +6,7 @@
 #include "include/trader.h"
 #include "include/authorization.h"
 #include "include/marketData.h"
-
+#include "include/calendar.h"
 
 using namespace std;
 
@@ -25,23 +25,33 @@ string read_secret(const std::string& filepath) {
 int main() {
     try {
 
-         string alpaca_key = read_secret("/run/secrets/alpaca_api_key");
-        string alpaca_secret = read_secret("/run/secrets/alpaca_secret_key");
+        string alpaca_key_broker = read_secret("/run/secrets/alpaca_api_key_broker");
+        string alpaca_secret_broker = read_secret("/run/secrets/alpaca_secret_key_broker");
+        string alpaca_key_trader = read_secret("/run/secrets/alpaca_api_key_trader");
+        string alpaca_secret_trader = read_secret("/run/secrets/alpaca_secret_key_trader");
 
         cout << "error checkpoint 1" << endl;
-        Trader phillip(alpaca_key, alpaca_secret);
-        marketStock example(alpaca_key, alpaca_secret);
+        Trader phillip(alpaca_key_broker, alpaca_secret_broker);
 
         
         
         
         cout << "error checkpoint 2" << endl;
+        marketStock example(alpaca_key_trader, alpaca_secret_trader);
 
+        cout << "error checkpoint 3" << endl;
+        vector<string> exampleSymbols = {"AAPL", "GOOG", "TSLA", "AMZN"};
+        example.historicalAuctions(exampleSymbols, "2024-11-05", "2024-11-07", "10", "asc");
+
+
+        cout << "calendar" << endl;
+
+        retrieveMarketCalendar(alpaca_key_broker, alpaca_secret_broker);
+        
 
         
 
 
-        
 
        
         
