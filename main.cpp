@@ -4,10 +4,11 @@
 #include <chrono>
 #include <thread>
 #include "include/trader.h"
-#include "include/authorization.h"
 #include "include/marketData.h"
 #include "include/calendar.h"
 #include "include/assets.h"
+#include "include/clock.h"
+#include "include/account.h"
 
 using namespace std;
 
@@ -32,42 +33,52 @@ int main() {
         string alpaca_secret_trader = read_secret("/run/secrets/alpaca_secret_key_trader");
 
         cout << "error checkpoint 1" << endl;
-        Trader phillip(alpaca_key_broker, alpaca_secret_broker);
+        // Trader phillip(alpaca_key_broker, alpaca_secret_broker);
 
+        // phillip.listOpenPositionsAccount("bef94636-8ca5-445f-a538-1991d81f2afe");
         
         
+        // cout << "error checkpoint 2" << endl;
+        // marketStock example(alpaca_key_trader, alpaca_secret_trader);
+
+        // cout << "error checkpoint 3" << endl;
+        // vector<string> exampleSymbols = {"AAPL", "GOOG"};
+        // example.historicalAuctions(exampleSymbols, "2024-11-05", "2024-11-07", "10", "asc");
+
+
+       // cout << "calendar" << endl;
+
+       // retrieveMarketCalendar(alpaca_key_broker, alpaca_secret_broker, "2022-01-01", "2022-01-28", "trading");
         
-        cout << "error checkpoint 2" << endl;
-        marketStock example(alpaca_key_trader, alpaca_secret_trader);
 
-        cout << "error checkpoint 3" << endl;
-        vector<string> exampleSymbols = {"AAPL", "GOOG", "TSLA", "AMZN"};
-        example.historicalAuctions(exampleSymbols, "2024-11-05", "2024-11-07", "10", "asc");
+       // cout << "assets retrieval: " << endl;
 
-
-        cout << "calendar" << endl;
-
-        retrieveMarketCalendar(alpaca_key_broker, alpaca_secret_broker, "2022-01-01", "2022-01-28", "trading");
+       // retrieveAllAssets(alpaca_key_broker, alpaca_secret_broker, {"ptp_no_exception", "ipo"});
         
-
-        cout << "assets retrieval: " << endl;
-
-        //retrieveAllAssets(alpaca_key_broker, alpaca_secret_broker, {"ptp_no_exception", "ipo"});
+       // retrieveAssetsIdSymbol(alpaca_key_broker, alpaca_secret_broker, "AAPL");
         
-        //retrieveAssetsIdSymbol(alpaca_key_broker, alpaca_secret_broker, "AAPL");
-        
-        retrieveEntryRequirementsAssets(alpaca_key_broker, alpaca_secret_broker, {"AAPL", "AMZN", "SPY"});
+       // retrieveEntryRequirementsAssets(alpaca_key_broker, alpaca_secret_broker, {"AAPL", "AMZN", "SPY"});
 
 
        
+       // cout << "testing clock: " << endl;
+
+       // getMarketClockInfo(alpaca_key_broker, alpaca_secret_broker);
         
 
         // we get a "wash trade detected" error which truncates stream and shuts down websocket if sell orders are too close to buy orders
         // Since c++ is super low latency our sell orders are happening within milliseconds of buy orders so for testing purposes only introduce 
         // Chrono library to delay sell orders
 
+        // cout << "Open Account Positions" << endl;
+
+        
 
         // use time delay on this thread
+
+
+
+        getAllAccounts(alpaca_key_broker, alpaca_secret_broker);
 
         this_thread::sleep_for(chrono::seconds(20));
 

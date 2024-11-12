@@ -6,8 +6,6 @@
 #include <vector>  
 #include <map>
 #include "stock.h"
-#include "orderFactory.h"
-#include "orderBook.h"
 #include "order.h"
 #include "apiClient.h"
 
@@ -36,13 +34,13 @@ public:
     void getAccountByID(std::string AccountID);
     void closeAccount(std::string AccountID);
     void getAccountTradingDetails(std::string AccountID);
+    void listOpenPositionsAccount(std::string AccountID);
+    
 
 
 
 
 
-
-    const std::vector<std::shared_ptr<Order>>& getOrders() const;  
     std::map<std::string, int> getStocks() const;
 
     int id_counter();
@@ -69,8 +67,6 @@ private:
     void addStock(const Stock& stock, int amount);
     
     std::unique_ptr<alpaca::ApiClient> alpacaClient;  
-    std::unique_ptr<OrderFactory> orderFactory;
-    std::unique_ptr<OrderBook> orderBook;
 
     
 };

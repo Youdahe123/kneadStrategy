@@ -25,6 +25,8 @@ set(SOURCES
     src/marketData.cpp
     src/calendar.cpp
     src/assets.cpp
+    src/clock.cpp
+    src/account.cpp
     
     
     

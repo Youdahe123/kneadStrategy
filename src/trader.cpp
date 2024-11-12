@@ -98,6 +98,18 @@ void Trader::getAccountTradingDetails(std::string AccountID){
 
 }
 
+void Trader::listOpenPositionsAccount(std::string AccountID){
+        std::string target = "/v1/trading/accounts/" + AccountID + "/positions";
+        auto response = alpacaClient->sendGetRequest(target);
+    if (response.result() == boost::beast::http::status::ok){
+        std:: cout << "Account with ID " + AccountID + " open positions displayed!" << std::endl;
+
+    } else {
+        std::cerr << "Could not find account" << std::endl;
+    }
+
+}
+
 void Trader::assets(){
     std::string target = "/v1/assets";
     auto response = alpacaClient->sendGetRequest(target);
@@ -118,11 +130,7 @@ int Trader::getID(){
     return this->id;
 }
 
-const std::vector<std::shared_ptr<Order>>& Trader::getOrders() const{
 
-
-   return orders;
-}
 
 void Trader::addStock(const Stock& stock, int amount){
 

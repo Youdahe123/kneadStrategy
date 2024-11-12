@@ -45,9 +45,19 @@ namespace alpaca {
         
     }
 
-    bool ApiClient::authenticate(const std::string& target) {
+    bool ApiClient::authenticate(const std::string& target, const std::string& body, bool post) {
         try {
-            auto response = sendGetRequest(target);
+            if (post == true){
+                    auto response = sendPostRequest(target, body);
+                if (response.result() == boost::beast::http::status::ok) {
+                    std::cout << "Successfully authenticated user" << std::endl;
+                    return true;
+                } else {
+                    std::cerr << "Failed to authenticate user" << std::endl;
+                    return false;
+                } 
+            } else {
+                auto response = sendGetRequest(target);
             if (response.result() == boost::beast::http::status::ok) {
                 std::cout << "Successfully authenticated user" << std::endl;
                 return true;
@@ -55,6 +65,9 @@ namespace alpaca {
                 std::cerr << "Failed to authenticate user" << std::endl;
                 return false;
             }
+
+            }
+            
         } catch (const std::exception& e) {
             std::cerr << e.what() << std::endl;
             std::cerr << "Error running try block for authentication" << std::endl;
