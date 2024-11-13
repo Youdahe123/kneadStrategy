@@ -12,9 +12,19 @@ RUN apt-get update && apt-get install -y \
     git \
     && rm -rf /var/lib/apt/lists/*
 
+
+RUN curl -fsSL https://deb.nodesource.com/setup_16.x | bash - && \
+    apt-get install -y nodejs
+
+    
 WORKDIR /app
 
 COPY . /app
+
+RUN npm install -g typescript
+RUN npm install
+RUN npm install --save-dev @types/node 
+RUN npm install --save-dev @types/express
 
 RUN if [ ! -f CMakeLists.txt ]; then echo "Error: CMakeLists.txt not found"; exit 1; fi
 
@@ -22,7 +32,11 @@ RUN mkdir build && cd build && \
     cmake -DCMAKE_CXX_STANDARD=17 .. && \
     make
 
-CMD ["./build/testing"]
+
+RUN tsc
+
+
+CMD ./build/testing & node testing.js
 
 
 ################################################################################

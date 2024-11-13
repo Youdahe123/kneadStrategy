@@ -10,14 +10,18 @@ if (NOT Boost_FOUND)
 endif()
 
 find_package(OpenSSL REQUIRED)
+find_package(CURL REQUIRED)  
+
 include_directories(${Boost_INCLUDE_DIRS})
 include_directories(${OPENSSL_INCLUDE_DIR})
+include_directories(${CURL_INCLUDE_DIRS})
 
 include_directories(include)
 
 
 set(SOURCES
     main.cpp
+    src/socket.cpp
     src/trader.cpp
     src/stock.cpp
     src/order.cpp      
@@ -31,10 +35,11 @@ set(SOURCES
     
     
     
+    
 )
 
 
 add_executable(testing ${SOURCES})
 
 
-target_link_libraries(testing ${Boost_LIBRARIES} OpenSSL::SSL OpenSSL::Crypto)
+target_link_libraries(testing ${Boost_LIBRARIES} OpenSSL::SSL OpenSSL::Crypto ${CURL_LIBRARIES})

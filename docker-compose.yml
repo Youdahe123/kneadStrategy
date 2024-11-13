@@ -15,11 +15,19 @@ services:
       ALPACA_SECRET_KEY_BROKER_FILE: /run/secrets/alpaca_secret_key_broker
       ALPACA_API_KEY_TRADER_FILE: /run/secrets/alpaca_api_key_trader
       ALPACA_SECRET_KEY_TRADER_FILE: /run/secrets/alpaca_secret_key_trader
+    ports:
+      - "3000:3000"
     logging:
       driver: "json-file"
       options:
-        max-size: "1m"   
+        max-size: "1m"
         max-file: "3"
+    networks:
+      - engine_alpaca_net
+
+networks:
+  engine_alpaca_net:
+    external: true  # Use the manually created network
 
 secrets:
   alpaca_api_key_broker:

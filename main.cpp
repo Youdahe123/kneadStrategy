@@ -9,6 +9,7 @@
 #include "include/assets.h"
 #include "include/clock.h"
 #include "include/account.h"
+#include "include/socket.h"
 
 using namespace std;
 
@@ -32,7 +33,7 @@ int main() {
         string alpaca_key_trader = read_secret("/run/secrets/alpaca_api_key_trader");
         string alpaca_secret_trader = read_secret("/run/secrets/alpaca_secret_key_trader");
 
-        cout << "error checkpoint 1" << endl;
+        // cout << "error checkpoint 1" << endl;
         // Trader phillip(alpaca_key_broker, alpaca_secret_broker);
 
         // phillip.listOpenPositionsAccount("bef94636-8ca5-445f-a538-1991d81f2afe");
@@ -78,9 +79,19 @@ int main() {
 
 
 
-        getAllAccounts(alpaca_key_broker, alpaca_secret_broker);
+        // getAllAccounts(alpaca_key_broker, alpaca_secret_broker);
+
+
+        std::string json_data = "{\"symbol\": \"AAPL\", \"price\": 150.25}";
+
+        send_Json(json_data);
+
+
+
 
         this_thread::sleep_for(chrono::seconds(20));
+
+
 
 
        
@@ -90,7 +101,7 @@ int main() {
     }
    
 
-    const std::string base_url = "https://paper-api.alpaca.markets";
+    // const std::string base_url = "https://paper-api.alpaca.markets";
     //cout << "ALPACA_API_KEY: " << alpaca_key << endl;
     //cout << "ALPACA_SECRET_KEY: " << alpaca_secret << endl;
 
