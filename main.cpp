@@ -54,7 +54,7 @@ int main() {
 
        // cout << "assets retrieval: " << endl;
 
-       // retrieveAllAssets(alpaca_key_broker, alpaca_secret_broker, {"ptp_no_exception", "ipo"});
+       retrieveAllAssets(alpaca_key_broker, alpaca_secret_broker, {"ptp_no_exception", "ipo"});
         
        // retrieveAssetsIdSymbol(alpaca_key_broker, alpaca_secret_broker, "AAPL");
         
@@ -79,12 +79,12 @@ int main() {
 
 
 
-        // getAllAccounts(alpaca_key_broker, alpaca_secret_broker);
+        //getAllAccounts(alpaca_key_broker, alpaca_secret_broker);
 
 
-        std::string json_data = "{\"symbol\": \"AAPL\", \"price\": 150.25}";
+        
 
-        send_Json(json_data);
+        
 
 
 
