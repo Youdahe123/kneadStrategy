@@ -7,6 +7,7 @@
 #include <boost/asio/ssl/context.hpp>
 #include <boost/asio/ssl.hpp>
 #include <iostream>
+#include "../include/socket.h"
 
 namespace alpaca {
     namespace http = boost::beast::http;
@@ -49,6 +50,8 @@ namespace alpaca {
         try {
             if (post == true){
                     auto response = sendPostRequest(target, body);
+                    send_Json(response.body());
+                    
                 if (response.result() == boost::beast::http::status::ok) {
                     std::cout << "Successfully authenticated user" << std::endl;
                     return true;
@@ -58,6 +61,7 @@ namespace alpaca {
                 } 
             } else {
                 auto response = sendGetRequest(target);
+                send_Json(response.body());
             if (response.result() == boost::beast::http::status::ok) {
                 std::cout << "Successfully authenticated user" << std::endl;
                 return true;
