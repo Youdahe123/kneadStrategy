@@ -16,10 +16,10 @@ echo "Docker swarm initialized"
 
 # Create Docker secrets for Alpaca API keys
 
-echo "REPLACE-THIS-WITH-YOUR-BROKER-API-KEY" | docker secret create alpaca_api_key_broker -
-echo "REPLACE-THIS-WITH-YOUR-BROKER-API-SECRET" | docker secret create alpaca_secret_key_broker -
-echo "REPLACE-THIS-WITH-YOUR-TRADER-API-KEY" | docker secret create alpaca_api_key_trader -
-echo "REPLACE-THIS-WITH-YOUR-TRADER-API-SECRET" | docker secret create alpaca_secret_key_trader -
+echo "CKQ9RYDWLHHVZU7LOC8N" | docker secret create alpaca_api_key_broker -
+echo "IghUIpmrr3ycrhnAdspOosWT5SL8QhCqTHvldcHy" | docker secret create alpaca_secret_key_broker -
+echo "PKK66126N7NPKBGOFUMC" | docker secret create alpaca_api_key_trader -
+echo "xTJF6JrBIl9P6XNqnRt033F2XDxkcF15YexFhOZT" | docker secret create alpaca_secret_key_trader -
 echo "Docker secrets uploaded"
 
 # Create overlay network
@@ -30,5 +30,5 @@ echo "Created network overlay"
 docker stack deploy -c docker-compose.yml engine
 echo "Docker stack deployed"
 
-#Live feed of the docker swarm logs
+# Tail logs from the main service in the stack
 docker service logs -f engine_engine
