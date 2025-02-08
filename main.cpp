@@ -54,7 +54,7 @@ int main() {
 
        // cout << "assets retrieval: " << endl;
 
-       retrieveAllAssets(alpaca_key_broker, alpaca_secret_broker, {"ptp_no_exception", "ipo"});
+    //    retrieveAllAssets(alpaca_key_broker, alpaca_secret_broker, {"ptp_no_exception", "ipo"});
         
        // retrieveAssetsIdSymbol(alpaca_key_broker, alpaca_secret_broker, "AAPL");
         
@@ -89,7 +89,7 @@ int main() {
 
 
 
-        this_thread::sleep_for(chrono::seconds(20));
+        this_thread::sleep_for(chrono::seconds(2000));
 
 
 

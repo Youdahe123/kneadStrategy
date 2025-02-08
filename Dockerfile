@@ -21,10 +21,10 @@ WORKDIR /app
 
 COPY . /app
 
-RUN npm install -g typescript
-RUN npm install
-RUN npm install --save-dev @types/node 
-RUN npm install --save-dev @types/express
+# RUN npm install -g typescript
+# RUN npm install
+# RUN npm install --save-dev @types/node 
+# RUN npm install --save-dev @types/express
 
 RUN if [ ! -f CMakeLists.txt ]; then echo "Error: CMakeLists.txt not found"; exit 1; fi
 
@@ -33,11 +33,11 @@ RUN mkdir build && cd build && \
     make
 
 
-RUN tsc
+# RUN tsc
 
 
-CMD ./build/testing & node testing.js
-
+CMD ["./build/testing"]
+# CMD ["./build/testing", "&", "node", "testing.js"]
 
 ################################################################################
 
