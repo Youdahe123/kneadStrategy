@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   engine:
     image: engine:latest
@@ -25,9 +23,47 @@ services:
     networks:
       - engine_alpaca_net
 
+  mariadb:
+    image: mariadb:latest
+    deploy:
+      replicas: 1
+    secrets:
+      - MYSQL_ROOT_PASSWORD
+      - MYSQL_DATABASE
+      - MYSQL_USER
+      - MYSQL_PASSWORD
+    environment:
+      MYSQL_ROOT_PASSWORD_FILE: /run/secrets/MYSQL_ROOT_PASSWORD
+      MYSQL_DATABASE_FILE: /run/secrets/MYSQL_DATABASE
+      MYSQL_USER_FILE: /run/secrets/MYSQL_USER
+      MYSQL_PASSWORD_FILE: /run/secrets/MYSQL_PASSWORD
+    ports:
+      - "3306:3306"
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    networks:
+      - engine_alpaca_net
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    deploy:
+      replicas: 1
+    environment:
+      PMA_HOST: mariadb
+      MYSQL_ROOT_PASSWORD_FILE: /run/secrets/MYSQL_ROOT_PASSWORD
+    ports:
+      - "8080:80"
+    depends_on:
+      - mariadb
+    networks:
+      - engine_alpaca_net
+
 networks:
   engine_alpaca_net:
-    external: true  # Use the manually created network
+    external: true
+
+volumes:
+  mariadb_data:
 
 secrets:
   alpaca_api_key_broker:
@@ -37,4 +73,12 @@ secrets:
   alpaca_api_key_trader:
     external: true
   alpaca_secret_key_trader:
+    external: true
+  MYSQL_ROOT_PASSWORD:
+    external: true
+  MYSQL_DATABASE:
+    external: true
+  MYSQL_USER:
+    external: true
+  MYSQL_PASSWORD:
     external: true
