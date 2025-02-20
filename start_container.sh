@@ -22,6 +22,14 @@ echo "PKK66126N7NPKBGOFUMC" | docker secret create alpaca_api_key_trader -
 echo "xTJF6JrBIl9P6XNqnRt033F2XDxkcF15YexFhOZT" | docker secret create alpaca_secret_key_trader -
 echo "Docker secrets uploaded"
 
+echo "rootpassword" | docker secret create MYSQL_ROOT_PASSWORD -
+echo "trading_db" | docker secret create MYSQL_DATABASE -
+echo "trading_user" | docker secret create MYSQL_USER -
+echo "trading_password" | docker secret create MYSQL_PASSWORD -
+echo "Docker MariaDB secrets uploaded" 
+
+
+
 # Create overlay network
 docker network create --driver overlay engine_alpaca_net
 echo "Created network overlay"
