@@ -41,6 +41,8 @@ services:
       - "3306:3306"
     volumes:
       - mariadb_data:/var/lib/mysql
+      - /Users/phillipboll3/knead_backup
+      
     networks:
       - engine_alpaca_net
 
@@ -64,6 +66,7 @@ networks:
 
 volumes:
   mariadb_data:
+    driver: local
 
 secrets:
   alpaca_api_key_broker:
