@@ -8,6 +8,10 @@ docker build -t engine .
 
 echo "Docker engine built successfully"
 
+docker build -t go-app -f Dockerfile.go . 
+
+echo "Docker go application built successfully"
+
 # Initialize Docker Swarm 
 
 docker swarm init
