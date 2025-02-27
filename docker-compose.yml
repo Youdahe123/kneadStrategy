@@ -45,6 +45,12 @@ services:
       
     networks:
       - engine_alpaca_net
+    
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      retries: 5
+      start_period: 30s
 
   phpmyadmin:
     image: phpmyadmin/phpmyadmin
@@ -59,6 +65,20 @@ services:
       - mariadb
     networks:
       - engine_alpaca_net
+  
+  go-app:
+    image: valueerrorboll/go-app:latest
+    deploy:
+      replicas: 1
+    networks:
+      - engine_alpaca_net
+    depends_on:
+      - mariadb
+    environment:
+      MYSQL_USER_FILE: /run/secrets/MYSQL_USER
+      MYSQL_PASSWORD_FILE: /run/secrets/MYSQL_PASSWORD
+      MYSQL_DATABASE_FILE: /run/secrets/MYSQL_DATABASE
+      MYSQL_HOST: engine_mariadb
 
 networks:
   engine_alpaca_net:
