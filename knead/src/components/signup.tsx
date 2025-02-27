@@ -1,9 +1,11 @@
 import styled from 'styled-components';
 import { FcGoogle } from 'react-icons/fc';
 import { FaRocket, FaShieldAlt, FaChartLine } from 'react-icons/fa';
-import axios from 'axios';
+// import axios from 'axios';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { createUserWithEmailAndPassword } from 'firebase/auth';
+import { auth } from '../firebaseConfig';
 
 const Container = styled.div`
   display: flex;
@@ -216,12 +218,28 @@ const SignUpForm = () => {
     return true;
   }
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  // const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  //   e.preventDefault();
+  //   if (!validateForm()) return;
+  //   try {
+  //     const response = await axios.post('http://localhost:5100/api/signup', formData);
+  //     console.log(response.data);
+  //     setSuccess(true);
+  //     setTimeout(() => {
+  //       navigate('/login');
+  //     }, 1000);
+  //   } catch (error) {
+  //     console.error('Error signing up:', error);
+  //     setError('An error occurred. Please try again later.');
+  //   }
+  // };
+
+const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!validateForm()) return;
     try {
-      const response = await axios.post('http://localhost:5100/api/signup', formData);
-      console.log(response.data);
+      const userCredential = await createUserWithEmailAndPassword(auth, formData.email, formData.password);
+      console.log('User signed up:', userCredential.user);
       setSuccess(true);
       setTimeout(() => {
         navigate('/login');

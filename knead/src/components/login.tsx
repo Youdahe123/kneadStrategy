@@ -4,6 +4,8 @@ import { FcGoogle } from 'react-icons/fc';
 import React, { useState } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
+import { signInWithEmailAndPassword } from 'firebase/auth';
+import { auth } from '../firebaseConfig';
 
 // Styled components
 const Container = styled.div`
@@ -142,11 +144,10 @@ const LoginForm = () => {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     try {
-      const response = await axios.post('http://localhost:5100/api/login', formData);
-      console.log(response.data);
+      const userCredential = await signInWithEmailAndPassword(auth, formData.email, formData.password);
+      console.log('User logged in:', userCredential.user);
       setError('');
       navigate('/success');
-      
     } catch (error) {
       console.error('Error logging in:', error);
       setError('Invalid credentials');

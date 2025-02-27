@@ -9,20 +9,8 @@ const Home = () => {
   const navigate = useNavigate();
 
   return (
-    <div style={{ textAlign: 'center', padding: '2rem' }}>
-      <img
-        src="/assets/choose.jpeg"
-        alt="Choose Option"
-        style={{
-          maxWidth: '100%',
-          height: 'auto',
-          display: 'block',
-          margin: '0 auto',
-        }}
-      />
-      <h1>Login or SignUp?</h1>
-      <button onClick={() => navigate('/login')}>Go to Login</button>
-      <button onClick={() => navigate('/signup')}>Go to Sign Up</button>
+    <div>
+      <SignUpForm />
     </div>
   );
 };
