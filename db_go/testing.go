@@ -6,17 +6,19 @@ import (
 	"gorm.io/driver/mysql"
 	"gorm.io/gorm"
 
-	"os"
 	"time"
 )
 
 func connectToDB() (*gorm.DB, error) {
 
-	dockerDBUser := os.Getenv("MYSQL_USER")
+	/*dockerDBUser := os.Getenv("MYSQL_USER")
 	dbPassword := os.Getenv("MYSQL_PASSWORD")
 	dbName := os.Getenv("MYSQL_DATABASE")
+	*/
 	dbHostOnDocker := "engine_mariadb"
-
+	dockerDBUser := "trading_user"
+	dbPassword := "trading_password"
+	dbName := "trading_db"
 	dsn := dockerDBUser + ":" + dbPassword + "@tcp(" + dbHostOnDocker + ":3306)/" + dbName + "?charset=utf8mb4&parseTime=True&loc=Local"
 
 	var db *gorm.DB
