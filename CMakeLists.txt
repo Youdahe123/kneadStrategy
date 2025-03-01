@@ -22,19 +22,7 @@ include_directories(include)
 set(SOURCES
     main.cpp
     src/socket.cpp
-    src/trader.cpp
-    src/stock.cpp
-    src/order.cpp      
     src/apiClient.cpp  
-    src/marketData.cpp
-    src/calendar.cpp
-    src/assets.cpp
-    src/clock.cpp
-    src/account.cpp
-    
-    
-    
-    
     
 )
 
