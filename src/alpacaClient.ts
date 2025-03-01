@@ -1,4 +1,7 @@
 import Alpaca from "@alpacahq/alpaca-trade-api";
+import fs from "fs";
+
+
 
 export class AlpacaClient {
 

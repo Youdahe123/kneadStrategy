@@ -3,12 +3,6 @@
 #include <string>
 #include <chrono>
 #include <thread>
-#include "include/trader.h"
-#include "include/marketData.h"
-#include "include/calendar.h"
-#include "include/assets.h"
-#include "include/clock.h"
-#include "include/account.h"
 #include "include/socket.h"
 
 using namespace std;
