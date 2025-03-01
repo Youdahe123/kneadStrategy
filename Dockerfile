@@ -19,12 +19,24 @@ RUN curl -fsSL https://deb.nodesource.com/setup_16.x | bash - && \
     
 WORKDIR /app
 
-COPY . /app
 
 # RUN npm install -g typescript
 # RUN npm install
 # RUN npm install --save-dev @types/node 
 # RUN npm install --save-dev @types/express
+
+
+# RUN tsc
+
+COPY package.json package-lock.json /app/
+
+RUN npm install && \
+    npm install -g typescript@4.9.5 && \
+    npm install --save-dev @types/node @types/ws @types/events @types/msgpack5 readable-stream @types/readable-stream
+
+RUN npm dedupe && npm update
+
+COPY . /app/
 
 RUN if [ ! -f CMakeLists.txt ]; then echo "Error: CMakeLists.txt not found"; exit 1; fi
 
@@ -33,7 +45,9 @@ RUN mkdir build && cd build && \
     make
 
 
-# RUN tsc
+COPY tsconfig.json /app/tsconfig.json
+
+RUN tsc
 
 
 CMD ["./build/testing"]
