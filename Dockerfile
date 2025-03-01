@@ -47,6 +47,7 @@ RUN mkdir build && cd build && \
 
 COPY tsconfig.json /app/tsconfig.json
 
+
 RUN tsc
 
 
