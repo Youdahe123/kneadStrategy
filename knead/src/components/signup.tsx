@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { createUserWithEmailAndPassword } from 'firebase/auth';
 import { auth } from '../firebaseConfig';
+import { Link } from 'react-router-dom';
 
 const Container = styled.div`
   display: flex;
@@ -284,6 +285,9 @@ const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
             </InputGroup>
 
             <Button type="submit">Sign up</Button>
+            <div style={{textAlign:'center', marginTop: '.1rem'}}>
+              <Link to="/login" style={{color:'#646cff', textDecoration:'none'}}>Already have an account? Login</Link>
+            </div>
           </form>
 
           <Divider>Or</Divider>
