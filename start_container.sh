@@ -4,7 +4,7 @@ echo "Starting up docker container"
 
 # Build the docker image first
 
-docker build -t engine .
+docker build --no-cache -t engine .
 
 echo "Docker engine built successfully"
 
@@ -13,6 +13,7 @@ echo "Docker engine built successfully"
 docker swarm init
 
 echo "Docker swarm initialized"
+
 
 # Create Docker secrets for Alpaca API keys
 
@@ -29,6 +30,7 @@ echo "Created network overlay"
 # Deploy Docker stack
 docker stack deploy -c docker-compose.yml engine
 echo "Docker stack deployed"
+
 
 # Tail logs from the main service in the stack
 docker service logs -f engine_engine
