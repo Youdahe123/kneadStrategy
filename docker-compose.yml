@@ -15,6 +15,7 @@ services:
       ALPACA_SECRET_KEY_TRADER_FILE: /run/secrets/alpaca_secret_key_trader
     ports:
       - "3000:3000"
+      - "3001:3001"
     logging:
       driver: "json-file"
       options:
