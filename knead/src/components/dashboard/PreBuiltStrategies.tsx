@@ -1,17 +1,111 @@
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { ChevronDown, ChevronRight } from "lucide-react"
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ChevronDown, ChevronRight } from "lucide-react";
+import styled from "styled-components";
+
+const GridContainer = styled.div`
+  display: grid;
+  gap: 1.5rem;
+  background-color: ${({ theme }) => theme.cardBackground};
+  color: ${({ theme }) => theme.text};
+  padding: 1.5rem;
+`;
+
+const HeaderSection = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+`;
+
+const Title = styled.h2`
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+`;
+
+const ControlsGroup = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+`;
+
+const ViewToggle = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 0.375rem;
+  border: 1px solid ${({ theme }) => theme.borderColor};
+  padding: 0.5rem 0.75rem;
+`;
+
+const StrategyGrid = styled.div`
+  display: grid;
+  gap: 1.5rem;
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+`;
+
+const CardContentStyled = styled(CardContent)`
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+  font-size: 0.875rem;
+`;
+
+const TabsContentStyled = styled(TabsContent)`
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+`;
+
+const CenterContainer = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+`;
+
+const PlaceholderContainer = styled.div`
+  display: flex;
+  height: 18.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.375rem;
+  border: 1px dashed ${({ theme }) => theme.borderColor};
+`;
+
+const PlaceholderContent = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+  color: ${({ theme }) => theme.muted};
+`;
+
+const PlaceholderTitle = styled.h3`
+  font-size: 1.125rem;
+  font-weight: 500;
+`;
+
+const PlaceholderText = styled.p`
+  font-size: 0.875rem;
+  color: ${({ theme }) => theme.muted};
+`;
 
 export default function PreBuiltStrategies() {
   return (
-    <div className="grid gap-6">
-      <div className="flex items-center justify-between">
-        <h2 className="text-2xl font-bold tracking-tight">Pre-Built Strategies</h2>
-        <div className="flex items-center gap-2">
+    <GridContainer>
+      <HeaderSection>
+        <Title>Pre-Built Strategies</Title>
+        <ControlsGroup>
           <Select defaultValue="popular">
-            <SelectTrigger className="w-[180px]">
+            <SelectTrigger style={{ width: "180px" }}>
               <SelectValue placeholder="Sort by" />
             </SelectTrigger>
             <SelectContent>
@@ -21,20 +115,20 @@ export default function PreBuiltStrategies() {
               <SelectItem value="risk">Lowest Risk</SelectItem>
             </SelectContent>
           </Select>
-          <div className="flex items-center gap-1 rounded-md border px-3 py-2">
-            <Button variant="ghost" size="icon" className="h-5 w-5">
-              <ChevronDown className="h-4 w-4" />
+          <ViewToggle>
+            <Button variant="ghost" size="icon" style={{ height: "1.25rem", width: "1.25rem" }}>
+              <ChevronDown style={{ height: "1rem", width: "1rem" }} />
               <span className="sr-only">List view</span>
             </Button>
-            <Button variant="ghost" size="icon" className="h-5 w-5">
-              <ChevronRight className="h-4 w-4" />
+            <Button variant="ghost" size="icon" style={{ height: "1.25rem", width: "1.25rem" }}>
+              <ChevronRight style={{ height: "1rem", width: "1rem" }} />
               <span className="sr-only">Grid view</span>
             </Button>
-          </div>
-        </div>
-      </div>
+          </ViewToggle>
+        </ControlsGroup>
+      </HeaderSection>
       <Tabs defaultValue="all">
-        <TabsList className="mb-4">
+        <TabsList style={{ marginBottom: "1rem" }}>
           <TabsTrigger value="all">All Strategies</TabsTrigger>
           <TabsTrigger value="long-term">Long Term</TabsTrigger>
           <TabsTrigger value="tech">Technology Focus</TabsTrigger>
@@ -42,8 +136,8 @@ export default function PreBuiltStrategies() {
           <TabsTrigger value="esg">ESG</TabsTrigger>
           <TabsTrigger value="diversified">Diversification</TabsTrigger>
         </TabsList>
-        <TabsContent value="all" className="space-y-4">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <TabsContentStyled value="all">
+          <StrategyGrid>
             {[
               {
                 title: "Global Technology Leaders",
@@ -93,80 +187,78 @@ export default function PreBuiltStrategies() {
                   <CardTitle>{strategy.title}</CardTitle>
                   <CardDescription>{strategy.description}</CardDescription>
                 </CardHeader>
-                <CardContent>
-                  <div className="grid grid-cols-2 gap-2 text-sm">
-                    <div>
-                      <p className="text-muted-foreground">Annual Return</p>
-                      <p className="font-medium text-green-500">{strategy.performance}</p>
-                    </div>
-                    <div>
-                      <p className="text-muted-foreground">Risk Level</p>
-                      <p className="font-medium">{strategy.risk}</p>
-                    </div>
-                    <div>
-                      <p className="text-muted-foreground">Category</p>
-                      <p className="font-medium">{strategy.category}</p>
-                    </div>
-                    <div>
-                      <p className="text-muted-foreground">Users</p>
-                      <p className="font-medium">2.4k+</p>
-                    </div>
+                <CardContentStyled>
+                  <div>
+                    <p style={{ color: "#6b7280" }}>Annual Return</p>
+                    <p style={{ fontWeight: 500, color: "#22c55e" }}>{strategy.performance}</p>
                   </div>
-                </CardContent>
-                <CardFooter className="flex gap-2">
-                  <Button variant="outline" className="w-full">
+                  <div>
+                    <p style={{ color: "#6b7280" }}>Risk Level</p>
+                    <p style={{ fontWeight: 500 }}>{strategy.risk}</p>
+                  </div>
+                  <div>
+                    <p style={{ color: "#6b7280" }}>Category</p>
+                    <p style={{ fontWeight: 500 }}>{strategy.category}</p>
+                  </div>
+                  <div>
+                    <p style={{ color: "#6b7280" }}>Users</p>
+                    <p style={{ fontWeight: 500 }}>2.4k+</p>
+                  </div>
+                </CardContentStyled>
+                <CardFooter style={{ display: "flex", gap: "0.5rem" }}>
+                  <Button variant="outline" style={{ width: "100%" }}>
                     Preview
                   </Button>
-                  <Button className="w-full">Use Strategy</Button>
+                  <Button style={{ width: "100%" }}>Use Strategy</Button>
                 </CardFooter>
               </Card>
             ))}
-          </div>
-          <div className="flex items-center justify-center">
+          </StrategyGrid>
+          <CenterContainer>
             <Button variant="outline">Load More Strategies</Button>
-          </div>
-        </TabsContent>
+          </CenterContainer>
+        </TabsContentStyled>
         <TabsContent value="long-term">
-          <div className="flex h-[300px] items-center justify-center rounded-md border border-dashed">
-            <div className="flex flex-col items-center gap-2 text-center">
-              <h3 className="text-lg font-medium">Long Term Strategies</h3>
-              <p className="text-sm text-muted-foreground">Long-term investment strategies will appear here</p>
-            </div>
-          </div>
+          <PlaceholderContainer>
+            <PlaceholderContent>
+              <PlaceholderTitle>Long Term Strategies</PlaceholderTitle>
+              <PlaceholderText>Long-term investment strategies will appear here</PlaceholderText>
+            </PlaceholderContent>
+          </PlaceholderContainer>
         </TabsContent>
         <TabsContent value="tech">
-          <div className="flex h-[300px] items-center justify-center rounded-md border border-dashed">
-            <div className="flex flex-col items-center gap-2 text-center">
-              <h3 className="text-lg font-medium">Technology Focus Strategies</h3>
-              <p className="text-sm text-muted-foreground">Technology-focused investment strategies will appear here</p>
-            </div>
-          </div>
+          <PlaceholderContainer>
+            <PlaceholderContent>
+              <PlaceholderTitle>Technology Focus Strategies</PlaceholderTitle>
+              <PlaceholderText>Technology-focused investment strategies will appear here</PlaceholderText>
+            </PlaceholderContent>
+          </PlaceholderContainer>
         </TabsContent>
         <TabsContent value="dividend">
-          <div className="flex h-[300px] items-center justify-center rounded-md border border-dashed">
-            <div className="flex flex-col items-center gap-2 text-center">
-              <h3 className="text-lg font-medium">Dividend Growth Strategies</h3>
-              <p className="text-sm text-muted-foreground">Dividend growth investment strategies will appear here</p>
-            </div>
-          </div>
+          <PlaceholderContainer>
+            <PlaceholderContent>
+              <PlaceholderTitle>Dividend Growth Strategies</PlaceholderTitle>
+              <PlaceholderText>Dividend growth investment strategies will appear here</PlaceholderText>
+            </PlaceholderContent>
+          </PlaceholderContainer>
         </TabsContent>
         <TabsContent value="esg">
-          <div className="flex h-[300px] items-center justify-center rounded-md border border-dashed">
-            <div className="flex flex-col items-center gap-2 text-center">
-              <h3 className="text-lg font-medium">ESG Strategies</h3>
-              <p className="text-sm text-muted-foreground">ESG investment strategies will appear here</p>
-            </div>
-          </div>
+          <PlaceholderContainer>
+            <PlaceholderContent>
+              <PlaceholderTitle>ESG Strategies</PlaceholderTitle>
+              <PlaceholderText>ESG investment strategies will appear here</PlaceholderText>
+            </PlaceholderContent>
+          </PlaceholderContainer>
         </TabsContent>
         <TabsContent value="diversified">
-          <div className="flex h-[300px] items-center justify-center rounded-md border border-dashed">
-            <div className="flex flex-col items-center gap-2 text-center">
-              <h3 className="text-lg font-medium">Diversification Strategies</h3>
-              <p className="text-sm text-muted-foreground">Diversified investment strategies will appear here</p>
-            </div>
-          </div>
+          <PlaceholderContainer>
+            <PlaceholderContent>
+              <PlaceholderTitle>Diversification Strategies</PlaceholderTitle>
+              <PlaceholderText>Diversified investment strategies will appear here</PlaceholderText>
+            </PlaceholderContent>
+          </PlaceholderContainer>
         </TabsContent>
       </Tabs>
-    </div>
-  )
+    </GridContainer>
+  );
 }

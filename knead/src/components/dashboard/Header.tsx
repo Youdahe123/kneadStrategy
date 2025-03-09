@@ -1,16 +1,45 @@
-import { Button } from "@/components/ui/button"
-import { SidebarTrigger } from "@/components/ui/sidebar"
+import { Button } from "@/components/ui/button";
+import { SidebarTrigger } from "@/components/ui/sidebar";
+import styled from "styled-components";
 
 interface HeaderProps {
-  activeTab: string
+  activeTab: string;
+  setIsOpen: (open: boolean) => void; // Prop to toggle sidebar
 }
 
-export default function Header({ activeTab }: HeaderProps) {
+const HeaderStyled = styled.header`
+  display: flex;
+  height: 3.5rem;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 1px solid ${({ theme }) => theme.borderColor};
+  background-color: rgba(128, 128, 128, 0.4);
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+`;
+
+const Title = styled.h1`
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: ${({ theme }) => theme.text};
+`;
+
+const FlexSection = styled.div`
+  flex: 1;
+`;
+
+const ButtonGroup = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+`;
+
+export default function Header({ activeTab, setIsOpen }: HeaderProps) {
   return (
-    <header className="flex h-14 items-center gap-4 border-b bg-muted/40 px-6">
-      <SidebarTrigger />
-      <div className="flex-1">
-        <h1 className="text-lg font-semibold">
+    <HeaderStyled>
+      <SidebarTrigger onClick={() => setIsOpen((prev) => !prev)} />
+      <FlexSection>
+        <Title>
           {activeTab === "strategy-builder" && "Strategy Builder"}
           {activeTab === "backtesting" && "Backtesting"}
           {activeTab === "pre-built" && "Pre-Built Strategies"}
@@ -18,14 +47,14 @@ export default function Header({ activeTab }: HeaderProps) {
           {activeTab === "share" && "Share Strategies"}
           {activeTab === "account" && "Account Settings"}
           {activeTab === "billing" && "Billing"}
-        </h1>
-      </div>
-      <div className="flex items-center gap-4">
+        </Title>
+      </FlexSection>
+      <ButtonGroup>
         <Button variant="outline" size="sm">
           Help
         </Button>
         <Button size="sm">New Strategy</Button>
-      </div>
-    </header>
-  )
+      </ButtonGroup>
+    </HeaderStyled>
+  );
 }

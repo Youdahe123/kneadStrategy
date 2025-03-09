@@ -1,3 +1,4 @@
+import styled from "styled-components";
 import {
   BarChart3,
   BookOpen,
@@ -24,20 +25,88 @@ import {
   SidebarSeparator,
 } from "@/components/ui/sidebar";
 
+const StyledSidebar = styled(Sidebar)`
+  border-right: 1px solid ${({ theme }) => theme.borderColor};
+`;
+
+const StyledSidebarHeader = styled(SidebarHeader)`
+  display: flex;
+  height: 3.5rem;
+  align-items: center;
+  border-bottom: 1px solid ${({ theme }) => theme.borderColor};
+  padding: 0 1rem;
+`;
+
+const LogoLink = styled(Link)`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: ${({ theme }) => theme.text};
+`;
+
+const LogoIcon = styled.img.attrs({
+  src: "/assets/kneadlogo.jpeg",
+  alt: "Knead Logo",
+})`
+  width: 24px;
+  height: 24px;
+`;
+
+const StyledSidebarFooter = styled(SidebarFooter)`
+  border-top: 1px solid ${({ theme }) => theme.borderColor};
+  padding: 1rem;
+`;
+
+const FooterContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+`;
+
+const AvatarImage = styled.img`
+  border-radius: 50%;
+  width: 2rem;
+  height: 2rem;
+`;
+
+const FooterTextContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+`;
+
+const UserName = styled.span`
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: ${({ theme }) => theme.text};
+`;
+
+const UserPlan = styled.span`
+  font-size: 0.75rem;
+  color: ${({ theme }) => theme.muted};
+`;
+
 interface SidebarProps {
   activeTab: string;
   setActiveTab: (tab: string) => void;
+  isOpen: boolean;
+  setIsOpen: (open: boolean) => void;
 }
 
-export default function AppSidebar({ activeTab, setActiveTab }: SidebarProps) {
+export default function AppSidebar({
+  activeTab,
+  setActiveTab,
+  isOpen,
+  setIsOpen,
+}: SidebarProps) {
   return (
-    <Sidebar className="border-r">
-      <SidebarHeader className="flex h-14 items-center border-b px-4">
-        <Link to="/" className="flex items-center gap-2 font-semibold">
-          <LineChart className="h-6 w-6 text-primary" />
-          <span>TradingAI</span>
-        </Link>
-      </SidebarHeader>
+    <StyledSidebar style={{ display: isOpen ? "block" : "none" }}>
+      <StyledSidebarHeader>
+        <LogoLink to="/dashboard" onClick={() => setIsOpen(!isOpen)}>
+          <LogoIcon />
+        </LogoLink>
+      </StyledSidebarHeader>
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupLabel>Main</SidebarGroupLabel>
@@ -49,7 +118,7 @@ export default function AppSidebar({ activeTab, setActiveTab }: SidebarProps) {
                   onClick={() => setActiveTab("strategy-builder")}
                   tooltip="Strategy Builder"
                 >
-                  <Code2 className="h-4 w-4" />
+                  <Code2 size={16} />
                   <span>Strategy Builder</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -59,7 +128,7 @@ export default function AppSidebar({ activeTab, setActiveTab }: SidebarProps) {
                   onClick={() => setActiveTab("backtesting")}
                   tooltip="Backtesting"
                 >
-                  <History className="h-4 w-4" />
+                  <History size={16} />
                   <span>Backtesting</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -69,7 +138,7 @@ export default function AppSidebar({ activeTab, setActiveTab }: SidebarProps) {
                   onClick={() => setActiveTab("pre-built")}
                   tooltip="Pre-Built Strategies"
                 >
-                  <BookOpen className="h-4 w-4" />
+                  <BookOpen size={16} />
                   <span>Pre-Built Strategies</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -87,7 +156,7 @@ export default function AppSidebar({ activeTab, setActiveTab }: SidebarProps) {
                   onClick={() => setActiveTab("community")}
                   tooltip="Community"
                 >
-                  <Users className="h-4 w-4" />
+                  <Users size={16} />
                   <span>Community</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -97,7 +166,7 @@ export default function AppSidebar({ activeTab, setActiveTab }: SidebarProps) {
                   onClick={() => setActiveTab("share")}
                   tooltip="Share Strategies"
                 >
-                  <Share2 className="h-4 w-4" />
+                  <Share2 size={16} />
                   <span>Share Strategies</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -115,7 +184,7 @@ export default function AppSidebar({ activeTab, setActiveTab }: SidebarProps) {
                   onClick={() => setActiveTab("account")}
                   tooltip="Account Settings"
                 >
-                  <Settings className="h-4 w-4" />
+                  <Settings size={16} />
                   <span>Account Settings</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -125,7 +194,7 @@ export default function AppSidebar({ activeTab, setActiveTab }: SidebarProps) {
                   onClick={() => setActiveTab("billing")}
                   tooltip="Billing"
                 >
-                  <CreditCard className="h-4 w-4" />
+                  <CreditCard size={16} />
                   <span>Billing</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -133,19 +202,15 @@ export default function AppSidebar({ activeTab, setActiveTab }: SidebarProps) {
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
-      <SidebarFooter className="border-t p-4">
-        <div className="flex items-center gap-2">
-          <img
-            src="/placeholder-user.jpg"
-            alt="User avatar"
-            className="rounded-full w-8 h-8"
-          />
-          <div className="flex flex-col">
-            <span className="text-sm font-medium">John Doe</span>
-            <span className="text-xs text-muted-foreground">Pro Plan</span>
-          </div>
-        </div>
-      </SidebarFooter>
-    </Sidebar>
+      <StyledSidebarFooter>
+        <FooterContainer>
+          <AvatarImage src="/placeholder-user.jpg" alt="User avatar" />
+          <FooterTextContainer>
+            <UserName>John Doe</UserName>
+            <UserPlan>Pro Plan</UserPlan>
+          </FooterTextContainer>
+        </FooterContainer>
+      </StyledSidebarFooter>
+    </StyledSidebar>
   );
 }
