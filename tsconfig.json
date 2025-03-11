@@ -1,13 +1,15 @@
 {
   "compilerOptions": {
-    "target": "ESNext",
-    "module": "CommonJS",
-    "lib": ["ESNext"],
     "outDir": "./dist",
     "rootDir": "./src",
+    "module": "CommonJS",
+    "target": "ESNext",
+    "lib": ["ESNext"],
     "strict": true,
     "esModuleInterop": true,
-    "types": ["node"]
+    "moduleResolution": "node",
+    "types": ["node", "express"],
+    "typeRoots": ["./node_modules/@types"]
   },
-  "include": ["src/**/*"]
+  "include": ["src/**/*", "node_modules/@types"]
 }

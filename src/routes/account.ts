@@ -1,0 +1,50 @@
+import { Router, Request, Response } from "express";
+import axios from "axios";
+import cors from "cors";
+import { AlpacaClient } from "../alpacaClient"; 
+
+export const router = Router();
+router.use(cors());
+router.use(express.json());
+
+let alpacaClient: AlpacaClient;
+
+const ALPACA_API_URL = "https://broker-api.sandbox.alpaca.markets/v1/accounts";
+
+(async () => {
+    try {
+        alpacaClient = new AlpacaClient();
+        console.log("Client initialized");
+    } catch (error) {
+        console.error("Wasn't able to initialize the client:", error);
+        process.exit(1); 
+    }
+})();
+
+router.post("/createAccount", async (req: Request, res: Response) => {
+    try {
+        const { contact, identity, agreements } = req.body;
+
+        if (!contact || !identity || !agreements) {
+            return res.status(400).json({ error: "Missing some necessary fields" });
+        }
+
+        const { keyId, secretKey } = alpacaClient.getCredentials();
+
+        const response = await axios.post(ALPACA_API_URL, req.body, {
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Basic ${Buffer.from(`${keyId}:${secretKey}`).toString("base64")}`,
+            },
+        });
+
+        console.log("Account created: ", response.data);
+        res.status(200).json(response.data);
+    } catch (error: any) {
+        console.error("Couldn't create account: ", error.response?.data || error.message);
+        res.status(error.response?.status || 500).json({
+            error: "Couldn't send account info to Alpaca",
+            details: error.response?.data || error.message,
+        });
+    }
+});

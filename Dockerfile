@@ -2,14 +2,16 @@ FROM ubuntu:22.04
 
 ENV DEBIAN_FRONTEND=noninteractive
 
-RUN apt-get update && apt-get install -y \
-    g++ \
-    cmake \
-    libboost-all-dev \
-    libssl-dev \
-    curl \
-    libcurl4-openssl-dev \
-    git \
+RUN apt-get clean && \
+    rm -rf /var/lib/apt/lists/* && \
+    apt-get update && apt-get install -y \
+      g++ \
+      cmake \
+      libboost-all-dev \
+      libssl-dev \
+      curl \
+      libcurl4-openssl-dev \
+      git \
     && rm -rf /var/lib/apt/lists/*
 
 
@@ -32,7 +34,8 @@ COPY package.json package-lock.json /app/
 
 RUN npm install && \
     npm install -g typescript@4.9.5 && \
-    npm install --save-dev @types/node @types/ws @types/events @types/msgpack5 readable-stream @types/readable-stream
+    npm install --save-dev @types/node @types/express @types/cors @types/ws @types/events @types/msgpack5 @types/readable-stream readable-stream
+
 
 RUN npm dedupe && npm update
 

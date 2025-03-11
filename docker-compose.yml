@@ -1,6 +1,7 @@
 services:
   engine:
     image: engine:latest
+    
     deploy:
       replicas: 1
     secrets:
@@ -70,7 +71,7 @@ services:
 
 networks:
   engine_alpaca_net:
-    external: true
+    driver: overlay
 
 volumes:
   mariadb_data:
