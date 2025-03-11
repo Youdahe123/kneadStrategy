@@ -5,6 +5,7 @@ import LoginForm from './components/login';
 import SignUpForm from './components/signup';
 import Success from './components/success';
 import AccountCreationForm from './components/AccountForm';
+import TradingDashboard from './components/dashboard/TradingDashboard';
 
 const Home = () => {
   const navigate = useNavigate();
@@ -25,6 +26,7 @@ function App() {
         <Route path="/signup" element={<SignUpForm />} />
         <Route path="/success" element={<Success />} />
         <Route path="/createAccount" element={<AccountCreationForm />} />
+        <Route path="/dashboard" element = {<TradingDashboard/>} />
       </Routes>
     </Router>
   );

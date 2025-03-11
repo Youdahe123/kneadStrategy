@@ -18,7 +18,12 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
-    "noUncheckedSideEffectImports": true
+    "noUncheckedSideEffectImports": true, 
+
+    "baseUrl": ".",  // Set base directory
+    "paths": {
+      "@/*": ["src/*"]  // Alias @/ to src/
+    }
   },
   "include": ["vite.config.ts"]
 }
