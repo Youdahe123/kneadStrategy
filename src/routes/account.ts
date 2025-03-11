@@ -1,4 +1,5 @@
-import { Router, Request, Response } from "express";
+import * as express from 'express';
+import { Router, Request, Response } from 'express';
 import axios from "axios";
 import cors from "cors";
 import { AlpacaClient } from "../alpacaClient"; 
