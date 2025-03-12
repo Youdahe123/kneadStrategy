@@ -10,9 +10,6 @@ router.use(express.json());
 
 let alpacaClient: AlpacaClient;
 
-const ALPACA_API_URL = "https://paper-api.alpaca.markets/v2/orders";
-
-
 (async () => {
     try {
         alpacaClient = new AlpacaClient(true);
