@@ -61,6 +61,62 @@ export class AlpacaClient {
             );
         }
     }
+
+    public async barDataHistorical({
+        symbol,
+        timeframe = "1Day",
+        start = new Date().toISOString().split("T")[0], 
+        end = new Date().toISOString().split("T")[0], 
+        limit = 100,
+        adjustment = "raw",
+        asof = new Date().toISOString().split("T")[0], 
+        sort = "asc",
+        feed = "sip",
+        currency = "USD",
+    }: {
+        symbol: string;
+        timeframe?: string;
+        start?: string;
+        end?: string;
+        limit?: number;
+        adjustment?: "raw" | "split" | "dividend" | "all";
+        asof?: string; 
+        sort?: "asc" | "desc";
+        feed?: "sip" | "iex" | "otc" | "boats";
+        currency?: "USD";
+    }) {
+        try {
+            const bars = this.alpaca.getBarsV2(symbol, {
+                timeframe,
+                start,
+                end,
+                limit,
+                adjustment,
+                asof,
+                sort,
+                feed,
+                currency,
+            });
+    
+            const barData = [];
+            for await (let bar of bars) {
+                barData.push(bar);
+            }
+    
+            return barData;
+        } catch (error: any) {
+            console.error("Alpaca API Error:", JSON.stringify(error.response?.data ?? error.message, null, 2));
+    
+            throw new Error(
+                error.response?.data
+                    ? JSON.stringify(error.response.data, null, 2)
+                    : error.message
+            );
+        }
+    }
+    
+    
+
     
 
 
