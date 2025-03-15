@@ -24,6 +24,7 @@ const DETAILS_URL = "https://paper-api.alpaca.markets/v2/account";
     }
 })();
 
+
 router.post("/createAccount", async (req: Request, res: Response) => {
     try {
         const { contact, identity, agreements } = req.body;
