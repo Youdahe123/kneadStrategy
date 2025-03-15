@@ -1,6 +1,7 @@
 import Alpaca from "@alpacahq/alpaca-trade-api";
 import fs from "fs";
 import dotenv from "dotenv";
+import axios from "axios";
 export class AlpacaClient {
 
 
@@ -115,6 +116,23 @@ export class AlpacaClient {
         }
     }
     
+
+    public async getTickerLogo(symbol: string): Promise<any> {
+        try {
+          const endpoint = `https://data.alpaca.markets/v1beta1/logos/${symbol}`;
+
+          const { data } = await axios.get(endpoint, {
+            headers: {
+              "APCA-API-KEY-ID": this.keyId,
+              "APCA-API-SECRET-KEY": this.secretKey,
+            },
+          });
+          return data;
+        } catch (error: any) {
+          console.error("Alpaca getTickerLogo Error:", error.response?.data || error.message);
+          throw new Error(error.response?.data || error.message);
+        }
+      }
     
 
     

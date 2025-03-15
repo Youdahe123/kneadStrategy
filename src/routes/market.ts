@@ -62,5 +62,33 @@ router.get("/barsHistorical", async (req: Request, res: Response) => {
 });
 
 
+router.get("/tickerLogo", async (req: Request, res: Response) => {
+    try {
+        const { symbol, placeholder = true} = req.query;
+
+        if (!symbol) {
+            return res.status(400).json({ error: "Missing required bars parameters" });
+        }
+
+        if (!alpacaClient) {
+            return res.status(500).json({ error: "Alpaca Client not initialized" });
+        }
+
+        
+        const data = await alpacaClient.getTickerLogo(symbol as string);
+       
+
+        console.log("Logo grabbed successfully", data);
+        res.status(200).json(data);
+    } catch (error: any) {
+        console.error("Error grabbing the logo", error.response?.data || error.message);
+        res.status(error.response?.status || 500).json({
+            error: "Failed to grab logo",
+            details: error.response?.data || error.message,
+        });
+    }
+});
+
+
 
 export default router;
