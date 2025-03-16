@@ -107,6 +107,7 @@ router.get("/details", async (req: Request, res: Response) => {
 
 
 // For the asset endpoint, there is nothing to send in the body that's required. But rather, it will return the assets of the account associated with the headers that we send in 
+// we are going to have to instantiate trader key and secret for using this endpoint
 router.get("/paperAssets", async (req: Request, res: Response) => {
     try {
         
