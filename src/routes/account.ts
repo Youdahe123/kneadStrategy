@@ -129,4 +129,26 @@ router.get("/paperAssets", async (req: Request, res: Response) => {
     }
 });
 
+router.get("/brokerAssets", async (req: Request, res: Response) => {
+    try {
+        
+        const { keyId, secretKey } = alpacaClient.getCredentials();
+        const response = await axios.get("https://broker-api.alpaca.markets/v2/assets", {
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Basic ${Buffer.from(`${keyId}:${secretKey}`).toString("base64")}`,
+            },
+        });
+
+        console.log("Broker accounts assets:", response.data);
+        res.status(200).json(response.data);
+    } catch (error: any) {
+        console.error("Couldn't fetch broker assets:", error.response?.data || error.message);
+        res.status(error.response?.status || 500).json({
+            error: "Couldn't retrieve broker assets from Alpaca",
+            details: error.response?.data || error.message,
+        });
+    }
+});
+
 
