@@ -10,8 +10,6 @@ router.use(express.json());
 
 let alpacaClient: AlpacaClient;
 
-const ALPACA_API_URL = "https://broker-api.sandbox.alpaca.markets/v1/accounts";
-const DETAILS_URL = "https://paper-api.alpaca.markets/v2/account";
 
 
 (async () => {
@@ -35,7 +33,7 @@ router.post("/createAccount", async (req: Request, res: Response) => {
 
         const { keyId, secretKey } = alpacaClient.getCredentials();
 
-        const response = await axios.post(ALPACA_API_URL, req.body, {
+        const response = await axios.post("https://broker-api.sandbox.alpaca.markets/v1/accounts", req.body, {
             headers: {
                 "Content-Type": "application/json",
                 Authorization: `Basic ${Buffer.from(`${keyId}:${secretKey}`).toString("base64")}`,
@@ -88,7 +86,7 @@ router.get("/details", async (req: Request, res: Response) => {
     try {
         
         const { keyId, secretKey } = alpacaClient.getCredentials();
-        const response = await axios.get(DETAILS_URL, {
+        const response = await axios.get("https://paper-api.alpaca.markets/v2/account", {
             headers: {
                 "Content-Type": "application/json",
                 Authorization: `Basic ${Buffer.from(`${keyId}:${secretKey}`).toString("base64")}`,
@@ -106,3 +104,27 @@ router.get("/details", async (req: Request, res: Response) => {
     }
 });
 
+
+
+// For the asset endpoint, there is nothing to send in the body that's required. But rather, it will return the assets of the account associated with the headers that we send in 
+router.get("/assets", async (req: Request, res: Response) => {
+    try {
+        
+        const { keyId, secretKey } = alpacaClient.getCredentials();
+        const response = await axios.get("https://paper-api.alpaca.markets/v2/assets", {
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Basic ${Buffer.from(`${keyId}:${secretKey}`).toString("base64")}`,
+            },
+        });
+
+        console.log("Account Assets:", response.data);
+        res.status(200).json(response.data);
+    } catch (error: any) {
+        console.error("Couldn't fetch account assets:", error.response?.data || error.message);
+        res.status(error.response?.status || 500).json({
+            error: "Couldn't retrieve account assets from Alpaca",
+            details: error.response?.data || error.message,
+        });
+    }
+});
