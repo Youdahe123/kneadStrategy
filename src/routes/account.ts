@@ -107,7 +107,7 @@ router.get("/details", async (req: Request, res: Response) => {
 
 
 // For the asset endpoint, there is nothing to send in the body that's required. But rather, it will return the assets of the account associated with the headers that we send in 
-router.get("/assets", async (req: Request, res: Response) => {
+router.get("/paperAssets", async (req: Request, res: Response) => {
     try {
         
         const { keyId, secretKey } = alpacaClient.getCredentials();
@@ -128,3 +128,5 @@ router.get("/assets", async (req: Request, res: Response) => {
         });
     }
 });
+
+
