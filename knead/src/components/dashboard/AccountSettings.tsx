@@ -7,141 +7,36 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from "@/components/ui/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
-import styled from "styled-components";
-
-const SettingsContainer = styled.div`
-  display: grid;
-  gap: 1.5rem;
-  background-color: ${({ theme }) => theme.cardBackground};
-  color: ${({ theme }) => theme.text};
-  padding: 1.5rem;
-`;
-
-const HeaderRow = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-`;
-
-const PageTitle = styled.h2`
-  font-size: 1.5rem;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-`;
-
-const TabsWrapper = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-
-  @media (min-width: 768px) {
-    flex-direction: row;
-  }
-`;
-
-const StyledTabsList = styled(TabsList)`
-  display: flex;
-  width: 100%;
-  flex-direction: column;
-  align-items: flex-start;
-
-  @media (min-width: 768px) {
-    width: 200px;
-  }
-`;
-
-const StyledTabsTrigger = styled(TabsTrigger)`
-  width: 100%;
-  justify-content: flex-start;
-`;
-
-const ContentWrapper = styled.div`
-  flex: 1;
-`;
-
-const ProfileCardContent = styled(CardContent)`
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-`;
-
-const ProfileHeader = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-`;
-
-const AvatarImage = styled.img`
-  border-radius: 50%;
-`;
-
-const ButtonGroup = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-`;
-
-const InputGrid = styled.div`
-  display: grid;
-  gap: 1rem;
-  @media (min-width: 768px) {
-    grid-template-columns: repeat(2, 1fr);
-  }
-`;
-
-const InputGroup = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-`;
-
-const Label = styled.label`
-  font-size: 0.875rem;
-  font-weight: 500;
-`;
-
-const PlaceholderContainer = styled.div`
-  display: flex;
-  height: 300px;
-  align-items: center;
-  justify-content: center;
-  border: 1px dashed ${({ theme }) => theme.borderColor};
-  border-radius: 0.375rem;
-`;
-
-const PlaceholderInner = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-  text-align: center;
-  color: ${({ theme }) => theme.muted};
-`;
 
 export default function AccountSettings() {
   return (
-    <SettingsContainer>
-      <HeaderRow>
-        <PageTitle>Account Settings</PageTitle>
+    <div className="grid gap-6 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-gray-100 p-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold tracking-tight">Account Settings</h2>
         <Button>Save Changes</Button>
-      </HeaderRow>
+      </div>
       <Tabs defaultValue="profile">
-        <TabsWrapper>
-          <StyledTabsList>
-            <StyledTabsTrigger value="profile">Profile</StyledTabsTrigger>
-            <StyledTabsTrigger value="portfolios">Portfolios</StyledTabsTrigger>
-            <StyledTabsTrigger value="notifications">Notifications</StyledTabsTrigger>
-            <StyledTabsTrigger value="security">Security</StyledTabsTrigger>
-            <StyledTabsTrigger value="billing">Billing</StyledTabsTrigger>
-          </StyledTabsList>
-          <ContentWrapper>
+        <div className="flex flex-col gap-6 md:flex-row">
+          <TabsList className="flex w-full flex-col items-start md:w-[200px]">
+            <TabsTrigger className="w-full justify-start" value="profile">
+              Profile
+            </TabsTrigger>
+            <TabsTrigger className="w-full justify-start" value="portfolios">
+              Portfolios
+            </TabsTrigger>
+            <TabsTrigger className="w-full justify-start" value="notifications">
+              Notifications
+            </TabsTrigger>
+            <TabsTrigger className="w-full justify-start" value="security">
+              Security
+            </TabsTrigger>
+            <TabsTrigger className="w-full justify-start" value="billing">
+              Billing
+            </TabsTrigger>
+          </TabsList>
+          <div className="flex-1">
             <TabsContent value="profile">
               <Card>
                 <CardHeader>
@@ -150,49 +45,66 @@ export default function AccountSettings() {
                     Update your account profile information
                   </CardDescription>
                 </CardHeader>
-                <ProfileCardContent>
-                  <ProfileHeader>
-                    <AvatarImage
+                <CardContent className="flex flex-col gap-4">
+                  <div className="flex items-center gap-4">
+                    <img
+                      className="rounded-full"
                       src="/placeholder-user.jpg"
                       alt="User avatar"
                       width={80}
                       height={80}
                     />
-                    <ButtonGroup>
+                    <div className="flex flex-col gap-2">
                       <Button variant="outline" size="sm">
                         Change Avatar
                       </Button>
                       <Button variant="ghost" size="sm">
                         Remove
                       </Button>
-                    </ButtonGroup>
-                  </ProfileHeader>
-                  <InputGrid>
-                    <InputGroup>
-                      <Label htmlFor="first-name">First Name</Label>
+                    </div>
+                  </div>
+                  <div className="grid gap-4 md:grid-cols-2">
+                    <div className="flex flex-col gap-2">
+                      <label
+                        className="text-sm font-medium"
+                        htmlFor="first-name"
+                      >
+                        First Name
+                      </label>
                       <Input id="first-name" defaultValue="John" />
-                    </InputGroup>
-                    <InputGroup>
-                      <Label htmlFor="last-name">Last Name</Label>
+                    </div>
+                    <div className="flex flex-col gap-2">
+                      <label
+                        className="text-sm font-medium"
+                        htmlFor="last-name"
+                      >
+                        Last Name
+                      </label>
                       <Input id="last-name" defaultValue="Doe" />
-                    </InputGroup>
-                    <InputGroup>
-                      <Label htmlFor="email">Email</Label>
+                    </div>
+                    <div className="flex flex-col gap-2">
+                      <label className="text-sm font-medium" htmlFor="email">
+                        Email
+                      </label>
                       <Input id="email" defaultValue="john.doe@example.com" />
-                    </InputGroup>
-                    <InputGroup>
-                      <Label htmlFor="phone">Phone</Label>
+                    </div>
+                    <div className="flex flex-col gap-2">
+                      <label className="text-sm font-medium" htmlFor="phone">
+                        Phone
+                      </label>
                       <Input id="phone" defaultValue="+1 (555) 123-4567" />
-                    </InputGroup>
-                  </InputGrid>
-                  <InputGroup>
-                    <Label htmlFor="bio">Bio</Label>
+                    </div>
+                  </div>
+                  <div className="flex flex-col gap-2">
+                    <label className="text-sm font-medium" htmlFor="bio">
+                      Bio
+                    </label>
                     <Textarea
                       id="bio"
                       defaultValue="Experienced investor focused on technology and growth stocks. I enjoy sharing strategies and learning from the community."
                     />
-                  </InputGroup>
-                </ProfileCardContent>
+                  </div>
+                </CardContent>
               </Card>
             </TabsContent>
             <TabsContent value="portfolios">
@@ -204,14 +116,16 @@ export default function AccountSettings() {
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <PlaceholderContainer>
-                    <PlaceholderInner>
+                  <div className="flex h-[300px] items-center justify-center border border-dashed border-gray-200 dark:border-gray-700 rounded-md">
+                    <div className="flex flex-col items-center gap-2 text-center text-gray-500 dark:text-gray-400">
                       <h3 style={{ fontSize: "1.125rem", fontWeight: 500 }}>
                         Portfolio Management
                       </h3>
-                      <p>Your portfolio management interface will appear here</p>
-                    </PlaceholderInner>
-                  </PlaceholderContainer>
+                      <p>
+                        Your portfolio management interface will appear here
+                      </p>
+                    </div>
+                  </div>
                 </CardContent>
               </Card>
             </TabsContent>
@@ -224,14 +138,14 @@ export default function AccountSettings() {
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <PlaceholderContainer>
-                    <PlaceholderInner>
+                  <div className="flex h-[300px] items-center justify-center border border-dashed border-gray-200 dark:border-gray-700 rounded-md">
+                    <div className="flex flex-col items-center gap-2 text-center text-gray-500 dark:text-gray-400">
                       <h3 style={{ fontSize: "1.125rem", fontWeight: 500 }}>
                         Notification Preferences
                       </h3>
                       <p>Your notification settings will appear here</p>
-                    </PlaceholderInner>
-                  </PlaceholderContainer>
+                    </div>
+                  </div>
                 </CardContent>
               </Card>
             </TabsContent>
@@ -244,14 +158,14 @@ export default function AccountSettings() {
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <PlaceholderContainer>
-                    <PlaceholderInner>
+                  <div className="flex h-[300px] items-center justify-center border border-dashed border-gray-200 dark:border-gray-700 rounded-md">
+                    <div className="flex flex-col items-center gap-2 text-center text-gray-500 dark:text-gray-400">
                       <h3 style={{ fontSize: "1.125rem", fontWeight: 500 }}>
                         Security Options
                       </h3>
                       <p>Your security settings will appear here</p>
-                    </PlaceholderInner>
-                  </PlaceholderContainer>
+                    </div>
+                  </div>
                 </CardContent>
               </Card>
             </TabsContent>
@@ -264,20 +178,20 @@ export default function AccountSettings() {
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <PlaceholderContainer>
-                    <PlaceholderInner>
+                  <div className="flex h-[300px] items-center justify-center border border-dashed border-gray-200 dark:border-gray-700 rounded-md">
+                    <div className="flex flex-col items-center gap-2 text-center text-gray-500 dark:text-gray-400">
                       <h3 style={{ fontSize: "1.125rem", fontWeight: 500 }}>
                         Billing Details
                       </h3>
                       <p>Your billing information will appear here</p>
-                    </PlaceholderInner>
-                  </PlaceholderContainer>
+                    </div>
+                  </div>
                 </CardContent>
               </Card>
             </TabsContent>
-          </ContentWrapper>
-        </TabsWrapper>
+          </div>
+        </div>
       </Tabs>
-    </SettingsContainer>
+    </div>
   );
 }
