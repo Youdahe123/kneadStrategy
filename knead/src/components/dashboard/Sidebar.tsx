@@ -1,11 +1,8 @@
-import styled from "styled-components";
 import {
-  BarChart3,
   BookOpen,
   Code2,
   CreditCard,
   History,
-  LineChart,
   Settings,
   Share2,
   Users,
@@ -25,68 +22,6 @@ import {
   SidebarSeparator,
 } from "@/components/ui/sidebar";
 
-const StyledSidebar = styled(Sidebar)`
-  border-right: 1px solid ${({ theme }) => theme.borderColor};
-`;
-
-const StyledSidebarHeader = styled(SidebarHeader)`
-  display: flex;
-  height: 3.5rem;
-  align-items: center;
-  border-bottom: 1px solid ${({ theme }) => theme.borderColor};
-  padding: 0 1rem;
-`;
-
-const LogoLink = styled(Link)`
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-weight: 600;
-  text-decoration: none;
-  color: ${({ theme }) => theme.text};
-`;
-
-const LogoIcon = styled.img.attrs({
-  src: "/assets/kneadlogo.jpeg",
-  alt: "Knead Logo",
-})`
-  width: 24px;
-  height: 24px;
-`;
-
-const StyledSidebarFooter = styled(SidebarFooter)`
-  border-top: 1px solid ${({ theme }) => theme.borderColor};
-  padding: 1rem;
-`;
-
-const FooterContainer = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-`;
-
-const AvatarImage = styled.img`
-  border-radius: 50%;
-  width: 2rem;
-  height: 2rem;
-`;
-
-const FooterTextContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-`;
-
-const UserName = styled.span`
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: ${({ theme }) => theme.text};
-`;
-
-const UserPlan = styled.span`
-  font-size: 0.75rem;
-  color: ${({ theme }) => theme.muted};
-`;
-
 interface SidebarProps {
   activeTab: string;
   setActiveTab: (tab: string) => void;
@@ -101,12 +36,21 @@ export default function AppSidebar({
   setIsOpen,
 }: SidebarProps) {
   return (
-    <StyledSidebar style={{ display: isOpen ? "block" : "none" }}>
-      <StyledSidebarHeader>
-        <LogoLink to="/dashboard" onClick={() => setIsOpen(!isOpen)}>
-          <LogoIcon />
-        </LogoLink>
-      </StyledSidebarHeader>
+    <Sidebar className="border-r border-[color:var(--border-color)]">
+      <SidebarHeader className="flex h-14 items-center border-b border-[color:var(--border-color)] px-4">
+        <Link
+          className="flex items-center gap-2 font-semibold text-[color:var(--text)] no-underline"
+          to="/dashboard"
+          onClick={() => setIsOpen(!isOpen)}
+        >
+          <img
+            src="/assets/kneadlogo.jpeg"
+            alt="Knead Logo"
+            width={24}
+            height={24}
+          />
+        </Link>
+      </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupLabel>Main</SidebarGroupLabel>
@@ -202,15 +146,21 @@ export default function AppSidebar({
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
-      <StyledSidebarFooter>
-        <FooterContainer>
-          <AvatarImage src="/placeholder-user.jpg" alt="User avatar" />
-          <FooterTextContainer>
-            <UserName>John Doe</UserName>
-            <UserPlan>Pro Plan</UserPlan>
-          </FooterTextContainer>
-        </FooterContainer>
-      </StyledSidebarFooter>
-    </StyledSidebar>
+      <SidebarFooter className="border-t border-[color:var(--border-color)] p-4">
+        <div className="flex items-center gap-2">
+          <img
+            className="rounded-full size-8"
+            src="/placeholder-user.jpg"
+            alt="User avatar"
+          />
+          <div className="flex flex-col">
+            <span className="text-sm font-medium text-[color:var(--text)]">
+              John Doe
+            </span>
+            <span className="text-xs text-[color:var(--muted)]">Pro Plan</span>
+          </div>
+        </div>
+      </SidebarFooter>
+    </Sidebar>
   );
 }

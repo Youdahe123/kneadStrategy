@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import styled from "styled-components";
-import Sidebar from "./AppSidebar";
+import Sidebar from "./Sidebar";
 import Header from "./Header";
 import StrategyBuilder from "./StrategyBuilder";
 import BacktestingModule from "./BacktestingModule";
