@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import styled from "styled-components";
 import Sidebar from "./Sidebar";
 import Header from "./Header";
 import StrategyBuilder from "./StrategyBuilder";
@@ -12,25 +11,6 @@ import AccountSettings from "./AccountSettings";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { ThemeProvider } from "styled-components";
 import { lightTheme } from "@/theme";
-const Container = styled.div`
-  display: flex;
-  min-height: 100vh;
-  background-color: ${({ theme }) => theme.background};
-`;
-
-const MainContainer = styled.div`
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-`;
-
-const MainContent = styled.main`
-  flex: 1;
-  overflow: auto;
-  padding: 1.5rem;
-  background-color: ${({ theme }) => theme.cardBackground};
-`;
 
 export default function TradingDashboard() {
   const [activeTab, setActiveTab] = useState("strategy-builder");
@@ -39,24 +19,24 @@ export default function TradingDashboard() {
   return (
     <ThemeProvider theme={lightTheme}>
       <SidebarProvider>
-        <Container>
+        <div className="flex min-h-screen bg-white dark:bg-gray-900">
           <Sidebar
             activeTab={activeTab}
             setActiveTab={setActiveTab}
             isOpen={isSidebarOpen}
             setIsOpen={setIsSidebarOpen}
           />
-          <MainContainer>
+          <div className="flex flex-1 flex-col min-h-screen">
             <Header activeTab={activeTab} setIsOpen={setIsSidebarOpen} />
-            <MainContent>
+            <main className="flex-1 overflow-auto p-6 bg-gray-50 dark:bg-gray-800">
               {activeTab === "strategy-builder" && <StrategyBuilder />}
               {activeTab === "backtesting" && <BacktestingModule />}
               {activeTab === "pre-built" && <PreBuiltStrategies />}
               {activeTab === "community" && <CommunitySection />}
               {activeTab === "account" && <AccountSettings />}
-            </MainContent>
-          </MainContainer>
-        </Container>
+            </main>
+          </div>
+        </div>
       </SidebarProvider>
     </ThemeProvider>
   );
