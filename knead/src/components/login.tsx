@@ -51,7 +51,7 @@ const LoginForm = () => {
             <div className="mb-6">
               <label className="block mb-2 text-gray-600 text-sm">Email</label>
               <input
-                className="w-full p-3 border border-gray-300 rounded-md text-base focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+                className="w-full p-3 border border-gray-300 rounded-md text-base focus:outline-hidden focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
                 type="email"
                 name="email"
                 onChange={handleChange}
@@ -62,7 +62,7 @@ const LoginForm = () => {
                 Password
               </label>
               <input
-                className="w-full p-3 border border-gray-300 rounded-md text-base focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+                className="w-full p-3 border border-gray-300 rounded-md text-base focus:outline-hidden focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
                 type="password"
                 name="password"
                 onChange={handleChange}

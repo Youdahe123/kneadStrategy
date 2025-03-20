@@ -108,7 +108,7 @@ const SignUpForm = () => {
                 Username
               </label>
               <input
-                className="w-full py-3 px-3 border border-gray-300 rounded-md text-base focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+                className="w-full py-3 px-3 border border-gray-300 rounded-md text-base focus:outline-hidden focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
                 type="text"
                 name="username"
                 placeholder="Oppenheimer"
@@ -119,7 +119,7 @@ const SignUpForm = () => {
             <div className="mb-6">
               <label className="block mb-2 text-gray-600 text-sm">Email</label>
               <input
-                className="w-full py-3 px-3 border border-gray-300 rounded-md text-base focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+                className="w-full py-3 px-3 border border-gray-300 rounded-md text-base focus:outline-hidden focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
                 type="email"
                 name="email"
                 placeholder="build@nukes.com"
@@ -132,7 +132,7 @@ const SignUpForm = () => {
                 Password
               </label>
               <input
-                className="w-full py-3 px-3 border border-gray-300 rounded-md text-base focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+                className="w-full py-3 px-3 border border-gray-300 rounded-md text-base focus:outline-hidden focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
                 type="password"
                 name="password"
                 placeholder="Enter your password"
@@ -185,8 +185,8 @@ const SignUpForm = () => {
             Transform Trades with Knead
           </h2>
 
-          <div className="flex gap-6 items-start p-6 bg-white rounded-lg shadow-sm transition-transform hover:translate-y-[-2px]">
-            <div className="text-[1.8rem] text-indigo-500 p-4 bg-indigo-50 rounded-lg flex-shrink-0">
+          <div className="flex gap-6 items-start p-6 bg-white rounded-lg shadow-xs transition-transform hover:translate-y-[-2px]">
+            <div className="text-[1.8rem] text-indigo-500 p-4 bg-indigo-50 rounded-lg shrink-0">
               <FaRocket />
             </div>
 
@@ -201,8 +201,8 @@ const SignUpForm = () => {
             </div>
           </div>
 
-          <div className="flex gap-6 items-start p-6 bg-white rounded-lg shadow-sm transition-transform hover:translate-y-[-2px]">
-            <div className="text-[1.8rem] text-indigo-500 p-4 bg-indigo-50 rounded-lg flex-shrink-0">
+          <div className="flex gap-6 items-start p-6 bg-white rounded-lg shadow-xs transition-transform hover:translate-y-[-2px]">
+            <div className="text-[1.8rem] text-indigo-500 p-4 bg-indigo-50 rounded-lg shrink-0">
               <FaShieldAlt />
             </div>
 
@@ -216,8 +216,8 @@ const SignUpForm = () => {
             </div>
           </div>
 
-          <div className="flex gap-6 items-start p-6 bg-white rounded-lg shadow-sm transition-transform hover:translate-y-[-2px]">
-            <div className="text-[1.8rem] text-indigo-500 p-4 bg-indigo-50 rounded-lg flex-shrink-0">
+          <div className="flex gap-6 items-start p-6 bg-white rounded-lg shadow-xs transition-transform hover:translate-y-[-2px]">
+            <div className="text-[1.8rem] text-indigo-500 p-4 bg-indigo-50 rounded-lg shrink-0">
               <FaChartLine />
             </div>
 

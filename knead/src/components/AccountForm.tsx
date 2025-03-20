@@ -201,7 +201,7 @@ const AccountCreationForm: React.FC = () => {
         Create Your Alpaca Account
       </h1>
       <form onSubmit={handleSubmit}>
-        <div className="mb-8 p-6 bg-gray-50 rounded-lg shadow-sm">
+        <div className="mb-8 p-6 bg-gray-50 rounded-lg shadow-xs">
           <h2 className="text-xl mb-6 text-blue-600 border-b border-gray-200 pb-2">
             Contact Information
           </h2>
@@ -220,7 +220,7 @@ const AccountCreationForm: React.FC = () => {
               onChange={handleContactChange}
               className={`w-full p-3 border ${
                 errors.email_address ? "border-red-500" : "border-gray-300"
-              } rounded-md text-base transition-colors focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100`}
+              } rounded-md text-base transition-colors focus:outline-hidden focus:border-blue-600 focus:ring-2 focus:ring-blue-100`}
             />
             {errors.email_address && (
               <p className="text-red-500 text-xs mt-1">
@@ -243,7 +243,7 @@ const AccountCreationForm: React.FC = () => {
               onChange={handleContactChange}
               className={`w-full p-3 border ${
                 errors.phone_number ? "border-red-500" : "border-gray-300"
-              } rounded-md text-base transition-colors focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100`}
+              } rounded-md text-base transition-colors focus:outline-hidden focus:border-blue-600 focus:ring-2 focus:ring-blue-100`}
             />
             {errors.phone_number && (
               <p className="text-red-500 text-xs mt-1">{errors.phone_number}</p>
@@ -264,7 +264,7 @@ const AccountCreationForm: React.FC = () => {
               onChange={handleContactChange}
               className={`w-full p-3 border ${
                 errors.street_address ? "border-red-500" : "border-gray-300"
-              } rounded-md text-base transition-colors focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100`}
+              } rounded-md text-base transition-colors focus:outline-hidden focus:border-blue-600 focus:ring-2 focus:ring-blue-100`}
             />
             {errors.street_address && (
               <p className="text-red-500 text-xs mt-1">
@@ -288,7 +288,7 @@ const AccountCreationForm: React.FC = () => {
                 onChange={handleContactChange}
                 className={`w-full p-3 border ${
                   errors.city ? "border-red-500" : "border-gray-300"
-                } rounded-md text-base transition-colors focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100`}
+                } rounded-md text-base transition-colors focus:outline-hidden focus:border-blue-600 focus:ring-2 focus:ring-blue-100`}
               />
               {errors.city && (
                 <p className="text-red-500 text-xs mt-1">{errors.city}</p>
@@ -309,7 +309,7 @@ const AccountCreationForm: React.FC = () => {
                 onChange={handleContactChange}
                 className={`w-full p-3 border ${
                   errors.state ? "border-red-500" : "border-gray-300"
-                } rounded-md text-base transition-colors focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100`}
+                } rounded-md text-base transition-colors focus:outline-hidden focus:border-blue-600 focus:ring-2 focus:ring-blue-100`}
               />
               {errors.state && (
                 <p className="text-red-500 text-xs mt-1">{errors.state}</p>
@@ -330,7 +330,7 @@ const AccountCreationForm: React.FC = () => {
                 onChange={handleContactChange}
                 className={`w-full p-3 border ${
                   errors.postal_code ? "border-red-500" : "border-gray-300"
-                } rounded-md text-base transition-colors focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100`}
+                } rounded-md text-base transition-colors focus:outline-hidden focus:border-blue-600 focus:ring-2 focus:ring-blue-100`}
               />
               {errors.postal_code && (
                 <p className="text-red-500 text-xs mt-1">
@@ -347,7 +347,7 @@ const AccountCreationForm: React.FC = () => {
               Country
             </label>
             <select
-              className="w-full p-3 border border-gray-300 rounded-md text-base bg-white transition-colors focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+              className="w-full p-3 border border-gray-300 rounded-md text-base bg-white transition-colors focus:outline-hidden focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
               id="country"
               name="country"
               value={formData.contact.country}
@@ -361,7 +361,7 @@ const AccountCreationForm: React.FC = () => {
           </div>
         </div>
 
-        <div className="mb-8 p-6 bg-gray-50 rounded-lg shadow-sm">
+        <div className="mb-8 p-6 bg-gray-50 rounded-lg shadow-xs">
           <h2 className="text-xl mb-6 text-blue-600 border-b border-gray-200 pb-2">
             Identity Information
           </h2>
@@ -381,7 +381,7 @@ const AccountCreationForm: React.FC = () => {
                 onChange={handleIdentityChange}
                 className={`w-full p-3 border ${
                   errors.given_name ? "border-red-500" : "border-gray-300"
-                } rounded-md text-base transition-colors focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100`}
+                } rounded-md text-base transition-colors focus:outline-hidden focus:border-blue-600 focus:ring-2 focus:ring-blue-100`}
               />
               {errors.given_name && (
                 <p className="text-red-500 text-xs mt-1">{errors.given_name}</p>
@@ -402,7 +402,7 @@ const AccountCreationForm: React.FC = () => {
                 onChange={handleIdentityChange}
                 className={`w-full p-3 border ${
                   errors.family_name ? "border-red-500" : "border-gray-300"
-                } rounded-md text-base transition-colors focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100`}
+                } rounded-md text-base transition-colors focus:outline-hidden focus:border-blue-600 focus:ring-2 focus:ring-blue-100`}
               />
               {errors.family_name && (
                 <p className="text-red-500 text-xs mt-1">
@@ -427,7 +427,7 @@ const AccountCreationForm: React.FC = () => {
               onChange={handleIdentityChange}
               className={`w-full p-3 border ${
                 errors.date_of_birth ? "border-red-500" : "border-gray-300"
-              } rounded-md text-base transition-colors focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100`}
+              } rounded-md text-base transition-colors focus:outline-hidden focus:border-blue-600 focus:ring-2 focus:ring-blue-100`}
             />
             {errors.date_of_birth && (
               <p className="text-red-500 text-xs mt-1">
@@ -451,7 +451,7 @@ const AccountCreationForm: React.FC = () => {
               onChange={handleIdentityChange}
               className={`w-full p-3 border ${
                 errors.tax_id ? "border-red-500" : "border-gray-300"
-              } rounded-md text-base transition-colors focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100`}
+              } rounded-md text-base transition-colors focus:outline-hidden focus:border-blue-600 focus:ring-2 focus:ring-blue-100`}
             />
             {errors.tax_id && (
               <p className="text-red-500 text-xs mt-1">{errors.tax_id}</p>
@@ -466,7 +466,7 @@ const AccountCreationForm: React.FC = () => {
               Tax ID Type*
             </label>
             <select
-              className="w-full p-3 border border-gray-300 rounded-md text-base bg-white transition-colors focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+              className="w-full p-3 border border-gray-300 rounded-md text-base bg-white transition-colors focus:outline-hidden focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
               id="tax_id_type"
               name="tax_id_type"
               value={formData.identity.tax_id_type}
@@ -486,7 +486,7 @@ const AccountCreationForm: React.FC = () => {
               Primary Funding Source*
             </label>
             <select
-              className="w-full p-3 border border-gray-300 rounded-md text-base bg-white transition-colors focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+              className="w-full p-3 border border-gray-300 rounded-md text-base bg-white transition-colors focus:outline-hidden focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
               id="funding_source"
               name="funding_source"
               value={formData.identity.funding_source[0]}
@@ -504,7 +504,7 @@ const AccountCreationForm: React.FC = () => {
           </div>
         </div>
 
-        <div className="mb-8 p-6 bg-gray-50 rounded-lg shadow-sm">
+        <div className="mb-8 p-6 bg-gray-50 rounded-lg shadow-xs">
           <h2 className="text-xl mb-6 text-blue-600 border-b border-gray-200 pb-2">
             Disclosures
           </h2>
@@ -578,7 +578,7 @@ const AccountCreationForm: React.FC = () => {
           </div>
         </div>
 
-        <div className="mb-8 p-6 bg-gray-50 rounded-lg shadow-sm">
+        <div className="mb-8 p-6 bg-gray-50 rounded-lg shadow-xs">
           <h2 className="text-xl mb-6 text-blue-600 border-b border-gray-200 pb-2">
             Agreements
           </h2>
