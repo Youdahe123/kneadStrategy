@@ -18,25 +18,43 @@ export default function AccountSettings() {
         <Button>Save Changes</Button>
       </div>
       <Tabs defaultValue="profile">
-        <div className="flex flex-col gap-6 md:flex-row">
-          <TabsList className="flex w-full flex-col items-start md:w-[200px]">
-            <TabsTrigger className="w-full justify-start" value="profile">
-              Profile
-            </TabsTrigger>
-            <TabsTrigger className="w-full justify-start" value="portfolios">
-              Portfolios
-            </TabsTrigger>
-            <TabsTrigger className="w-full justify-start" value="notifications">
-              Notifications
-            </TabsTrigger>
-            <TabsTrigger className="w-full justify-start" value="security">
-              Security
-            </TabsTrigger>
-            <TabsTrigger className="w-full justify-start" value="billing">
-              Billing
-            </TabsTrigger>
-          </TabsList>
-          <div className="flex-1">
+        <div className="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-6">
+          <div>
+            <TabsList className="flex flex-col w-full h-auto">
+              <TabsTrigger
+                className="w-full justify-start px-4 py-3 text-left rounded-md"
+                value="profile"
+              >
+                Profile
+              </TabsTrigger>
+              <TabsTrigger
+                className="w-full justify-start px-4 py-3 text-left rounded-md"
+                value="portfolios"
+              >
+                Portfolios
+              </TabsTrigger>
+              <TabsTrigger
+                className="w-full justify-start px-4 py-3 text-left rounded-md"
+                value="notifications"
+              >
+                Notifications
+              </TabsTrigger>
+              <TabsTrigger
+                className="w-full justify-start px-4 py-3 text-left rounded-md"
+                value="security"
+              >
+                Security
+              </TabsTrigger>
+              <TabsTrigger
+                className="w-full justify-start px-4 py-3 text-left rounded-md"
+                value="billing"
+              >
+                Billing
+              </TabsTrigger>
+            </TabsList>
+          </div>
+
+          <div>
             <TabsContent value="profile">
               <Card>
                 <CardHeader>
@@ -49,7 +67,7 @@ export default function AccountSettings() {
                   <div className="flex items-center gap-4">
                     <img
                       className="rounded-full"
-                      src="/placeholder-user.jpg"
+                      src="/assets/placeholder-user.png"
                       alt="User avatar"
                       width={80}
                       height={80}
