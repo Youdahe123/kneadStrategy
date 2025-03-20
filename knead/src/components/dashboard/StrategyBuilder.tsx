@@ -22,14 +22,14 @@ import { Label } from "@/components/ui/label";
 
 export default function StrategyBuilder() {
   return (
-    <div className="grid gap-6 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 p-6">
+    <div className="grid gap-6 dark:bg-gray-800 text-gray-900 dark:text-gray-100 p-6">
       <div className="flex items-center justify-between">
         <h2 className="text-2xl font-bold tracking-tight">
           AI Strategy Builder
         </h2>
         <div className="flex items-center gap-2">
-          <Button variant="outline">Save Draft</Button>
-          <Button>Run Simulation</Button>
+          <Button variant="ghost">Save Draft</Button>
+          <Button variant="outline">Run Simulation</Button>
         </div>
       </div>
       <div className="grid gap-6 md:grid-cols-2">
@@ -123,7 +123,9 @@ export default function StrategyBuilder() {
               style={{ minHeight: "200px" }}
             />
             <div className="flex items-center gap-2">
-              <Button style={{ width: "100%" }}>Generate Strategy</Button>
+              <Button variant="brand" style={{ width: "100%" }}>
+                Generate Strategy
+              </Button>
             </div>
           </CardContent>
         </Card>

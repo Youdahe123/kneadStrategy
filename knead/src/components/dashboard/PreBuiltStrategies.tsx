@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -67,7 +67,7 @@ const strategies = [
 
 export default function PreBuiltStrategies() {
   return (
-    <div className="grid gap-6 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-gray-100 p-6">
+    <div className="grid gap-6 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-gray-100 p-6 w-full">
       <div className="flex items-center justify-between">
         <h2 className="text-2xl font-bold tracking-tight">
           Pre-Built Strategies
@@ -90,7 +90,7 @@ export default function PreBuiltStrategies() {
               size="icon"
               style={{ height: "1.25rem", width: "1.25rem" }}
             >
-              <ChevronDown style={{ height: "1rem", width: "1rem" }} />
+              <ChevronLeft style={{ height: "1rem", width: "1rem" }} />
               <span className="sr-only">List view</span>
             </Button>
             <Button
@@ -113,15 +113,15 @@ export default function PreBuiltStrategies() {
           <TabsTrigger value="esg">ESG</TabsTrigger>
           <TabsTrigger value="diversified">Diversification</TabsTrigger>
         </TabsList>
-        <TabsContent className="flex flex-col gap-4" value="all">
+        <TabsContent value="all">
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {strategies.map((strategy, index) => (
-              <Card key={index}>
+              <Card className="flex flex-col" key={index}>
                 <CardHeader>
                   <CardTitle>{strategy.title}</CardTitle>
                   <CardDescription>{strategy.description}</CardDescription>
                 </CardHeader>
-                <CardContent className="grid grid-cols-2 gap-2 text-sm">
+                <CardContent className="grid grid-cols-2 gap-2 text-sm flex-grow">
                   <div>
                     <p style={{ color: "#6b7280" }}>Annual Return</p>
                     <p style={{ fontWeight: 500, color: "#22c55e" }}>
@@ -141,21 +141,21 @@ export default function PreBuiltStrategies() {
                     <p style={{ fontWeight: 500 }}>2.4k+</p>
                   </div>
                 </CardContent>
-                <CardFooter style={{ display: "flex", gap: "0.5rem" }}>
-                  <Button variant="outline" style={{ width: "100%" }}>
+                <CardFooter className="flex gap-2 mt-auto">
+                  <Button variant="outline" className="flex-1 h-10">
                     Preview
                   </Button>
-                  <Button style={{ width: "100%" }}>Use Strategy</Button>
+                  <Button className="flex-1 h-10">Use Strategy</Button>
                 </CardFooter>
               </Card>
             ))}
           </div>
-          <div className="flex justify-center items-center">
+          <div className="flex justify-center items-center mt-4">
             <Button variant="outline">Load More Strategies</Button>
           </div>
         </TabsContent>
         <TabsContent value="long-term">
-          <div className="flex h-[18.75rem] items-center justify-center rounded-md border border-dashed border-gray-200 dark:border-gray-700">
+          <div className="flex h-[18.75rem] items-center justify-center rounded-md border border-dashed border-gray-200 dark:border-gray-700 w-full">
             <div className="flex flex-col items-center gap-2 text-center text-gray-500 dark:text-gray-400">
               <h3 className="text-lg font-medium">Long Term Strategies</h3>
               <p className="text-sm text-gray-500 dark:text-gray-400">
@@ -165,7 +165,7 @@ export default function PreBuiltStrategies() {
           </div>
         </TabsContent>
         <TabsContent value="tech">
-          <div className="flex h-[18.75rem] items-center justify-center rounded-md border border-dashed border-gray-200 dark:border-gray-700">
+          <div className="flex h-[18.75rem] items-center justify-center rounded-md border border-dashed border-gray-200 dark:border-gray-700 w-full">
             <div className="flex flex-col items-center gap-2 text-center text-gray-500 dark:text-gray-400">
               <h3 className="text-lg font-medium">
                 Technology Focus Strategies
@@ -177,7 +177,7 @@ export default function PreBuiltStrategies() {
           </div>
         </TabsContent>
         <TabsContent value="dividend">
-          <div className="flex h-[18.75rem] items-center justify-center rounded-md border border-dashed border-gray-200 dark:border-gray-700">
+          <div className="flex h-[18.75rem] items-center justify-center rounded-md border border-dashed border-gray-200 dark:border-gray-700 w-full">
             <div className="flex flex-col items-center gap-2 text-center text-gray-500 dark:text-gray-400">
               <h3 className="text-lg font-medium">
                 Dividend Growth Strategies
@@ -189,7 +189,7 @@ export default function PreBuiltStrategies() {
           </div>
         </TabsContent>
         <TabsContent value="esg">
-          <div className="flex h-[18.75rem] items-center justify-center rounded-md border border-dashed border-gray-200 dark:border-gray-700">
+          <div className="flex h-[18.75rem] items-center justify-center rounded-md border border-dashed border-gray-200 dark:border-gray-700 w-full">
             <div className="flex flex-col items-center gap-2 text-center text-gray-500 dark:text-gray-400">
               <h3 className="text-lg font-medium">ESG Strategies</h3>
               <p className="text-sm text-gray-500 dark:text-gray-400">

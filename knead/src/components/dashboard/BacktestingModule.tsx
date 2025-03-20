@@ -37,7 +37,7 @@ export default function BacktestingModule() {
             </SelectContent>
           </Select>
           <Button variant="outline">Export</Button>
-          <Button>Run New Test</Button>
+          <Button variant="brand">Run New Test</Button>
         </div>
       </div>
       <Card>

@@ -16,16 +16,16 @@ export default function TradingDashboard() {
 
   return (
     <SidebarProvider>
-      <div className="flex min-h-screen bg-white dark:bg-gray-900">
+      <div className="flex w-full min-h-screen bg-white dark:bg-gray-900">
         <Sidebar
           activeTab={activeTab}
           setActiveTab={setActiveTab}
           isOpen={isSidebarOpen}
           setIsOpen={setIsSidebarOpen}
         />
-        <div className="flex flex-1 flex-col min-h-screen">
+        <div className="flex w-full flex-col min-h-screen">
           <Header activeTab={activeTab} setIsOpen={setIsSidebarOpen} />
-          <main className="flex-1 overflow-auto p-6 bg-gray-50 dark:bg-gray-800">
+          <main className="w-full h-full overflow-auto bg-gray-50 dark:bg-gray-800">
             {activeTab === "strategy-builder" && <StrategyBuilder />}
             {activeTab === "backtesting" && <BacktestingModule />}
             {activeTab === "pre-built" && <PreBuiltStrategies />}

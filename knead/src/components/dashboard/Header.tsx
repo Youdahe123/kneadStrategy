@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { SidebarTrigger } from "@/components/ui/sidebar";
+import { Link } from "react-router-dom";
 
 interface HeaderProps {
   activeTab: string;
@@ -25,10 +26,12 @@ export default function Header({ activeTab, setIsOpen }: HeaderProps) {
         </h1>
       </div>
       <div className="flex items-center gap-4">
-        <Button variant="outline" size="sm">
+        <Button variant="ghost" size="sm">
           Help
         </Button>
-        <Button size="sm">New Strategy</Button>
+        <Button variant="outline" size="sm">
+          New Strategy
+        </Button>
       </div>
     </header>
   );
