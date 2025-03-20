@@ -14,7 +14,7 @@ const strategies = [
   {
     title: "Tech Momentum Strategy",
     author: "Sarah Johnson",
-    avatar: "/placeholder-user.jpg",
+    avatar: "/assets/placeholder-user.png",
     description:
       "A momentum-based approach focusing on high-growth tech stocks with strong earnings",
     performance: "+24.7%",
@@ -24,7 +24,7 @@ const strategies = [
   {
     title: "Balanced Income Portfolio",
     author: "Michael Chen",
-    avatar: "/placeholder-user.jpg",
+    avatar: "/assets/placeholder-user.png",
     description:
       "Dividend-focused strategy with a mix of blue-chip stocks and REITs for stable income",
     performance: "+11.3%",
@@ -34,7 +34,7 @@ const strategies = [
   {
     title: "Green Energy Revolution",
     author: "Emma Williams",
-    avatar: "/placeholder-user.jpg",
+    avatar: "/assets/placeholder-user.png",
     description:
       "Focused on renewable energy companies and sustainable technologies",
     performance: "+19.8%",
@@ -44,7 +44,7 @@ const strategies = [
   {
     title: "Small Cap Value Hunters",
     author: "David Rodriguez",
-    avatar: "/placeholder-user.jpg",
+    avatar: "/assets/placeholder-user.png",
     description:
       "Identifying undervalued small-cap companies with strong fundamentals",
     performance: "+16.5%",
