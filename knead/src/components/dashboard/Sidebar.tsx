@@ -1,5 +1,6 @@
 import {
   BookOpen,
+  ChevronDown,
   Code2,
   CreditCard,
   History,
@@ -19,8 +20,13 @@ import {
   SidebarGroup,
   SidebarGroupLabel,
   SidebarGroupContent,
-  SidebarSeparator,
+  SidebarRail,
 } from "@/components/ui/sidebar";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "../ui/collapsible";
 
 interface SidebarProps {
   activeTab: string;
@@ -55,99 +61,124 @@ export default function AppSidebar({
         </Link>
       </SidebarHeader>
       <SidebarContent className="overflow-x-hidden">
-        <SidebarGroup>
-          <SidebarGroupLabel>Main</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              <SidebarMenuItem>
-                <SidebarMenuButton
-                  isActive={activeTab === "strategy-builder"}
-                  onClick={() => setActiveTab("strategy-builder")}
-                  tooltip="Strategy Builder"
-                >
-                  <Code2 size={16} />
-                  <span>Strategy Builder</span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton
-                  isActive={activeTab === "backtesting"}
-                  onClick={() => setActiveTab("backtesting")}
-                  tooltip="Backtesting"
-                >
-                  <History size={16} />
-                  <span>Backtesting</span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton
-                  isActive={activeTab === "pre-built"}
-                  onClick={() => setActiveTab("pre-built")}
-                  tooltip="Pre-Built Strategies"
-                >
-                  <BookOpen size={16} />
-                  <span>Pre-Built Strategies</span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-        <SidebarSeparator />
-        <SidebarGroup>
-          <SidebarGroupLabel>Social</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              <SidebarMenuItem>
-                <SidebarMenuButton
-                  isActive={activeTab === "community"}
-                  onClick={() => setActiveTab("community")}
-                  tooltip="Community"
-                >
-                  <Users size={16} />
-                  <span>Community</span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton
-                  isActive={activeTab === "share"}
-                  onClick={() => setActiveTab("share")}
-                  tooltip="Share Strategies"
-                >
-                  <Share2 size={16} />
-                  <span>Share Strategies</span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-        <SidebarSeparator />
-        <SidebarGroup>
-          <SidebarGroupLabel>Account</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              <SidebarMenuItem>
-                <SidebarMenuButton
-                  isActive={activeTab === "account"}
-                  onClick={() => setActiveTab("account")}
-                  tooltip="Account Settings"
-                >
-                  <Settings size={16} />
-                  <span>Account Settings</span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton
-                  isActive={activeTab === "billing"}
-                  onClick={() => setActiveTab("billing")}
-                  tooltip="Billing"
-                >
-                  <CreditCard size={16} />
-                  <span>Billing</span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+        <Collapsible defaultOpen className="group/collapsible">
+          <SidebarGroup>
+            <SidebarGroupLabel asChild>
+              <CollapsibleTrigger>
+                Platform
+                <ChevronDown className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-180" />
+              </CollapsibleTrigger>
+            </SidebarGroupLabel>
+            <CollapsibleContent>
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton
+                      isActive={activeTab === "strategy-builder"}
+                      onClick={() => setActiveTab("strategy-builder")}
+                      tooltip="Strategy Builder"
+                    >
+                      <Code2 size={16} />
+                      <span>Strategy Builder</span>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton
+                      isActive={activeTab === "backtesting"}
+                      onClick={() => setActiveTab("backtesting")}
+                      tooltip="Backtesting"
+                    >
+                      <History size={16} />
+                      <span>Backtesting</span>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton
+                      isActive={activeTab === "pre-built"}
+                      onClick={() => setActiveTab("pre-built")}
+                      tooltip="Pre-Built Strategies"
+                    >
+                      <BookOpen size={16} />
+                      <span>Pre-Built Strategies</span>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </CollapsibleContent>
+          </SidebarGroup>
+        </Collapsible>
+        <Collapsible defaultOpen className="group/collapsible">
+          <SidebarGroup>
+            <SidebarGroupLabel asChild>
+              <CollapsibleTrigger>
+                Social
+                <ChevronDown className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-180" />
+              </CollapsibleTrigger>
+            </SidebarGroupLabel>
+            <CollapsibleContent>
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton
+                      isActive={activeTab === "community"}
+                      onClick={() => setActiveTab("community")}
+                      tooltip="Community"
+                    >
+                      <Users size={16} />
+                      <span>Community</span>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton
+                      isActive={activeTab === "share"}
+                      onClick={() => setActiveTab("share")}
+                      tooltip="Share Strategies"
+                    >
+                      <Share2 size={16} />
+                      <span>Share Strategies</span>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </CollapsibleContent>
+          </SidebarGroup>
+        </Collapsible>
+        <Collapsible defaultOpen className="group/collapsible">
+          <SidebarGroup>
+            <SidebarGroupLabel asChild>
+              <CollapsibleTrigger>
+                Account
+                <ChevronDown className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-180" />
+              </CollapsibleTrigger>
+            </SidebarGroupLabel>
+            <CollapsibleContent>
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton
+                      isActive={activeTab === "account"}
+                      onClick={() => setActiveTab("account")}
+                      tooltip="Account Settings"
+                    >
+                      <Settings size={16} />
+                      <span>Account Settings</span>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton
+                      isActive={activeTab === "billing"}
+                      onClick={() => setActiveTab("billing")}
+                      tooltip="Billing"
+                    >
+                      <CreditCard size={16} />
+                      <span>Billing</span>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </CollapsibleContent>
+          </SidebarGroup>
+        </Collapsible>
       </SidebarContent>
       <SidebarFooter className="border-t border-gray-200 dark:border-gray-800 p-4">
         <div className="flex items-center gap-2">
@@ -164,6 +195,7 @@ export default function AppSidebar({
           </div>
         </div>
       </SidebarFooter>
+      <SidebarRail />
     </Sidebar>
   );
 }
