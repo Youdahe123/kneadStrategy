@@ -1,3 +1,5 @@
+import { BarChart3, LineChart } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -13,7 +15,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { BarChart3, LineChart } from "lucide-react";
 
 export default function BacktestingModule() {
   return (

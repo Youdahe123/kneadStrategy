@@ -1,109 +1,78 @@
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ChevronDown, ChevronRight } from "lucide-react";
-import styled from "styled-components";
 
-const GridContainer = styled.div`
-  display: grid;
-  gap: 1.5rem;
-  background-color: ${({ theme }) => theme.cardBackground};
-  color: ${({ theme }) => theme.text};
-  padding: 1.5rem;
-`;
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-const HeaderSection = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-`;
-
-const Title = styled.h2`
-  font-size: 1.5rem;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-`;
-
-const ControlsGroup = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-`;
-
-const ViewToggle = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-  border-radius: 0.375rem;
-  border: 1px solid ${({ theme }) => theme.borderColor};
-  padding: 0.5rem 0.75rem;
-`;
-
-const StrategyGrid = styled.div`
-  display: grid;
-  gap: 1.5rem;
-  @media (min-width: 640px) {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  @media (min-width: 1024px) {
-    grid-template-columns: repeat(3, 1fr);
-  }
-`;
-
-const CardContentStyled = styled(CardContent)`
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.5rem;
-  font-size: 0.875rem;
-`;
-
-const TabsContentStyled = styled(TabsContent)`
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-`;
-
-const CenterContainer = styled.div`
-  display: flex;
-  justify-content: center;
-  align-items: center;
-`;
-
-const PlaceholderContainer = styled.div`
-  display: flex;
-  height: 18.75rem;
-  align-items: center;
-  justify-content: center;
-  border-radius: 0.375rem;
-  border: 1px dashed ${({ theme }) => theme.borderColor};
-`;
-
-const PlaceholderContent = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-  text-align: center;
-  color: ${({ theme }) => theme.muted};
-`;
-
-const PlaceholderTitle = styled.h3`
-  font-size: 1.125rem;
-  font-weight: 500;
-`;
-
-const PlaceholderText = styled.p`
-  font-size: 0.875rem;
-  color: ${({ theme }) => theme.muted};
-`;
+const strategies = [
+  {
+    title: "Global Technology Leaders",
+    description:
+      "High-growth technology companies with strong market positions",
+    performance: "+18.4%",
+    risk: "Aggressive",
+    category: "Technology Focus",
+  },
+  {
+    title: "Dividend Aristocrats",
+    description: "Companies with 25+ years of dividend increases",
+    performance: "+9.2%",
+    risk: "Conservative",
+    category: "Dividend Growth",
+  },
+  {
+    title: "ESG Champions",
+    description: "Top-rated companies for environmental and social governance",
+    performance: "+12.7%",
+    risk: "Moderate",
+    category: "ESG",
+  },
+  {
+    title: "All-Weather Portfolio",
+    description:
+      "Balanced allocation designed to perform in any market condition",
+    performance: "+10.5%",
+    risk: "Conservative",
+    category: "Diversification",
+  },
+  {
+    title: "Emerging Markets Growth",
+    description: "High-potential companies in developing economies",
+    performance: "+15.8%",
+    risk: "Aggressive",
+    category: "Long Term",
+  },
+  {
+    title: "AI & Automation",
+    description: "Companies leading in artificial intelligence and automation",
+    performance: "+22.1%",
+    risk: "Very Aggressive",
+    category: "Technology Focus",
+  },
+];
 
 export default function PreBuiltStrategies() {
   return (
-    <GridContainer>
-      <HeaderSection>
-        <Title>Pre-Built Strategies</Title>
-        <ControlsGroup>
+    <div className="grid gap-6 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-gray-100 p-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold tracking-tight">
+          Pre-Built Strategies
+        </h2>
+        <div className="flex items-center gap-2">
           <Select defaultValue="popular">
             <SelectTrigger style={{ width: "180px" }}>
               <SelectValue placeholder="Sort by" />
@@ -115,18 +84,26 @@ export default function PreBuiltStrategies() {
               <SelectItem value="risk">Lowest Risk</SelectItem>
             </SelectContent>
           </Select>
-          <ViewToggle>
-            <Button variant="ghost" size="icon" style={{ height: "1.25rem", width: "1.25rem" }}>
+          <div className="flex items-center gap-1 rounded-md border border-gray-200 dark:border-gray-700 px-3 py-2">
+            <Button
+              variant="ghost"
+              size="icon"
+              style={{ height: "1.25rem", width: "1.25rem" }}
+            >
               <ChevronDown style={{ height: "1rem", width: "1rem" }} />
               <span className="sr-only">List view</span>
             </Button>
-            <Button variant="ghost" size="icon" style={{ height: "1.25rem", width: "1.25rem" }}>
+            <Button
+              variant="ghost"
+              size="icon"
+              style={{ height: "1.25rem", width: "1.25rem" }}
+            >
               <ChevronRight style={{ height: "1rem", width: "1rem" }} />
               <span className="sr-only">Grid view</span>
             </Button>
-          </ViewToggle>
-        </ControlsGroup>
-      </HeaderSection>
+          </div>
+        </div>
+      </div>
       <Tabs defaultValue="all">
         <TabsList style={{ marginBottom: "1rem" }}>
           <TabsTrigger value="all">All Strategies</TabsTrigger>
@@ -136,61 +113,20 @@ export default function PreBuiltStrategies() {
           <TabsTrigger value="esg">ESG</TabsTrigger>
           <TabsTrigger value="diversified">Diversification</TabsTrigger>
         </TabsList>
-        <TabsContentStyled value="all">
-          <StrategyGrid>
-            {[
-              {
-                title: "Global Technology Leaders",
-                description: "High-growth technology companies with strong market positions",
-                performance: "+18.4%",
-                risk: "Aggressive",
-                category: "Technology Focus",
-              },
-              {
-                title: "Dividend Aristocrats",
-                description: "Companies with 25+ years of dividend increases",
-                performance: "+9.2%",
-                risk: "Conservative",
-                category: "Dividend Growth",
-              },
-              {
-                title: "ESG Champions",
-                description: "Top-rated companies for environmental and social governance",
-                performance: "+12.7%",
-                risk: "Moderate",
-                category: "ESG",
-              },
-              {
-                title: "All-Weather Portfolio",
-                description: "Balanced allocation designed to perform in any market condition",
-                performance: "+10.5%",
-                risk: "Conservative",
-                category: "Diversification",
-              },
-              {
-                title: "Emerging Markets Growth",
-                description: "High-potential companies in developing economies",
-                performance: "+15.8%",
-                risk: "Aggressive",
-                category: "Long Term",
-              },
-              {
-                title: "AI & Automation",
-                description: "Companies leading in artificial intelligence and automation",
-                performance: "+22.1%",
-                risk: "Very Aggressive",
-                category: "Technology Focus",
-              },
-            ].map((strategy, index) => (
+        <TabsContent className="flex flex-col gap-4" value="all">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {strategies.map((strategy, index) => (
               <Card key={index}>
                 <CardHeader>
                   <CardTitle>{strategy.title}</CardTitle>
                   <CardDescription>{strategy.description}</CardDescription>
                 </CardHeader>
-                <CardContentStyled>
+                <CardContent className="grid grid-cols-2 gap-2 text-sm">
                   <div>
                     <p style={{ color: "#6b7280" }}>Annual Return</p>
-                    <p style={{ fontWeight: 500, color: "#22c55e" }}>{strategy.performance}</p>
+                    <p style={{ fontWeight: 500, color: "#22c55e" }}>
+                      {strategy.performance}
+                    </p>
                   </div>
                   <div>
                     <p style={{ color: "#6b7280" }}>Risk Level</p>
@@ -204,7 +140,7 @@ export default function PreBuiltStrategies() {
                     <p style={{ color: "#6b7280" }}>Users</p>
                     <p style={{ fontWeight: 500 }}>2.4k+</p>
                   </div>
-                </CardContentStyled>
+                </CardContent>
                 <CardFooter style={{ display: "flex", gap: "0.5rem" }}>
                   <Button variant="outline" style={{ width: "100%" }}>
                     Preview
@@ -213,52 +149,68 @@ export default function PreBuiltStrategies() {
                 </CardFooter>
               </Card>
             ))}
-          </StrategyGrid>
-          <CenterContainer>
+          </div>
+          <div className="flex justify-center items-center">
             <Button variant="outline">Load More Strategies</Button>
-          </CenterContainer>
-        </TabsContentStyled>
+          </div>
+        </TabsContent>
         <TabsContent value="long-term">
-          <PlaceholderContainer>
-            <PlaceholderContent>
-              <PlaceholderTitle>Long Term Strategies</PlaceholderTitle>
-              <PlaceholderText>Long-term investment strategies will appear here</PlaceholderText>
-            </PlaceholderContent>
-          </PlaceholderContainer>
+          <div className="flex h-[18.75rem] items-center justify-center rounded-md border border-dashed border-gray-200 dark:border-gray-700">
+            <div className="flex flex-col items-center gap-2 text-center text-gray-500 dark:text-gray-400">
+              <h3 className="text-lg font-medium">Long Term Strategies</h3>
+              <p className="text-sm text-gray-500 dark:text-gray-400">
+                Long-term investment strategies will appear here
+              </p>
+            </div>
+          </div>
         </TabsContent>
         <TabsContent value="tech">
-          <PlaceholderContainer>
-            <PlaceholderContent>
-              <PlaceholderTitle>Technology Focus Strategies</PlaceholderTitle>
-              <PlaceholderText>Technology-focused investment strategies will appear here</PlaceholderText>
-            </PlaceholderContent>
-          </PlaceholderContainer>
+          <div className="flex h-[18.75rem] items-center justify-center rounded-md border border-dashed border-gray-200 dark:border-gray-700">
+            <div className="flex flex-col items-center gap-2 text-center text-gray-500 dark:text-gray-400">
+              <h3 className="text-lg font-medium">
+                Technology Focus Strategies
+              </h3>
+              <p className="text-sm text-gray-500 dark:text-gray-400">
+                Technology-focused investment strategies will appear here
+              </p>
+            </div>
+          </div>
         </TabsContent>
         <TabsContent value="dividend">
-          <PlaceholderContainer>
-            <PlaceholderContent>
-              <PlaceholderTitle>Dividend Growth Strategies</PlaceholderTitle>
-              <PlaceholderText>Dividend growth investment strategies will appear here</PlaceholderText>
-            </PlaceholderContent>
-          </PlaceholderContainer>
+          <div className="flex h-[18.75rem] items-center justify-center rounded-md border border-dashed border-gray-200 dark:border-gray-700">
+            <div className="flex flex-col items-center gap-2 text-center text-gray-500 dark:text-gray-400">
+              <h3 className="text-lg font-medium">
+                Dividend Growth Strategies
+              </h3>
+              <p className="text-sm text-gray-500 dark:text-gray-400">
+                Dividend growth investment strategies will appear here
+              </p>
+            </div>
+          </div>
         </TabsContent>
         <TabsContent value="esg">
-          <PlaceholderContainer>
-            <PlaceholderContent>
-              <PlaceholderTitle>ESG Strategies</PlaceholderTitle>
-              <PlaceholderText>ESG investment strategies will appear here</PlaceholderText>
-            </PlaceholderContent>
-          </PlaceholderContainer>
+          <div className="flex h-[18.75rem] items-center justify-center rounded-md border border-dashed border-gray-200 dark:border-gray-700">
+            <div className="flex flex-col items-center gap-2 text-center text-gray-500 dark:text-gray-400">
+              <h3 className="text-lg font-medium">ESG Strategies</h3>
+              <p className="text-sm text-gray-500 dark:text-gray-400">
+                ESG investment strategies will appear here
+              </p>
+            </div>
+          </div>
         </TabsContent>
         <TabsContent value="diversified">
-          <PlaceholderContainer>
-            <PlaceholderContent>
-              <PlaceholderTitle>Diversification Strategies</PlaceholderTitle>
-              <PlaceholderText>Diversified investment strategies will appear here</PlaceholderText>
-            </PlaceholderContent>
-          </PlaceholderContainer>
+          <div className="flex h-[18.75rem] items-center justify-center rounded-md border border-dashed border-gray-200 dark:border-gray-700">
+            <div className="flex flex-col items-center gap-2 text-center text-gray-500 dark:text-gray-400">
+              <h3 className="text-lg font-medium">
+                Diversification Strategies
+              </h3>
+              <p className="text-sm text-gray-500 dark:text-gray-400">
+                Diversified investment strategies will appear here
+              </p>
+            </div>
+          </div>
         </TabsContent>
       </Tabs>
-    </GridContainer>
+    </div>
   );
 }
