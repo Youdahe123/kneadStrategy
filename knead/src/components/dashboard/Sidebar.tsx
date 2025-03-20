@@ -37,7 +37,7 @@ export default function AppSidebar({
 }: SidebarProps) {
   return (
     <Sidebar className="border-r border-gray-200 dark:border-gray-800">
-      <SidebarHeader className="flex h-14 items-center border-b border-gray-200 dark:border-gray-800 px-4">
+      <SidebarHeader className="flex h-16 items-center justify-center border-b border-gray-200 dark:border-gray-800">
         <Link
           className="flex items-center gap-2 font-semibold text-[color:var(--text)] no-underline"
           to="/dashboard"
@@ -46,9 +46,12 @@ export default function AppSidebar({
           <img
             src="/assets/kneadlogo.jpeg"
             alt="Knead Logo"
-            width={24}
-            height={24}
+            width={32}
+            height={32}
+            className="rounded-sm"
           />
+
+          <span className="text-lg font-medium">Knead</span>
         </Link>
       </SidebarHeader>
       <SidebarContent className="overflow-x-hidden">
@@ -150,14 +153,14 @@ export default function AppSidebar({
         <div className="flex items-center gap-2">
           <img
             className="rounded-full size-8"
-            src="/placeholder-user.jpg"
+            src="/assets/placeholder-user.png"
             alt="User avatar"
           />
           <div className="flex flex-col">
             <span className="text-sm font-medium text-[color:var(--text)]">
               John Doe
             </span>
-            <span className="text-xs text-[color:var(--muted)]">Pro Plan</span>
+            <span className="text-xs text-muted-foreground">Pro Plan</span>
           </div>
         </div>
       </SidebarFooter>
