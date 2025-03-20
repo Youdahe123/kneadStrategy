@@ -272,7 +272,7 @@ const AccountCreationForm: React.FC = () => {
               </p>
             )}
           </div>
-          <div className="flex gap-4 md:flex-row flex-col md:gap-4 gap-0">
+          <div className="flex gap-0 md:flex-row flex-col md:gap-4">
             <div className="mb-4">
               <label
                 className="block mb-2 font-medium text-gray-600"
@@ -365,7 +365,7 @@ const AccountCreationForm: React.FC = () => {
           <h2 className="text-xl mb-6 text-blue-600 border-b border-gray-200 pb-2">
             Identity Information
           </h2>
-          <div className="flex gap-4 md:flex-row flex-col md:gap-4 gap-0">
+          <div className="flex gap-0 md:flex-row flex-col md:gap-4">
             <div className="mb-4">
               <label
                 className="block mb-2 font-medium text-gray-600"

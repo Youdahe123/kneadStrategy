@@ -5,9 +5,9 @@ import {
   Routes,
   useNavigate,
 } from "react-router-dom";
-import LoginForm from "./components/login";
-import SignUpForm from "./components/signup";
-import Success from "./components/success";
+import LoginForm from "./components/Login";
+import SignUpForm from "./components/SignUp";
+import Success from "./components/Success";
 import AccountCreationForm from "./components/AccountForm";
 import TradingDashboard from "./components/dashboard/TradingDashboard";
 

@@ -18,6 +18,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
 
 export default function StrategyBuilder() {
   return (
@@ -41,12 +42,7 @@ export default function StrategyBuilder() {
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
             <div className="flex flex-col gap-2">
-              <label
-                className="text-sm font-medium text-gray-900 dark:text-gray-100"
-                htmlFor="strategy-name"
-              >
-                Strategy Name
-              </label>
+              <Label htmlFor="strategy-name">Strategy Name</Label>
               <Input id="strategy-name" placeholder="My Growth Strategy" />
             </div>
             <div className="flex flex-col gap-2">
