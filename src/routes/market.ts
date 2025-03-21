@@ -1,94 +1,216 @@
-import * as express from 'express';
-import { Router, Request, Response } from 'express';
+import express from "express";
+import { AlpacaTraderClient } from "../alpacaTraderClient";
 import axios from "axios";
-import cors from "cors";
-import { AlpacaClient } from "../alpacaClient"; 
 
-export const router = Router();
-router.use(cors());
-router.use(express.json());
+const router = express.Router();
+const alpacaClient = AlpacaTraderClient.getInstance();
 
-let alpacaClient: AlpacaClient;
-
-
-
-
-(async () => {
+router.get("/auctions", async (req, res) => {
     try {
-        alpacaClient = new AlpacaClient(true);
-        console.log("Client initialized");
-    } catch (error) {
-        console.error("Wasn't able to initialize the client:", error);
-        process.exit(1); 
+        const { symbol, start, end, limit, feed } = req.query;
+        const credentials = alpacaClient.getCredentials();
+        
+        const response = await axios.get(`https://data.alpaca.markets/v2/stocks/${symbol}/auctions`, {
+            params: {
+                start,
+                end,
+                limit,
+                feed
+            },
+            headers: {
+                "APCA-API-KEY-ID": credentials.keyId,
+                "APCA-API-SECRET-KEY": credentials.secretKey
+            }
+        });
+        
+        res.json(response.data);
+    } catch (error: any) {
+        res.status(500).json({ error: error.message });
     }
-})();
+});
 
-
-
-router.get("/barsHistorical", async (req: Request, res: Response) => {
+router.get("/bars", async (req, res) => {
     try {
-        const { symbol, timeframe, start, end, limit, adjustment, asof, feed, currency, sort } = req.query;
-
-        if (!symbol || !timeframe || !start || !end || !limit) {
-            return res.status(400).json({ error: "Missing required bars parameters" });
-        }
-
-        if (!alpacaClient) {
-            return res.status(500).json({ error: "Alpaca Client not initialized" });
-        }
-
-        const order = await alpacaClient.barDataHistorical({
+        const { symbol, timeframe, start, end, limit, adjustment, asof, sort, feed, currency } = req.query;
+        const bars = await alpacaClient.barDataHistorical({
             symbol: symbol as string,
             timeframe: timeframe as string,
             start: start as string,
             end: end as string,
-            limit: parseInt(limit as string, 10),
-            adjustment: adjustment as "raw" | "split" | "dividend" | "all" || "raw",
-            asof: asof as string || undefined,
-            feed: feed as "sip" | "iex" | "otc" | "boats" || "sip",
-            currency: currency as "USD" || "USD",
-            sort: sort as "asc" | "desc" || "asc"
+            limit: limit ? parseInt(limit as string) : undefined,
+            adjustment: adjustment as "raw" | "split" | "dividend" | "all",
+            asof: asof as string,
+            sort: sort as "asc" | "desc",
+            feed: feed as "sip" | "iex" | "otc" | "boats",
+            currency: currency as "USD"
         });
-
-        console.log("Bar data grabbed successfully:", order);
-        res.status(200).json(order);
+        res.json(bars);
     } catch (error: any) {
-        console.error("Error grabbing bar data:", error.response?.data || error.message);
-        res.status(error.response?.status || 500).json({
-            error: "Failed to grab bar data",
-            details: error.response?.data || error.message,
-        });
+        res.status(500).json({ error: error.message });
     }
 });
 
-
-router.get("/tickerLogo", async (req: Request, res: Response) => {
+router.get("/bars/latest", async (req, res) => {
     try {
-        const { symbol, placeholder = true} = req.query;
-
-        if (!symbol) {
-            return res.status(400).json({ error: "Missing required bars parameters" });
-        }
-
-        if (!alpacaClient) {
-            return res.status(500).json({ error: "Alpaca Client not initialized" });
-        }
-
+        const { symbol, timeframe, adjustment, feed, currency } = req.query;
+        const credentials = alpacaClient.getCredentials();
         
-        const data = await alpacaClient.getTickerLogo(symbol as string);
-       
-
-        console.log("Logo grabbed successfully", data);
-        res.status(200).json(data);
-    } catch (error: any) {
-        console.error("Error grabbing the logo", error.response?.data || error.message);
-        res.status(error.response?.status || 500).json({
-            error: "Failed to grab logo",
-            details: error.response?.data || error.message,
+        const response = await axios.get(`https://data.alpaca.markets/v2/stocks/${symbol}/bars/latest`, {
+            params: {
+                timeframe,
+                adjustment,
+                feed,
+                currency
+            },
+            headers: {
+                "APCA-API-KEY-ID": credentials.keyId,
+                "APCA-API-SECRET-KEY": credentials.secretKey
+            }
         });
+        
+        res.json(response.data);
+    } catch (error: any) {
+        res.status(500).json({ error: error.message });
     }
 });
 
+router.get("/conditions", async (req, res) => {
+    try {
+        const credentials = alpacaClient.getCredentials();
+        
+        const response = await axios.get("https://data.alpaca.markets/v2/stocks/conditions", {
+            headers: {
+                "APCA-API-KEY-ID": credentials.keyId,
+                "APCA-API-SECRET-KEY": credentials.secretKey
+            }
+        });
+        
+        res.json(response.data);
+    } catch (error: any) {
+        res.status(500).json({ error: error.message });
+    }
+});
 
+router.get("/exchanges", async (req, res) => {
+    try {
+        const credentials = alpacaClient.getCredentials();
+        
+        const response = await axios.get("https://data.alpaca.markets/v2/stocks/exchanges", {
+            headers: {
+                "APCA-API-KEY-ID": credentials.keyId,
+                "APCA-API-SECRET-KEY": credentials.secretKey
+            }
+        });
+        
+        res.json(response.data);
+    } catch (error: any) {
+        res.status(500).json({ error: error.message });
+    }
+});
 
-export default router;
+router.get("/quotes", async (req, res) => {
+    try {
+        const { symbol, start, end, limit, feed } = req.query;
+        const credentials = alpacaClient.getCredentials();
+        
+        const response = await axios.get(`https://data.alpaca.markets/v2/stocks/${symbol}/quotes`, {
+            params: {
+                start,
+                end,
+                limit,
+                feed
+            },
+            headers: {
+                "APCA-API-KEY-ID": credentials.keyId,
+                "APCA-API-SECRET-KEY": credentials.secretKey
+            }
+        });
+        
+        res.json(response.data);
+    } catch (error: any) {
+        res.status(500).json({ error: error.message });
+    }
+});
+
+router.get("/quotes/latest", async (req, res) => {
+    try {
+        const { symbol, feed } = req.query;
+        const credentials = alpacaClient.getCredentials();
+        
+        const response = await axios.get(`https://data.alpaca.markets/v2/stocks/${symbol}/quotes/latest`, {
+            params: { feed },
+            headers: {
+                "APCA-API-KEY-ID": credentials.keyId,
+                "APCA-API-SECRET-KEY": credentials.secretKey
+            }
+        });
+        
+        res.json(response.data);
+    } catch (error: any) {
+        res.status(500).json({ error: error.message });
+    }
+});
+
+router.get("/snapshots", async (req, res) => {
+    try {
+        const { symbols } = req.query;
+        const credentials = alpacaClient.getCredentials();
+        
+        const response = await axios.get("https://data.alpaca.markets/v2/stocks/snapshots", {
+            params: { symbols },
+            headers: {
+                "APCA-API-KEY-ID": credentials.keyId,
+                "APCA-API-SECRET-KEY": credentials.secretKey
+            }
+        });
+        
+        res.json(response.data);
+    } catch (error: any) {
+        res.status(500).json({ error: error.message });
+    }
+});
+
+router.get("/trades", async (req, res) => {
+    try {
+        const { symbol, start, end, limit, feed } = req.query;
+        const credentials = alpacaClient.getCredentials();
+        
+        const response = await axios.get(`https://data.alpaca.markets/v2/stocks/${symbol}/trades`, {
+            params: {
+                start,
+                end,
+                limit,
+                feed
+            },
+            headers: {
+                "APCA-API-KEY-ID": credentials.keyId,
+                "APCA-API-SECRET-KEY": credentials.secretKey
+            }
+        });
+        
+        res.json(response.data);
+    } catch (error: any) {
+        res.status(500).json({ error: error.message });
+    }
+});
+
+router.get("/trades/latest", async (req, res) => {
+    try {
+        const { symbol, feed } = req.query;
+        const credentials = alpacaClient.getCredentials();
+        
+        const response = await axios.get(`https://data.alpaca.markets/v2/stocks/${symbol}/trades/latest`, {
+            params: { feed },
+            headers: {
+                "APCA-API-KEY-ID": credentials.keyId,
+                "APCA-API-SECRET-KEY": credentials.secretKey
+            }
+        });
+        
+        res.json(response.data);
+    } catch (error: any) {
+        res.status(500).json({ error: error.message });
+    }
+});
+
+export { router };
