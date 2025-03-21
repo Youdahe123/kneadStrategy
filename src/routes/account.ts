@@ -2,26 +2,13 @@ import * as express from 'express';
 import { Router, Request, Response } from 'express';
 import axios from "axios";
 import cors from "cors";
-import { AlpacaClient } from "../alpacaClient"; 
+import { AlpacaBrokerClient } from "../alpacaBrokerClient"; 
 
 export const router = Router();
 router.use(cors());
 router.use(express.json());
 
-let alpacaClient: AlpacaClient;
-
-
-
-(async () => {
-    try {
-        alpacaClient = new AlpacaClient();
-        console.log("Client initialized");
-    } catch (error) {
-        console.error("Wasn't able to initialize the client:", error);
-        process.exit(1); 
-    }
-})();
-
+const alpacaClient = AlpacaBrokerClient.getInstance();
 
 router.post("/createAccount", async (req: Request, res: Response) => {
     try {
