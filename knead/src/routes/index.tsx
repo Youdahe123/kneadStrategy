@@ -9,57 +9,15 @@ const LoginForm = lazy(() => import("@/pages/auth/Login"));
 const SignUpForm = lazy(() => import("@/pages/auth/SignUp"));
 const Success = lazy(() => import("@/pages/auth/Success"));
 const AccountCreationForm = lazy(() => import("@/pages/auth/AccountForm"));
-const StrategyBuilder = lazy(
-  () =>
-    new Promise<typeof import("@/pages/dashboard/StrategyBuilder")>(
-      (resolve) => {
-        // 2 second delay
-        setTimeout(() => {
-          import("@/pages/dashboard/StrategyBuilder").then((module) =>
-            resolve(module)
-          );
-        }, 2000);
-      }
-    )
-);
+const StrategyBuilder = lazy(() => import("@/pages/dashboard/StrategyBuilder"));
 const BacktestingModule = lazy(
-  () =>
-    new Promise<typeof import("@/pages/dashboard/BacktestingModule")>(
-      (resolve) => {
-        // 2 second delay
-        setTimeout(() => {
-          import("@/pages/dashboard/BacktestingModule").then((module) =>
-            resolve(module)
-          );
-        }, 2000);
-      }
-    )
+  () => import("@/pages/dashboard/BacktestingModule")
 );
 const PreBuiltStrategies = lazy(
-  () =>
-    new Promise<typeof import("@/pages/dashboard/PreBuiltStrategies")>(
-      (resolve) => {
-        // 2 second delay
-        setTimeout(() => {
-          import("@/pages/dashboard/PreBuiltStrategies").then((module) =>
-            resolve(module)
-          );
-        }, 2000);
-      }
-    )
+  () => import("@/pages/dashboard/PreBuiltStrategies")
 );
 const CommunitySection = lazy(
-  () =>
-    new Promise<typeof import("@/pages/dashboard/CommunitySection")>(
-      (resolve) => {
-        // 2 second delay
-        setTimeout(() => {
-          import("@/pages/dashboard/CommunitySection").then((module) =>
-            resolve(module)
-          );
-        }, 2000);
-      }
-    )
+  () => import("@/pages/dashboard/CommunitySection")
 );
 
 const AccountSettings = lazy(() => import("@/pages/dashboard/AccountSettings"));
