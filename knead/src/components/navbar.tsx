@@ -1,12 +1,12 @@
 import { Button } from "@/components/ui/button";
 import { SidebarTrigger } from "@/components/ui/sidebar";
-import { ModeToggle } from "../mode-toggle";
+import { ModeToggle } from "@/components/mode-toggle";
 
 interface HeaderProps {
   activeTab: string;
 }
 
-export default function Header({ activeTab }: HeaderProps) {
+export default function Navbar({ activeTab }: HeaderProps) {
   return (
     <header className="flex h-14 items-center gap-4 border-b border-border bg-sidebar px-6">
       <SidebarTrigger className="cursor-pointer" />

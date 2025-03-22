@@ -3,7 +3,7 @@ import { FaRocket, FaShieldAlt, FaChartLine } from "react-icons/fa";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { createUserWithEmailAndPassword } from "firebase/auth";
-import { auth } from "../firebaseConfig";
+import { auth } from "@/firebaseConfig";
 import { Link } from "react-router-dom";
 
 const SignUpForm = () => {
