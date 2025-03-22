@@ -4,26 +4,24 @@ import { createBrowserRouter, Navigate, type RouteObject } from "react-router";
 import DashboardLayout from "@/components/layouts/DashboardLayout";
 import ProtectedRoute from "@/components/protected-route";
 import SuspenseWrapper from "@/components/ui/suspense-wrapper";
-import Trade from "@/pages/dashboard/Trade";
+import Trade from "@/pages/platform/Trade";
 
 const LoginForm = lazy(() => import("@/pages/auth/Login"));
 const SignUpForm = lazy(() => import("@/pages/auth/SignUp"));
 const Success = lazy(() => import("@/pages/auth/Success"));
 const AccountCreationForm = lazy(() => import("@/pages/auth/AccountForm"));
-const StrategyBuilder = lazy(() => import("@/pages/dashboard/StrategyBuilder"));
+const StrategyBuilder = lazy(() => import("@/pages/platform/StrategyBuilder"));
 const BacktestingModule = lazy(
-  () => import("@/pages/dashboard/BacktestingModule")
+  () => import("@/pages/platform/BacktestingModule")
 );
 const PreBuiltStrategies = lazy(
-  () => import("@/pages/dashboard/PreBuiltStrategies")
+  () => import("@/pages/platform/PreBuiltStrategies")
 );
-const CommunitySection = lazy(
-  () => import("@/pages/dashboard/CommunitySection")
-);
+const CommunitySection = lazy(() => import("@/pages/social/CommunitySection"));
 
-const AccountSettings = lazy(() => import("@/pages/dashboard/AccountSettings"));
-const ShareStrategies = lazy(() => import("@/pages/dashboard/ShareStrategies"));
-const Billing = lazy(() => import("@/pages/dashboard/Billing"));
+const AccountSettings = lazy(() => import("@/pages/account/AccountSettings"));
+const ShareStrategies = lazy(() => import("@/pages/social/ShareStrategies"));
+const Billing = lazy(() => import("@/pages/account/Billing"));
 
 const routes: RouteObject[] = [
   {
