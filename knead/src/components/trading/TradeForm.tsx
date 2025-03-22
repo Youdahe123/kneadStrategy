@@ -1,6 +1,7 @@
 import { useState } from "react";
 import axios from "axios";
 
+// UI Components
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -60,7 +61,7 @@ export default function TradeForm() {
   const [timeInForce, setTimeInForce] = useState<"day" | "gtc" | "ioc" | "fok">(
     "gtc"
   );
-  const [limitPrice, setLimitPrice] = useState<number | null>(null);
+  const [limitPrice, setLimitPrice] = useState<string>("");
 
   // API response state
   const [isLoading, setIsLoading] = useState(false);
@@ -68,12 +69,14 @@ export default function TradeForm() {
   const [orderResponse, setOrderResponse] = useState<OrderResponse | null>(
     null
   );
+  const [debugData, setDebugData] = useState<any>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
     setError(null);
     setOrderResponse(null);
+    setDebugData(null);
 
     try {
       // Validate form
@@ -85,19 +88,29 @@ export default function TradeForm() {
         throw new Error("Quantity must be greater than 0");
       }
 
-      if (orderType === "limit" && (!limitPrice || limitPrice <= 0)) {
+      if (
+        orderType === "limit" &&
+        (!limitPrice || parseFloat(limitPrice) <= 0)
+      ) {
         throw new Error("Limit price is required for limit orders");
       }
 
       // Prepare order data
-      const orderData = {
+      let orderData: any = {
         symbol: symbol.toUpperCase(),
         qty: quantity,
         side,
         type: orderType,
         time_in_force: timeInForce,
-        ...(orderType === "limit" && limitPrice && { limit_price: limitPrice }),
       };
+
+      // Add limit price explicitly when order type is limit
+      if (orderType === "limit") {
+        orderData.limit_price = limitPrice;
+      }
+
+      // For debugging, save the order data
+      setDebugData(orderData);
 
       // Submit order to API
       const response = await axios.post(
@@ -117,12 +130,12 @@ export default function TradeForm() {
   };
 
   return (
-    <div className="max-w-xl mx-auto my-8">
+    <div className="max-w-xl mx-auto my-2">
       <Card>
         <CardHeader>
           <CardTitle>Place Stock Order</CardTitle>
           <CardDescription>
-            Enter the details to place a stock order through Knead
+            Enter the details to place a stock order
           </CardDescription>
         </CardHeader>
         <form onSubmit={handleSubmit}>
@@ -161,7 +174,7 @@ export default function TradeForm() {
             <div className="space-y-2">
               <Label htmlFor="side">Side</Label>
               <Select
-                defaultValue={side}
+                value={side}
                 onValueChange={(value) => setSide(value as "buy" | "sell")}
               >
                 <SelectTrigger>
@@ -177,10 +190,14 @@ export default function TradeForm() {
             <div className="space-y-2">
               <Label htmlFor="orderType">Order Type</Label>
               <Select
-                defaultValue={orderType}
-                onValueChange={(value) =>
-                  setOrderType(value as "market" | "limit")
-                }
+                value={orderType}
+                onValueChange={(value) => {
+                  setOrderType(value as "market" | "limit");
+                  // Reset limit price if changing from limit to market
+                  if (value !== "limit") {
+                    setLimitPrice("");
+                  }
+                }}
               >
                 <SelectTrigger>
                   <SelectValue placeholder="Select order type" />
@@ -200,10 +217,9 @@ export default function TradeForm() {
                   type="number"
                   min="0.01"
                   step="0.01"
-                  value={limitPrice || ""}
-                  onChange={(e) =>
-                    setLimitPrice(parseFloat(e.target.value) || null)
-                  }
+                  value={limitPrice}
+                  onChange={(e) => setLimitPrice(e.target.value)}
+                  required
                 />
               </div>
             )}
@@ -211,7 +227,7 @@ export default function TradeForm() {
             <div className="space-y-2">
               <Label htmlFor="timeInForce">Time In Force</Label>
               <Select
-                defaultValue={timeInForce}
+                value={timeInForce}
                 onValueChange={(value) =>
                   setTimeInForce(value as "day" | "gtc" | "ioc" | "fok")
                 }
@@ -239,9 +255,10 @@ export default function TradeForm() {
                 setSide("buy");
                 setOrderType("market");
                 setTimeInForce("gtc");
-                setLimitPrice(null);
+                setLimitPrice("");
                 setOrderResponse(null);
                 setError(null);
+                setDebugData(null);
               }}
             >
               Reset
@@ -252,6 +269,20 @@ export default function TradeForm() {
           </CardFooter>
         </form>
       </Card>
+
+      {debugData && (
+        <Card className="mt-6">
+          <CardHeader>
+            <CardTitle>Debug: Order Data Sent</CardTitle>
+            <CardDescription>Data being sent to API</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <pre className="bg-muted p-4 rounded-md overflow-auto text-xs">
+              {JSON.stringify(debugData, null, 2)}
+            </pre>
+          </CardContent>
+        </Card>
+      )}
 
       {orderResponse && (
         <Card className="mt-6">

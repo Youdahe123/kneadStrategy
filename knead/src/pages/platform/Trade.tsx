@@ -1,6 +1,6 @@
 import { useState } from "react";
-import SimpleTradeForm from "@/components/TradeForm";
-import TradeHistory from "@/components/TradeHistory";
+import SimpleTradeForm from "@/components/trading/TradeForm";
+import TradeHistory from "@/components/trading/TradeHistory";
 import {
   Card,
   CardContent,
@@ -39,7 +39,7 @@ export default function Trade() {
               <SimpleTradeForm />
             </div>
 
-            <div className="md:col-span-1">
+            <div className="md:col-span-1 my-2">
               <Card className="h-full">
                 <CardHeader>
                   <CardTitle>Market Overview</CardTitle>
