@@ -190,14 +190,16 @@ const SignUpForm = () => {
             </div>
           </CardContent>
           <CardFooter className="text-xs text-muted-foreground text-center">
-            By signing up, you agree to our{" "}
-            <Link to="/terms" className="underline hover:text-foreground">
-              Terms of Service
-            </Link>{" "}
-            and{" "}
-            <Link to="/privacy" className="underline hover:text-foreground">
-              Privacy Policy
-            </Link>
+            <p className="text-xs text-muted-foreground">
+              By logging in, you agree to our{" "}
+              <Link to="/terms" className="underline hover:text-foreground">
+                Terms of Service
+              </Link>{" "}
+              and{" "}
+              <Link to="/privacy" className="underline hover:text-foreground">
+                Privacy Policy
+              </Link>
+            </p>
           </CardFooter>
         </Card>
       </div>
@@ -214,7 +216,7 @@ const SignUpForm = () => {
           </div>
 
           <div className="grid gap-6">
-            <div className="flex gap-4 items-start rounded-lg border border-border bg-card p-4 shadow-sm">
+            <div className="flex gap-4 items-start rounded-lg border border-border bg-card p-4 shadow-sm transition-transform hover:translate-y-[-2px]">
               <div className="rounded-full bg-primary/10 p-3 text-primary">
                 <FaRocket className="h-5 w-5" />
               </div>
@@ -227,7 +229,7 @@ const SignUpForm = () => {
               </div>
             </div>
 
-            <div className="flex gap-4 items-start rounded-lg border border-border bg-card p-4 shadow-sm">
+            <div className="flex gap-4 items-start rounded-lg border border-border bg-card p-4 shadow-sm transition-transform hover:translate-y-[-2px]">
               <div className="rounded-full bg-primary/10 p-3 text-primary">
                 <FaShieldAlt className="h-5 w-5" />
               </div>
@@ -240,7 +242,7 @@ const SignUpForm = () => {
               </div>
             </div>
 
-            <div className="flex gap-4 items-start rounded-lg border border-border bg-card p-4 shadow-sm">
+            <div className="flex gap-4 items-start rounded-lg border border-border bg-card p-4 shadow-sm transition-transform hover:translate-y-[-2px]">
               <div className="rounded-full bg-primary/10 p-3 text-primary">
                 <FaChartLine className="h-5 w-5" />
               </div>
