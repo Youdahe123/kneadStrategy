@@ -24,9 +24,14 @@ export default function StrategyBuilder() {
   return (
     <div className="grid gap-6 max-w-7xl bg-background text-foreground p-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-2xl font-bold tracking-tight">
-          AI Strategy Builder
-        </h2>
+        <div className="flex flex-col">
+          <h2 className="text-2xl font-bold">Strategy Builder</h2>
+          <p className="text-muted-foreground text-xs mt-1">
+            Define your investment strategy using parameters or natural
+            language. Our AI will generate a personalized asset allocation.
+          </p>
+        </div>
+
         <div className="flex items-center gap-2">
           <Button variant="ghost">Save Draft</Button>
           <Button variant="outline">Run Simulation</Button>

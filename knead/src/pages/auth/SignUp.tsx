@@ -1,10 +1,24 @@
+import { useState } from "react";
+import { Link, useNavigate } from "react-router";
 import { FcGoogle } from "react-icons/fc";
 import { FaRocket, FaShieldAlt, FaChartLine } from "react-icons/fa";
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { createUserWithEmailAndPassword } from "firebase/auth";
-import { auth } from "@/firebaseConfig";
-import { Link } from "react-router-dom";
+import { useAuth } from "@/hooks/useAuth";
+import { FirebaseAuthError } from "@/types/firebase";
+
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { AlertCircle, CheckCircle2 } from "lucide-react";
 
 const SignUpForm = () => {
   const [formData, setFormData] = useState({
@@ -14,7 +28,9 @@ const SignUpForm = () => {
   });
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
+  const { signUp } = useAuth();
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -26,209 +42,215 @@ const SignUpForm = () => {
       setError("Please fill out all fields");
       return false;
     }
+    if (password.length < 6) {
+      setError("Password must be at least 6 characters");
+      return false;
+    }
     setError("");
     return true;
   };
 
-  // const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-  //   e.preventDefault();
-  //   if (!validateForm()) return;
-  //   try {
-  //     const response = await axios.post('http://localhost:5100/api/signup', formData);
-  //     console.log(response.data);
-  //     setSuccess(true);
-  //     setTimeout(() => {
-  //       navigate('/login');
-  //     }, 1000);
-  //   } catch (error) {
-  //     console.error('Error signing up:', error);
-  //     setError('An error occurred. Please try again later.');
-  //   }
-  // };
-
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!validateForm()) return;
+
+    setIsLoading(true);
     try {
-      const userCredential = await createUserWithEmailAndPassword(
-        auth,
-        formData.email,
-        formData.password
-      );
-      console.log("User signed up:", userCredential.user);
+      await signUp(formData.email, formData.password, formData.username);
       setSuccess(true);
+      setError("");
       setTimeout(() => {
         navigate("/login");
-      }, 1000);
-    } catch (error) {
-      console.error("Error signing up:", error);
-      setError("An error occurred. Please try again later.");
+      }, 2000);
+    } catch (err) {
+      console.error("Error signing up:", err);
+      const firebaseError = err as FirebaseAuthError;
+
+      if (firebaseError.code === "auth/email-already-in-use") {
+        setError("Email is already in use");
+      } else if (firebaseError.code === "auth/invalid-email") {
+        setError("Invalid email address");
+      } else {
+        setError(
+          firebaseError.message || "An error occurred. Please try again later."
+        );
+      }
+    } finally {
+      setIsLoading(false);
     }
   };
 
   return (
-    <div className="flex w-screen min-h-screen bg-white overflow-x-hidden md:flex-row flex-col">
+    <div className="flex w-full min-h-screen bg-background overflow-x-hidden md:flex-row flex-col">
       <div className="flex flex-1 justify-center items-center p-8">
-        <div className="w-full max-w-[400px] p-8 bg-white rounded-lg shadow-md">
-          {success && (
-            <div className="text-green-600 text-center mb-4">
-              Account created successfully. Redirecting to login...
-            </div>
-          )}
-          {error && (
-            <div style={{ color: "red", marginBottom: "1rem" }}>{error}</div>
-          )}
-          <form onSubmit={handleSubmit}>
-            <div
-              style={{
-                textAlign: "center",
-                marginBottom: "2rem",
-                padding: "0 1rem",
-              }}
-            >
+        <Card className="w-full max-w-md">
+          <CardHeader className="space-y-2 items-center text-center">
+            <div className="flex justify-center mb-2">
               <img
                 src="/assets/kneadlogo.jpeg"
-                alt="Company Logo"
-                style={{
-                  maxWidth: "150px",
-                  height: "auto",
-                  borderRadius: "50%",
-                  boxShadow: "0 2px 8px rgba(0, 0, 0, 0.1)",
-                }}
+                alt="Knead Logo"
+                className="w-20 h-20 rounded-full shadow-md"
               />
             </div>
+            <CardTitle className="text-2xl">Sign up to Knead</CardTitle>
+            <CardDescription>
+              We just need a few details to get you started
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            {success && (
+              <Alert className="mb-6 bg-green-50 text-green-700 border-green-200">
+                <CheckCircle2 className="h-4 w-4" />
+                <AlertTitle>Success!</AlertTitle>
+                <AlertDescription>
+                  Account created successfully. Redirecting to login...
+                </AlertDescription>
+              </Alert>
+            )}
+            {error && (
+              <Alert className="mb-6 bg-destructive/15 text-destructive border-destructive/30">
+                <AlertCircle className="h-4 w-4" />
+                <AlertTitle>Error</AlertTitle>
+                <AlertDescription>{error}</AlertDescription>
+              </Alert>
+            )}
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="username">Username</Label>
+                <Input
+                  id="username"
+                  name="username"
+                  placeholder="Enter your username"
+                  onChange={handleChange}
+                  disabled={isLoading}
+                  required
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="email">Email</Label>
+                <Input
+                  id="email"
+                  name="email"
+                  type="email"
+                  placeholder="Enter your email"
+                  onChange={handleChange}
+                  disabled={isLoading}
+                  required
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="password">Password</Label>
+                <Input
+                  id="password"
+                  name="password"
+                  type="password"
+                  placeholder="Create a password"
+                  onChange={handleChange}
+                  disabled={isLoading}
+                  required
+                />
+              </div>
+              <Button type="submit" className="w-full" disabled={isLoading}>
+                {isLoading ? "Creating Account..." : "Sign Up"}
+              </Button>
+            </form>
 
-            <h2 className="text-center mb-4 text-gray-800">Sign up Knead</h2>
-            <p className="text-center mb-8 text-gray-600">
-              We just need a few details to get you started.
-            </p>
+            <div className="mt-6">
+              <div className="relative">
+                <div className="absolute inset-0 flex items-center">
+                  <Separator className="w-full" />
+                </div>
+                <div className="relative flex justify-center text-xs uppercase">
+                  <span className="bg-background px-2 text-muted-foreground">
+                    Or continue with
+                  </span>
+                </div>
+              </div>
 
-            <div className="mb-6">
-              <label className="block mb-2 text-gray-600 text-sm">
-                Username
-              </label>
-              <input
-                className="w-full py-3 px-3 border border-gray-300 rounded-md text-base focus:outline-hidden focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
-                type="text"
-                name="username"
-                placeholder="Oppenheimer"
-                onChange={handleChange}
-              />
-            </div>
-
-            <div className="mb-6">
-              <label className="block mb-2 text-gray-600 text-sm">Email</label>
-              <input
-                className="w-full py-3 px-3 border border-gray-300 rounded-md text-base focus:outline-hidden focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
-                type="email"
-                name="email"
-                placeholder="build@nukes.com"
-                onChange={handleChange}
-              />
-            </div>
-
-            <div className="mb-6">
-              <label className="block mb-2 text-gray-600 text-sm">
-                Password
-              </label>
-              <input
-                className="w-full py-3 px-3 border border-gray-300 rounded-md text-base focus:outline-hidden focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
-                type="password"
-                name="password"
-                placeholder="Enter your password"
-                onChange={handleChange}
-              />
-            </div>
-
-            <button
-              className="w-full py-4 px-4 bg-indigo-500 text-white border-none rounded-md text-base cursor-pointer mb-4 ml-2.5 transition-colors hover:bg-indigo-600"
-              type="submit"
-            >
-              Sign up
-            </button>
-            <div style={{ textAlign: "center", marginTop: ".1rem" }}>
-              <Link
-                to="/login"
-                style={{ color: "#646cff", textDecoration: "none" }}
+              <Button
+                variant="outline"
+                className="w-full mt-4 flex items-center gap-2"
+                disabled={isLoading}
               >
-                Already have an account? Login
-              </Link>
+                <FcGoogle className="h-5 w-5" />
+                <span>Google</span>
+              </Button>
             </div>
-          </form>
 
-          <div className="flex items-center my-6 text-gray-600 before:content-[''] before:flex-1 before:border-b before:border-gray-300 before:mr-2 after:content-[''] after:flex-1 after:border-b after:border-gray-300 after:ml-2">
-            Or
-          </div>
-
-          <button className="w-full py-4 px-4 bg-white text-gray-800 border border-gray-300 rounded-md text-base cursor-pointer mb-4 ml-2.5 transition-colors hover:bg-gray-50 flex items-center justify-center gap-2">
-            <FcGoogle style={{ fontSize: "1.2rem" }} />
-            Continue with Google
-          </button>
-
-          <p className="text-center text-gray-600 text-xs mt-6">
-            By signing up you agree to our Terms of Service and Privacy Policy
-          </p>
-        </div>
+            <div className="text-center mt-6">
+              <p className="text-sm text-muted-foreground">
+                Already have an account?{" "}
+                <Link
+                  to="/login"
+                  className="font-semibold text-primary hover:underline"
+                >
+                  Sign in
+                </Link>
+              </p>
+            </div>
+          </CardContent>
+          <CardFooter className="text-xs text-muted-foreground text-center">
+            By signing up, you agree to our{" "}
+            <Link to="/terms" className="underline hover:text-foreground">
+              Terms of Service
+            </Link>{" "}
+            and{" "}
+            <Link to="/privacy" className="underline hover:text-foreground">
+              Privacy Policy
+            </Link>
+          </CardFooter>
+        </Card>
       </div>
 
-      <div className="flex-1 flex flex-col justify-center p-8 bg-gray-50 border-l border-gray-200 md:block">
-        <div className="flex flex-col gap-10 max-w-[500px] mx-auto">
-          <h2
-            style={{
-              fontSize: "2rem",
-              marginBottom: "3rem",
-              color: "#333",
-              fontWeight: 600,
-              lineHeight: 1.2,
-            }}
-          >
-            Transform Trades with Knead
-          </h2>
-
-          <div className="flex gap-6 items-start p-6 bg-white rounded-lg shadow-xs transition-transform hover:translate-y-[-2px]">
-            <div className="text-[1.8rem] text-indigo-500 p-4 bg-indigo-50 rounded-lg shrink-0">
-              <FaRocket />
-            </div>
-
-            <div className="feature-text">
-              <h3 className="text-gray-800 m-0 mb-2 text-xl font-medium">
-                Automate Your Trading Strategy
-              </h3>
-              <p className="text-gray-600 m-0 leading-normal text-[0.95rem]">
-                Get started in minutes with our intuitive platform and pre-built
-                templates.
-              </p>
-            </div>
+      <div className="flex-1 bg-muted/50 p-8 hidden md:flex flex-col justify-center">
+        <div className="mx-auto max-w-xl space-y-10">
+          <div className="space-y-2">
+            <h2 className="text-3xl font-bold tracking-tight">
+              Transform Trades with Knead
+            </h2>
+            <p className="text-muted-foreground">
+              The next generation platform for algorithmic trading strategies
+            </p>
           </div>
 
-          <div className="flex gap-6 items-start p-6 bg-white rounded-lg shadow-xs transition-transform hover:translate-y-[-2px]">
-            <div className="text-[1.8rem] text-indigo-500 p-4 bg-indigo-50 rounded-lg shrink-0">
-              <FaShieldAlt />
+          <div className="grid gap-6">
+            <div className="flex gap-4 items-start rounded-lg border border-border bg-card p-4 shadow-sm">
+              <div className="rounded-full bg-primary/10 p-3 text-primary">
+                <FaRocket className="h-5 w-5" />
+              </div>
+              <div>
+                <h3 className="font-medium">Automate Your Trading Strategy</h3>
+                <p className="text-sm text-muted-foreground">
+                  Get started in minutes with our intuitive platform and
+                  pre-built templates.
+                </p>
+              </div>
             </div>
 
-            <div className="feature-text">
-              <h3 className="text-gray-800 m-0 mb-2 text-xl font-medium">
-                Bank-Level Security
-              </h3>
-              <p className="text-gray-600 m-0 leading-normal text-[0.95rem]">
-                Your data is protected with AES-256 encryption and 2FA support.{" "}
-              </p>
-            </div>
-          </div>
-
-          <div className="flex gap-6 items-start p-6 bg-white rounded-lg shadow-xs transition-transform hover:translate-y-[-2px]">
-            <div className="text-[1.8rem] text-indigo-500 p-4 bg-indigo-50 rounded-lg shrink-0">
-              <FaChartLine />
+            <div className="flex gap-4 items-start rounded-lg border border-border bg-card p-4 shadow-sm">
+              <div className="rounded-full bg-primary/10 p-3 text-primary">
+                <FaShieldAlt className="h-5 w-5" />
+              </div>
+              <div>
+                <h3 className="font-medium">Bank-Level Security</h3>
+                <p className="text-sm text-muted-foreground">
+                  Your data is protected with AES-256 encryption and 2FA
+                  support.
+                </p>
+              </div>
             </div>
 
-            <div className="feature-text">
-              <h3 className="text-gray-800 m-0 mb-2 text-xl font-medium">
-                Smart Insights
-              </h3>
-              <p className="text-gray-600 m-0 leading-normal text-[0.95rem]">
-                Real-time analytics and custom reports to optimize your
-                workflow.{" "}
-              </p>
+            <div className="flex gap-4 items-start rounded-lg border border-border bg-card p-4 shadow-sm">
+              <div className="rounded-full bg-primary/10 p-3 text-primary">
+                <FaChartLine className="h-5 w-5" />
+              </div>
+              <div>
+                <h3 className="font-medium">Smart Insights</h3>
+                <p className="text-sm text-muted-foreground">
+                  Real-time analytics and custom reports to optimize your
+                  workflow.
+                </p>
+              </div>
             </div>
           </div>
         </div>
