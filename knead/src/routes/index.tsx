@@ -4,6 +4,7 @@ import { createBrowserRouter, Navigate, type RouteObject } from "react-router";
 import DashboardLayout from "@/components/layouts/DashboardLayout";
 import ProtectedRoute from "@/components/protected-route";
 import SuspenseWrapper from "@/components/ui/suspense-wrapper";
+import Trade from "@/pages/dashboard/Trade";
 
 const LoginForm = lazy(() => import("@/pages/auth/Login"));
 const SignUpForm = lazy(() => import("@/pages/auth/SignUp"));
@@ -80,6 +81,10 @@ const routes: RouteObject[] = [
             <StrategyBuilder />
           </SuspenseWrapper>
         ),
+      },
+      {
+        path: "trade",
+        element: <Trade />,
       },
       {
         path: "backtesting",

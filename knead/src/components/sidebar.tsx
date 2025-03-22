@@ -7,6 +7,7 @@ import {
   LogOut,
   Settings,
   Share2,
+  TrendingUp,
   User,
   Users,
 } from "lucide-react";
@@ -128,6 +129,21 @@ export default function AppSidebar({
                       >
                         <Code2 size={16} />
                         <span>Strategy Builder</span>
+                      </SidebarMenuButton>
+                    </Link>
+                  </SidebarMenuItem>
+                  <SidebarMenuItem>
+                    <Link
+                      to="/dashboard/trade"
+                      style={{ width: "100%", textDecoration: "none" }}
+                    >
+                      <SidebarMenuButton
+                        isActive={activeTab === "trade"}
+                        onClick={() => handleTabClick("trade")}
+                        tooltip="Trading"
+                      >
+                        <TrendingUp size={16} />
+                        <span>Trading</span>
                       </SidebarMenuButton>
                     </Link>
                   </SidebarMenuItem>
