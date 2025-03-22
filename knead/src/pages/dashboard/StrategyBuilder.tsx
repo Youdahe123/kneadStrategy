@@ -53,7 +53,7 @@ export default function StrategyBuilder() {
             <div className="flex flex-col gap-2">
               <Label htmlFor="investment-goal">Investment Goal</Label>
               <Select>
-                <SelectTrigger>
+                <SelectTrigger id="investment-goal">
                   <SelectValue placeholder="Select goal" />
                 </SelectTrigger>
                 <SelectContent>
@@ -69,7 +69,7 @@ export default function StrategyBuilder() {
             <div className="flex flex-col gap-2">
               <Label htmlFor="risk-tolerance">Risk Tolerance</Label>
               <Select>
-                <SelectTrigger>
+                <SelectTrigger id="risk-tolerance">
                   <SelectValue placeholder="Select risk level" />
                 </SelectTrigger>
                 <SelectContent>
@@ -85,7 +85,7 @@ export default function StrategyBuilder() {
             <div className="flex flex-col gap-2">
               <Label htmlFor="time-horizon">Time Horizon</Label>
               <Select>
-                <SelectTrigger>
+                <SelectTrigger id="time-horizon">
                   <SelectValue placeholder="Select time horizon" />
                 </SelectTrigger>
                 <SelectContent>
@@ -109,6 +109,7 @@ export default function StrategyBuilder() {
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
             <Textarea
+              id="natural-language-description"
               placeholder="e.g. I want a diversified portfolio focused on technology and healthcare sectors with moderate risk and a 5-10 year horizon. I prefer companies with strong ESG ratings and stable dividend growth."
               className="min-h-[200px] border-input"
             />

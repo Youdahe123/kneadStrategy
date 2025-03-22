@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useNavigate, useLocation } from "react-router";
 import { AlertCircle } from "lucide-react";
 import { FcGoogle } from "react-icons/fc";
@@ -26,10 +26,15 @@ const LoginForm = () => {
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
-  const { signIn } = useAuth();
+  const { signIn, currentUser } = useAuth();
 
-  // Get the intended destination if redirected from a protected route
   const from = location.state?.from?.pathname || "/dashboard";
+
+  useEffect(() => {
+    if (currentUser) {
+      navigate("/dashboard", { replace: true });
+    }
+  }, [currentUser, navigate]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -42,7 +47,6 @@ const LoginForm = () => {
       await signIn(formData.email, formData.password);
       setError("");
 
-      // Redirect to dashboard or original destination
       navigate(from, { replace: true });
     } catch (err) {
       console.error("Error logging in:", err);

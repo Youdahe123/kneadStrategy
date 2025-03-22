@@ -1,45 +1,107 @@
+import { lazy } from "react";
 import { createBrowserRouter, Navigate, type RouteObject } from "react-router";
 
-// Auth Pages
-import LoginForm from "@/pages/auth/Login";
-import SignUpForm from "@/pages/auth/SignUp";
-import Success from "@/pages/auth/Success";
-import AccountCreationForm from "@/pages/auth/AccountForm";
-
-// Dashboard Layout and Components
 import DashboardLayout from "@/components/layouts/DashboardLayout";
-import StrategyBuilder from "@/pages/dashboard/StrategyBuilder";
-import BacktestingModule from "@/pages/dashboard/BacktestingModule";
-import PreBuiltStrategies from "@/pages/dashboard/PreBuiltStrategies";
-import CommunitySection from "@/pages/dashboard/CommunitySection";
-import AccountSettings from "@/pages/dashboard/AccountSettings";
-import ShareStrategies from "@/pages/dashboard/ShareStrategies";
-import Billing from "@/pages/dashboard/Billing";
-
-// Auth Protection Component
 import ProtectedRoute from "@/components/protected-route";
+import SuspenseWrapper from "@/components/ui/suspense-wrapper";
 
-// Routes Configuration
+const LoginForm = lazy(() => import("@/pages/auth/Login"));
+const SignUpForm = lazy(() => import("@/pages/auth/SignUp"));
+const Success = lazy(() => import("@/pages/auth/Success"));
+const AccountCreationForm = lazy(() => import("@/pages/auth/AccountForm"));
+const StrategyBuilder = lazy(
+  () =>
+    new Promise<typeof import("@/pages/dashboard/StrategyBuilder")>(
+      (resolve) => {
+        // 2 second delay
+        setTimeout(() => {
+          import("@/pages/dashboard/StrategyBuilder").then((module) =>
+            resolve(module)
+          );
+        }, 2000);
+      }
+    )
+);
+const BacktestingModule = lazy(
+  () =>
+    new Promise<typeof import("@/pages/dashboard/BacktestingModule")>(
+      (resolve) => {
+        // 2 second delay
+        setTimeout(() => {
+          import("@/pages/dashboard/BacktestingModule").then((module) =>
+            resolve(module)
+          );
+        }, 2000);
+      }
+    )
+);
+const PreBuiltStrategies = lazy(
+  () =>
+    new Promise<typeof import("@/pages/dashboard/PreBuiltStrategies")>(
+      (resolve) => {
+        // 2 second delay
+        setTimeout(() => {
+          import("@/pages/dashboard/PreBuiltStrategies").then((module) =>
+            resolve(module)
+          );
+        }, 2000);
+      }
+    )
+);
+const CommunitySection = lazy(
+  () =>
+    new Promise<typeof import("@/pages/dashboard/CommunitySection")>(
+      (resolve) => {
+        // 2 second delay
+        setTimeout(() => {
+          import("@/pages/dashboard/CommunitySection").then((module) =>
+            resolve(module)
+          );
+        }, 2000);
+      }
+    )
+);
+
+const AccountSettings = lazy(() => import("@/pages/dashboard/AccountSettings"));
+const ShareStrategies = lazy(() => import("@/pages/dashboard/ShareStrategies"));
+const Billing = lazy(() => import("@/pages/dashboard/Billing"));
+
 const routes: RouteObject[] = [
   {
     path: "/",
-    element: <Navigate to="/signup" replace />,
+    element: <Navigate to="/login" replace />,
   },
   {
     path: "/login",
-    element: <LoginForm />,
+    element: (
+      <SuspenseWrapper>
+        <LoginForm />
+      </SuspenseWrapper>
+    ),
   },
   {
     path: "/signup",
-    element: <SignUpForm />,
+    element: (
+      <SuspenseWrapper>
+        <SignUpForm />
+      </SuspenseWrapper>
+    ),
   },
   {
     path: "/success",
-    element: <Success />,
+    element: (
+      <SuspenseWrapper>
+        <Success />
+      </SuspenseWrapper>
+    ),
   },
   {
     path: "/createAccount",
-    element: <AccountCreationForm />,
+    element: (
+      <SuspenseWrapper>
+        <AccountCreationForm />
+      </SuspenseWrapper>
+    ),
   },
   {
     path: "/dashboard",
@@ -55,31 +117,59 @@ const routes: RouteObject[] = [
       },
       {
         path: "strategy-builder",
-        element: <StrategyBuilder />,
+        element: (
+          <SuspenseWrapper>
+            <StrategyBuilder />
+          </SuspenseWrapper>
+        ),
       },
       {
         path: "backtesting",
-        element: <BacktestingModule />,
+        element: (
+          <SuspenseWrapper>
+            <BacktestingModule />
+          </SuspenseWrapper>
+        ),
       },
       {
         path: "pre-built",
-        element: <PreBuiltStrategies />,
+        element: (
+          <SuspenseWrapper>
+            <PreBuiltStrategies />
+          </SuspenseWrapper>
+        ),
       },
       {
         path: "community",
-        element: <CommunitySection />,
+        element: (
+          <SuspenseWrapper>
+            <CommunitySection />
+          </SuspenseWrapper>
+        ),
       },
       {
         path: "account",
-        element: <AccountSettings />,
+        element: (
+          <SuspenseWrapper>
+            <AccountSettings />
+          </SuspenseWrapper>
+        ),
       },
       {
         path: "share",
-        element: <ShareStrategies />,
+        element: (
+          <SuspenseWrapper>
+            <ShareStrategies />
+          </SuspenseWrapper>
+        ),
       },
       {
         path: "billing",
-        element: <Billing />,
+        element: (
+          <SuspenseWrapper>
+            <Billing />
+          </SuspenseWrapper>
+        ),
       },
     ],
   },

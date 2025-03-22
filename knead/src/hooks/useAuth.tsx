@@ -16,7 +16,6 @@ import {
 import { auth } from "@/firebaseConfig";
 import { FirebaseAuthError } from "@/types/firebase";
 
-// Define the shape of our auth context
 interface AuthContextType {
   currentUser: User | null;
   loading: boolean;
@@ -27,7 +26,6 @@ interface AuthContextType {
   updateUserProfile: (displayName?: string, photoURL?: string) => Promise<void>;
 }
 
-// Create the auth context with default values
 const AuthContext = createContext<AuthContextType>({
   currentUser: null,
   loading: true,
@@ -39,19 +37,18 @@ const AuthContext = createContext<AuthContextType>({
 });
 
 // Create a provider component to wrap the app with
+// This provides authentication context to all components in the app
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // Set up the auth state listener when the component mounts
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       setCurrentUser(user);
       setLoading(false);
     });
 
-    // Clean up subscription when the component unmounts
     return unsubscribe;
   }, []);
 
@@ -65,13 +62,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         password
       );
 
-      // Update the user profile with the username
       if (userCredential.user) {
         await updateProfile(userCredential.user, {
           displayName: username,
         });
 
-        // Force refresh the user object to get the updated profile
         setCurrentUser({ ...userCredential.user });
       }
     } catch (err) {
@@ -118,7 +113,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         ...(photoURL && { photoURL }),
       });
 
-      // Force refresh the user object
       setCurrentUser({ ...currentUser });
     } catch (err) {
       const firebaseError = err as FirebaseAuthError;
@@ -140,7 +134,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
-// Custom hook to use the auth context
 export function useAuth() {
   return useContext(AuthContext);
 }
