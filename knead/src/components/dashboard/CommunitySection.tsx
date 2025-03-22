@@ -55,11 +55,14 @@ const strategies = [
 
 export default function CommunitySection() {
   return (
-    <div className="grid gap-6 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-gray-100 p-6">
+    <div className="grid gap-6 max-w-7xl  bg-background text-foreground p-6">
       <div className="flex items-center justify-between">
         <h2 className="text-2xl font-bold tracking-tight">Community</h2>
         <div className="flex items-center gap-2">
-          <Input className="w-[250px]" placeholder="Search strategies..." />
+          <Input
+            className="w-[250px] bg-background border-input"
+            placeholder="Search strategies..."
+          />
           <Button>Share Your Strategy</Button>
         </div>
       </div>
@@ -71,12 +74,10 @@ export default function CommunitySection() {
           <TabsTrigger value="discussions">Discussions</TabsTrigger>
         </TabsList>
         <TabsContent value="trending">
-          <div
-            style={{ display: "flex", flexDirection: "column", gap: "1rem" }}
-          >
+          <div className="flex flex-col gap-4">
             <div className="grid gap-6 md:grid-cols-2">
               {strategies.map((strategy, index) => (
-                <Card key={index}>
+                <Card key={index} className="bg-card text-card-foreground">
                   <CardHeader>
                     <div className="flex items-center gap-2">
                       <img
@@ -87,7 +88,7 @@ export default function CommunitySection() {
                         height={40}
                       />
                       <div>
-                        <CardTitle style={{ fontSize: "1rem" }}>
+                        <CardTitle className="text-base">
                           {strategy.title}
                         </CardTitle>
                         <CardDescription>by {strategy.author}</CardDescription>
@@ -95,7 +96,7 @@ export default function CommunitySection() {
                     </div>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-sm text-gray-500 dark:text-gray-400">
+                    <p className="text-sm text-muted-foreground">
                       {strategy.description}
                     </p>
                     <div className="mt-4 flex items-center justify-between">
@@ -103,35 +104,31 @@ export default function CommunitySection() {
                         <span className="text-sm font-medium text-green-600 dark:text-green-500">
                           {strategy.performance}
                         </span>
-                        <span className="text-xs text-gray-500 dark:text-gray-400">
+                        <span className="text-xs text-muted-foreground">
                           YTD Return
                         </span>
                       </div>
                       <div className="flex items-center gap-4">
                         <div className="flex items-center gap-1">
                           <span>{strategy.likes}</span>
-                          <span
-                            style={{ fontSize: "0.75rem", color: "#6b7280" }}
-                          >
+                          <span className="text-xs text-muted-foreground">
                             Likes
                           </span>
                         </div>
                         <div className="flex items-center gap-1">
                           <span>{strategy.comments}</span>
-                          <span
-                            style={{ fontSize: "0.75rem", color: "#6b7280" }}
-                          >
+                          <span className="text-xs text-muted-foreground">
                             Comments
                           </span>
                         </div>
                       </div>
                     </div>
                   </CardContent>
-                  <CardFooter style={{ display: "flex", gap: "0.5rem" }}>
-                    <Button variant="outline" style={{ flex: 1 }}>
+                  <CardFooter className="flex gap-2">
+                    <Button variant="outline" className="flex-1">
                       View Details
                     </Button>
-                    <Button style={{ flex: 1 }}>Clone Strategy</Button>
+                    <Button className="flex-1">Clone Strategy</Button>
                   </CardFooter>
                 </Card>
               ))}
@@ -142,26 +139,20 @@ export default function CommunitySection() {
           </div>
         </TabsContent>
         <TabsContent value="recent">
-          <div className="flex flex-col items-center justify-center h-[300px] border border-dashed border-gray-200 dark:border-gray-700 rounded-md text-center gap-2 text-gray-500 dark:text-gray-400">
-            <h3 style={{ fontSize: "1.125rem", fontWeight: "500" }}>
-              Recent Strategies
-            </h3>
+          <div className="flex flex-col items-center justify-center h-[300px] border border-dashed border-border rounded-md text-center gap-2 text-muted-foreground">
+            <h3 className="text-lg font-medium">Recent Strategies</h3>
             <p>Recently shared strategies will appear here</p>
           </div>
         </TabsContent>
         <TabsContent value="following">
-          <div className="flex flex-col items-center justify-center h-[300px] border border-dashed border-gray-200 dark:border-gray-700 rounded-md text-center gap-2 text-gray-500 dark:text-gray-400">
-            <h3 style={{ fontSize: "1.125rem", fontWeight: "500" }}>
-              Following
-            </h3>
+          <div className="flex flex-col items-center justify-center h-[300px] border border-dashed border-border rounded-md text-center gap-2 text-muted-foreground">
+            <h3 className="text-lg font-medium">Following</h3>
             <p>Strategies from users you follow will appear here</p>
           </div>
         </TabsContent>
         <TabsContent value="discussions">
-          <div className="flex flex-col items-center justify-center h-[300px] border border-dashed border-gray-200 dark:border-gray-700 rounded-md text-center gap-2 text-gray-500 dark:text-gray-400">
-            <h3 style={{ fontSize: "1.125rem", fontWeight: "500" }}>
-              Discussions
-            </h3>
+          <div className="flex flex-col items-center justify-center h-[300px] border border-dashed border-border rounded-md text-center gap-2 text-muted-foreground">
+            <h3 className="text-lg font-medium">Discussions</h3>
             <p>Community discussions will appear here</p>
           </div>
         </TabsContent>

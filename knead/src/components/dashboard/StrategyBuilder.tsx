@@ -22,7 +22,7 @@ import { Label } from "@/components/ui/label";
 
 export default function StrategyBuilder() {
   return (
-    <div className="grid gap-6 dark:bg-gray-800 text-gray-900 dark:text-gray-100 p-6">
+    <div className="grid gap-6 max-w-7xl bg-background text-foreground p-6">
       <div className="flex items-center justify-between">
         <h2 className="text-2xl font-bold tracking-tight">
           AI Strategy Builder
@@ -46,13 +46,8 @@ export default function StrategyBuilder() {
               <Input id="strategy-name" placeholder="My Growth Strategy" />
             </div>
             <div className="flex flex-col gap-2">
-              <label
-                className="text-sm font-medium text-gray-900 dark:text-gray-100"
-                htmlFor="investment-goal"
-              >
-                Investment Goal
-              </label>
-              <Select defaultValue="growth">
+              <Label htmlFor="investment-goal">Investment Goal</Label>
+              <Select>
                 <SelectTrigger>
                   <SelectValue placeholder="Select goal" />
                 </SelectTrigger>
@@ -67,13 +62,8 @@ export default function StrategyBuilder() {
               </Select>
             </div>
             <div className="flex flex-col gap-2">
-              <label
-                className="text-sm font-medium text-gray-900 dark:text-gray-100"
-                htmlFor="risk-tolerance"
-              >
-                Risk Tolerance
-              </label>
-              <Select defaultValue="moderate">
+              <Label htmlFor="risk-tolerance">Risk Tolerance</Label>
+              <Select>
                 <SelectTrigger>
                   <SelectValue placeholder="Select risk level" />
                 </SelectTrigger>
@@ -88,13 +78,8 @@ export default function StrategyBuilder() {
               </Select>
             </div>
             <div className="flex flex-col gap-2">
-              <label
-                className="text-sm font-medium text-gray-900 dark:text-gray-100"
-                htmlFor="time-horizon"
-              >
-                Time Horizon
-              </label>
-              <Select defaultValue="5-10">
+              <Label htmlFor="time-horizon">Time Horizon</Label>
+              <Select>
                 <SelectTrigger>
                   <SelectValue placeholder="Select time horizon" />
                 </SelectTrigger>
@@ -119,13 +104,11 @@ export default function StrategyBuilder() {
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
             <Textarea
-              placeholder="I want a diversified portfolio focused on technology and healthcare sectors with moderate risk and a 5-10 year horizon. I prefer companies with strong ESG ratings and stable dividend growth."
-              style={{ minHeight: "200px" }}
+              placeholder="e.g. I want a diversified portfolio focused on technology and healthcare sectors with moderate risk and a 5-10 year horizon. I prefer companies with strong ESG ratings and stable dividend growth."
+              className="min-h-[200px] border-input"
             />
             <div className="flex items-center gap-2">
-              <Button variant="brand" style={{ width: "100%" }}>
-                Generate Strategy
-              </Button>
+              <Button className="w-full">Generate Strategy</Button>
             </div>
           </CardContent>
         </Card>
@@ -138,11 +121,11 @@ export default function StrategyBuilder() {
           </CardHeader>
           <CardContent>
             <div className="grid gap-6 md:grid-cols-2">
-              <div className="flex h-[18.75rem] items-center justify-center rounded-md border border-dashed border-gray-200 dark:border-gray-700 p-4">
-                <div className="flex flex-col items-center gap-2 text-center text-gray-500 dark:text-gray-400">
-                  <PieChart className="h-8 w-8" style={{ color: "#6b7280" }} />
+              <div className="flex h-[18.75rem] items-center justify-center rounded-md border border-dashed border-border p-4">
+                <div className="flex flex-col items-center gap-2 text-center text-muted-foreground">
+                  <PieChart className="h-8 w-8" />
                   <h3 className="text-lg font-medium">Asset Allocation</h3>
-                  <p className="text-sm text-gray-500 dark:text-gray-400">
+                  <p className="text-sm text-muted-foreground">
                     Your asset allocation chart will appear here after
                     generating a strategy
                   </p>
@@ -152,14 +135,14 @@ export default function StrategyBuilder() {
                 <div className="flex flex-col gap-2">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <div className="h-3 w-3 rounded-full bg-[#3b82f6]" />
+                      <div className="h-3 w-3 rounded-full bg-chart-1" />
                       <span className="text-sm font-medium">US Equities</span>
                     </div>
                     <span className="text-sm">45%</span>
                   </div>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <div className="h-3 w-3 rounded-full bg-[#22c55e]" />
+                      <div className="h-3 w-3 rounded-full bg-chart-2" />
                       <span className="text-sm font-medium">
                         International Equities
                       </span>
@@ -168,14 +151,14 @@ export default function StrategyBuilder() {
                   </div>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <div className="h-3 w-3 rounded-full bg-[#eab308]" />
+                      <div className="h-3 w-3 rounded-full bg-chart-3" />
                       <span className="text-sm font-medium">Fixed Income</span>
                     </div>
                     <span className="text-sm">15%</span>
                   </div>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <div className="h-3 w-3 rounded-full bg-[#a855f7]" />
+                      <div className="h-3 w-3 rounded-full bg-chart-4" />
                       <span className="text-sm font-medium">
                         Alternative Investments
                       </span>
@@ -184,17 +167,15 @@ export default function StrategyBuilder() {
                   </div>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <div className="h-3 w-3 rounded-full bg-[#6b7280]" />
+                      <div className="h-3 w-3 rounded-full bg-chart-5" />
                       <span className="text-sm font-medium">Cash</span>
                     </div>
                     <span className="text-sm">5%</span>
                   </div>
                 </div>
-                <div className="rounded-md bg-gray-100 dark:bg-gray-700 p-4">
-                  <h4 className="font-medium text-gray-900 dark:text-gray-100">
-                    AI Insights
-                  </h4>
-                  <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
+                <div className="rounded-md bg-muted p-4">
+                  <h4 className="font-medium text-foreground">AI Insights</h4>
+                  <p className="mt-2 text-sm text-muted-foreground">
                     This balanced allocation provides exposure to growth sectors
                     while maintaining diversification. The technology and
                     healthcare focus aligns with your long-term growth
@@ -206,7 +187,7 @@ export default function StrategyBuilder() {
             </div>
           </CardContent>
           <CardFooter>
-            <Button variant="outline" style={{ width: "100%" }}>
+            <Button variant="outline" className="w-full">
               Refine Strategy
             </Button>
           </CardFooter>

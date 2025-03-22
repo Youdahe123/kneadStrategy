@@ -42,10 +42,10 @@ export default function AppSidebar({
   setIsOpen,
 }: SidebarProps) {
   return (
-    <Sidebar className="border-r border-gray-200 dark:border-gray-800">
-      <SidebarHeader className="flex h-16 items-center justify-center border-b border-gray-200 dark:border-gray-800">
+    <Sidebar className="border-r border-sidebar-border bg-sidebar">
+      <SidebarHeader className="flex h-16 items-center justify-center border-b border-sidebar-border">
         <Link
-          className="flex items-center gap-2 font-semibold text-[color:var(--text)] no-underline"
+          className="flex items-center gap-2 font-semibold text-sidebar-foreground no-underline"
           to="/dashboard"
           onClick={() => setIsOpen(!isOpen)}
         >
@@ -64,7 +64,7 @@ export default function AppSidebar({
         <Collapsible defaultOpen className="group/collapsible">
           <SidebarGroup>
             <SidebarGroupLabel asChild>
-              <CollapsibleTrigger>
+              <CollapsibleTrigger className="text-sidebar-foreground hover:text-sidebar-foreground">
                 Platform
                 <ChevronDown className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-180" />
               </CollapsibleTrigger>
@@ -110,7 +110,7 @@ export default function AppSidebar({
         <Collapsible defaultOpen className="group/collapsible">
           <SidebarGroup>
             <SidebarGroupLabel asChild>
-              <CollapsibleTrigger>
+              <CollapsibleTrigger className="text-sidebar-foreground hover:text-sidebar-foreground">
                 Social
                 <ChevronDown className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-180" />
               </CollapsibleTrigger>
@@ -146,7 +146,7 @@ export default function AppSidebar({
         <Collapsible defaultOpen className="group/collapsible">
           <SidebarGroup>
             <SidebarGroupLabel asChild>
-              <CollapsibleTrigger>
+              <CollapsibleTrigger className="text-sidebar-foreground hover:text-sidebar-foreground">
                 Account
                 <ChevronDown className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-180" />
               </CollapsibleTrigger>
@@ -180,7 +180,7 @@ export default function AppSidebar({
           </SidebarGroup>
         </Collapsible>
       </SidebarContent>
-      <SidebarFooter className="border-t border-gray-200 dark:border-gray-800 p-4">
+      <SidebarFooter className="border-t border-sidebar-border p-4">
         <div className="flex items-center gap-2">
           <img
             className="rounded-full size-8"
@@ -188,7 +188,7 @@ export default function AppSidebar({
             alt="User avatar"
           />
           <div className="flex flex-col">
-            <span className="text-sm font-medium text-[color:var(--text)]">
+            <span className="text-sm font-medium text-sidebar-foreground">
               John Doe
             </span>
             <span className="text-xs text-muted-foreground">Pro Plan</span>
