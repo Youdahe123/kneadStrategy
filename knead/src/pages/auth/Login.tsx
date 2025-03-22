@@ -2,7 +2,7 @@ import { FcGoogle } from "react-icons/fc";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { signInWithEmailAndPassword } from "firebase/auth";
-import { auth } from "../firebaseConfig";
+import { auth } from "@/firebaseConfig";
 
 // LoginForm component
 const LoginForm = () => {

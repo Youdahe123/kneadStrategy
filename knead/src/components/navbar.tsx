@@ -1,21 +1,17 @@
 import { Button } from "@/components/ui/button";
 import { SidebarTrigger } from "@/components/ui/sidebar";
-import { Link } from "react-router-dom";
+import { ModeToggle } from "@/components/mode-toggle";
 
 interface HeaderProps {
   activeTab: string;
-  setIsOpen: (open: boolean) => void; // Prop to toggle sidebar
 }
 
-export default function Header({ activeTab, setIsOpen }: HeaderProps) {
+export default function Navbar({ activeTab }: HeaderProps) {
   return (
-    <header className="flex h-14 items-center gap-4 border-b border-gray-200 dark:border-gray-700 bg-gray-200/40 px-6">
-      <SidebarTrigger
-        className="cursor-pointer"
-        onClick={() => setIsOpen((prev) => !prev)}
-      />
+    <header className="flex h-14 items-center gap-4 border-b border-border bg-sidebar px-6">
+      <SidebarTrigger className="cursor-pointer" />
       <div className="flex-1">
-        <h1 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
+        <h1 className="text-lg font-semibold text-foreground">
           {activeTab === "strategy-builder" && "Strategy Builder"}
           {activeTab === "backtesting" && "Backtesting"}
           {activeTab === "pre-built" && "Pre-Built Strategies"}
@@ -26,6 +22,7 @@ export default function Header({ activeTab, setIsOpen }: HeaderProps) {
         </h1>
       </div>
       <div className="flex items-center gap-4">
+        <ModeToggle />
         <Button variant="ghost" size="sm">
           Help
         </Button>

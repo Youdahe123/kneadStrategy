@@ -67,14 +67,14 @@ const strategies = [
 
 export default function PreBuiltStrategies() {
   return (
-    <div className="grid gap-6 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-gray-100 p-6 w-full">
+    <div className="grid gap-6 max-w-7xl  bg-background text-foreground p-6 w-full">
       <div className="flex items-center justify-between">
         <h2 className="text-2xl font-bold tracking-tight">
           Pre-Built Strategies
         </h2>
         <div className="flex items-center gap-2">
           <Select defaultValue="popular">
-            <SelectTrigger style={{ width: "180px" }}>
+            <SelectTrigger className="w-[180px] bg-background border-input">
               <SelectValue placeholder="Sort by" />
             </SelectTrigger>
             <SelectContent>
@@ -84,28 +84,20 @@ export default function PreBuiltStrategies() {
               <SelectItem value="risk">Lowest Risk</SelectItem>
             </SelectContent>
           </Select>
-          <div className="flex items-center gap-1 rounded-md border border-gray-200 dark:border-gray-700 px-3 py-2">
-            <Button
-              variant="ghost"
-              size="icon"
-              style={{ height: "1.25rem", width: "1.25rem" }}
-            >
-              <ChevronLeft style={{ height: "1rem", width: "1rem" }} />
+          <div className="flex items-center gap-1 rounded-md border border-border px-3 py-2">
+            <Button variant="ghost" size="icon" className="h-5 w-5">
+              <ChevronLeft className="h-4 w-4" />
               <span className="sr-only">List view</span>
             </Button>
-            <Button
-              variant="ghost"
-              size="icon"
-              style={{ height: "1.25rem", width: "1.25rem" }}
-            >
-              <ChevronRight style={{ height: "1rem", width: "1rem" }} />
+            <Button variant="ghost" size="icon" className="h-5 w-5">
+              <ChevronRight className="h-4 w-4" />
               <span className="sr-only">Grid view</span>
             </Button>
           </div>
         </div>
       </div>
       <Tabs defaultValue="all">
-        <TabsList style={{ marginBottom: "1rem" }}>
+        <TabsList className="mb-4">
           <TabsTrigger value="all">All Strategies</TabsTrigger>
           <TabsTrigger value="long-term">Long Term</TabsTrigger>
           <TabsTrigger value="tech">Technology Focus</TabsTrigger>
@@ -116,29 +108,32 @@ export default function PreBuiltStrategies() {
         <TabsContent value="all">
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {strategies.map((strategy, index) => (
-              <Card className="flex flex-col" key={index}>
+              <Card
+                className="flex flex-col bg-card text-card-foreground"
+                key={index}
+              >
                 <CardHeader>
                   <CardTitle>{strategy.title}</CardTitle>
                   <CardDescription>{strategy.description}</CardDescription>
                 </CardHeader>
                 <CardContent className="grid grid-cols-2 gap-2 text-sm flex-grow">
                   <div>
-                    <p style={{ color: "#6b7280" }}>Annual Return</p>
-                    <p style={{ fontWeight: 500, color: "#22c55e" }}>
+                    <p className="text-muted-foreground">Annual Return</p>
+                    <p className="font-medium text-green-600 dark:text-green-500">
                       {strategy.performance}
                     </p>
                   </div>
                   <div>
-                    <p style={{ color: "#6b7280" }}>Risk Level</p>
-                    <p style={{ fontWeight: 500 }}>{strategy.risk}</p>
+                    <p className="text-muted-foreground">Risk Level</p>
+                    <p className="font-medium">{strategy.risk}</p>
                   </div>
                   <div>
-                    <p style={{ color: "#6b7280" }}>Category</p>
-                    <p style={{ fontWeight: 500 }}>{strategy.category}</p>
+                    <p className="text-muted-foreground">Category</p>
+                    <p className="font-medium">{strategy.category}</p>
                   </div>
                   <div>
-                    <p style={{ color: "#6b7280" }}>Users</p>
-                    <p style={{ fontWeight: 500 }}>2.4k+</p>
+                    <p className="text-muted-foreground">Users</p>
+                    <p className="font-medium">2.4k+</p>
                   </div>
                 </CardContent>
                 <CardFooter className="flex gap-2 mt-auto">
@@ -155,56 +150,56 @@ export default function PreBuiltStrategies() {
           </div>
         </TabsContent>
         <TabsContent value="long-term">
-          <div className="flex h-[18.75rem] items-center justify-center rounded-md border border-dashed border-gray-200 dark:border-gray-700 w-full">
-            <div className="flex flex-col items-center gap-2 text-center text-gray-500 dark:text-gray-400">
+          <div className="flex h-[18.75rem] items-center justify-center rounded-md border border-dashed border-border w-full">
+            <div className="flex flex-col items-center gap-2 text-center text-muted-foreground">
               <h3 className="text-lg font-medium">Long Term Strategies</h3>
-              <p className="text-sm text-gray-500 dark:text-gray-400">
+              <p className="text-sm">
                 Long-term investment strategies will appear here
               </p>
             </div>
           </div>
         </TabsContent>
         <TabsContent value="tech">
-          <div className="flex h-[18.75rem] items-center justify-center rounded-md border border-dashed border-gray-200 dark:border-gray-700 w-full">
-            <div className="flex flex-col items-center gap-2 text-center text-gray-500 dark:text-gray-400">
+          <div className="flex h-[18.75rem] items-center justify-center rounded-md border border-dashed border-border w-full">
+            <div className="flex flex-col items-center gap-2 text-center text-muted-foreground">
               <h3 className="text-lg font-medium">
                 Technology Focus Strategies
               </h3>
-              <p className="text-sm text-gray-500 dark:text-gray-400">
+              <p className="text-sm">
                 Technology-focused investment strategies will appear here
               </p>
             </div>
           </div>
         </TabsContent>
         <TabsContent value="dividend">
-          <div className="flex h-[18.75rem] items-center justify-center rounded-md border border-dashed border-gray-200 dark:border-gray-700 w-full">
-            <div className="flex flex-col items-center gap-2 text-center text-gray-500 dark:text-gray-400">
+          <div className="flex h-[18.75rem] items-center justify-center rounded-md border border-dashed border-border w-full">
+            <div className="flex flex-col items-center gap-2 text-center text-muted-foreground">
               <h3 className="text-lg font-medium">
                 Dividend Growth Strategies
               </h3>
-              <p className="text-sm text-gray-500 dark:text-gray-400">
+              <p className="text-sm">
                 Dividend growth investment strategies will appear here
               </p>
             </div>
           </div>
         </TabsContent>
         <TabsContent value="esg">
-          <div className="flex h-[18.75rem] items-center justify-center rounded-md border border-dashed border-gray-200 dark:border-gray-700 w-full">
-            <div className="flex flex-col items-center gap-2 text-center text-gray-500 dark:text-gray-400">
+          <div className="flex h-[18.75rem] items-center justify-center rounded-md border border-dashed border-border w-full">
+            <div className="flex flex-col items-center gap-2 text-center text-muted-foreground">
               <h3 className="text-lg font-medium">ESG Strategies</h3>
-              <p className="text-sm text-gray-500 dark:text-gray-400">
+              <p className="text-sm">
                 ESG investment strategies will appear here
               </p>
             </div>
           </div>
         </TabsContent>
         <TabsContent value="diversified">
-          <div className="flex h-[18.75rem] items-center justify-center rounded-md border border-dashed border-gray-200 dark:border-gray-700">
-            <div className="flex flex-col items-center gap-2 text-center text-gray-500 dark:text-gray-400">
+          <div className="flex h-[18.75rem] items-center justify-center rounded-md border border-dashed border-border">
+            <div className="flex flex-col items-center gap-2 text-center text-muted-foreground">
               <h3 className="text-lg font-medium">
                 Diversification Strategies
               </h3>
-              <p className="text-sm text-gray-500 dark:text-gray-400">
+              <p className="text-sm">
                 Diversified investment strategies will appear here
               </p>
             </div>

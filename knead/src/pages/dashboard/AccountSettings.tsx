@@ -12,7 +12,7 @@ import { Textarea } from "@/components/ui/textarea";
 
 export default function AccountSettings() {
   return (
-    <div className="grid gap-6 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-gray-100 p-6">
+    <div className="grid gap-6 max-w-7xl  bg-background text-foreground p-6">
       <div className="flex items-center justify-between">
         <h2 className="text-2xl font-bold tracking-tight">Account Settings</h2>
         <Button>Save Changes</Button>
@@ -54,12 +54,12 @@ export default function AccountSettings() {
             </TabsList>
           </div>
 
-          <div>
+          <div className="w-full min-w-0">
             <TabsContent value="profile">
-              <Card>
+              <Card className="bg-card text-card-foreground">
                 <CardHeader>
                   <CardTitle>Profile Information</CardTitle>
-                  <CardDescription>
+                  <CardDescription className="text-muted-foreground">
                     Update your account profile information
                   </CardDescription>
                 </CardHeader>
@@ -89,7 +89,11 @@ export default function AccountSettings() {
                       >
                         First Name
                       </label>
-                      <Input id="first-name" defaultValue="John" />
+                      <Input
+                        id="first-name"
+                        defaultValue="John"
+                        className="bg-background border-input"
+                      />
                     </div>
                     <div className="flex flex-col gap-2">
                       <label
@@ -98,19 +102,31 @@ export default function AccountSettings() {
                       >
                         Last Name
                       </label>
-                      <Input id="last-name" defaultValue="Doe" />
+                      <Input
+                        id="last-name"
+                        defaultValue="Doe"
+                        className="bg-background border-input"
+                      />
                     </div>
                     <div className="flex flex-col gap-2">
                       <label className="text-sm font-medium" htmlFor="email">
                         Email
                       </label>
-                      <Input id="email" defaultValue="john.doe@example.com" />
+                      <Input
+                        id="email"
+                        defaultValue="john.doe@example.com"
+                        className="bg-background border-input"
+                      />
                     </div>
                     <div className="flex flex-col gap-2">
                       <label className="text-sm font-medium" htmlFor="phone">
                         Phone
                       </label>
-                      <Input id="phone" defaultValue="+1 (555) 123-4567" />
+                      <Input
+                        id="phone"
+                        defaultValue="+1 (555) 123-4567"
+                        className="bg-background border-input"
+                      />
                     </div>
                   </div>
                   <div className="flex flex-col gap-2">
@@ -120,23 +136,24 @@ export default function AccountSettings() {
                     <Textarea
                       id="bio"
                       defaultValue="Experienced investor focused on technology and growth stocks. I enjoy sharing strategies and learning from the community."
+                      className="bg-background border-input"
                     />
                   </div>
                 </CardContent>
               </Card>
             </TabsContent>
             <TabsContent value="portfolios">
-              <Card>
+              <Card className="bg-card text-card-foreground">
                 <CardHeader>
                   <CardTitle>Your Portfolios</CardTitle>
-                  <CardDescription>
+                  <CardDescription className="text-muted-foreground">
                     Manage your investment portfolios
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <div className="flex h-[300px] items-center justify-center border border-dashed border-gray-200 dark:border-gray-700 rounded-md">
-                    <div className="flex flex-col items-center gap-2 text-center text-gray-500 dark:text-gray-400">
-                      <h3 style={{ fontSize: "1.125rem", fontWeight: 500 }}>
+                  <div className="flex h-[300px] items-center justify-center border border-dashed border-border rounded-md">
+                    <div className="flex flex-col items-center gap-2 text-center text-muted-foreground">
+                      <h3 className="text-lg font-medium">
                         Portfolio Management
                       </h3>
                       <p>
@@ -148,17 +165,17 @@ export default function AccountSettings() {
               </Card>
             </TabsContent>
             <TabsContent value="notifications">
-              <Card>
+              <Card className="bg-card text-card-foreground">
                 <CardHeader>
                   <CardTitle>Notification Settings</CardTitle>
-                  <CardDescription>
+                  <CardDescription className="text-muted-foreground">
                     Configure how you receive notifications
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <div className="flex h-[300px] items-center justify-center border border-dashed border-gray-200 dark:border-gray-700 rounded-md">
-                    <div className="flex flex-col items-center gap-2 text-center text-gray-500 dark:text-gray-400">
-                      <h3 style={{ fontSize: "1.125rem", fontWeight: 500 }}>
+                  <div className="flex h-[300px] items-center justify-center border border-dashed border-border rounded-md">
+                    <div className="flex flex-col items-center gap-2 text-center text-muted-foreground">
+                      <h3 className="text-lg font-medium">
                         Notification Preferences
                       </h3>
                       <p>Your notification settings will appear here</p>
@@ -168,19 +185,17 @@ export default function AccountSettings() {
               </Card>
             </TabsContent>
             <TabsContent value="security">
-              <Card>
+              <Card className="bg-card text-card-foreground">
                 <CardHeader>
                   <CardTitle>Security Settings</CardTitle>
-                  <CardDescription>
+                  <CardDescription className="text-muted-foreground">
                     Manage your account security
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <div className="flex h-[300px] items-center justify-center border border-dashed border-gray-200 dark:border-gray-700 rounded-md">
-                    <div className="flex flex-col items-center gap-2 text-center text-gray-500 dark:text-gray-400">
-                      <h3 style={{ fontSize: "1.125rem", fontWeight: 500 }}>
-                        Security Options
-                      </h3>
+                  <div className="flex h-[300px] items-center justify-center border border-dashed border-border rounded-md">
+                    <div className="flex flex-col items-center gap-2 text-center text-muted-foreground">
+                      <h3 className="text-lg font-medium">Security Options</h3>
                       <p>Your security settings will appear here</p>
                     </div>
                   </div>
@@ -188,19 +203,17 @@ export default function AccountSettings() {
               </Card>
             </TabsContent>
             <TabsContent value="billing">
-              <Card>
+              <Card className="bg-card text-card-foreground">
                 <CardHeader>
                   <CardTitle>Billing Information</CardTitle>
-                  <CardDescription>
+                  <CardDescription className="text-muted-foreground">
                     Manage your subscription and payment methods
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <div className="flex h-[300px] items-center justify-center border border-dashed border-gray-200 dark:border-gray-700 rounded-md">
-                    <div className="flex flex-col items-center gap-2 text-center text-gray-500 dark:text-gray-400">
-                      <h3 style={{ fontSize: "1.125rem", fontWeight: 500 }}>
-                        Billing Details
-                      </h3>
+                  <div className="flex h-[300px] items-center justify-center border border-dashed border-border rounded-md">
+                    <div className="flex flex-col items-center gap-2 text-center text-muted-foreground">
+                      <h3 className="text-lg font-medium">Billing Details</h3>
                       <p>Your billing information will appear here</p>
                     </div>
                   </div>
