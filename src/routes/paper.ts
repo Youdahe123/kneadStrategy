@@ -11,7 +11,8 @@ const alpacaClient = AlpacaTraderClient.getInstance();
 
 router.post("/orders", async (req: Request, res: Response) => {
   try {
-    const { symbol, qty, side, type, time_in_force } = req.body;
+    const { symbol, qty, side, type, time_in_force, limit_price, stop_price } =
+      req.body;
 
     if (!symbol || !qty || !side || !type || !time_in_force) {
       return res
@@ -29,14 +30,25 @@ router.post("/orders", async (req: Request, res: Response) => {
       side,
       type,
       time_in_force,
+      limit_price,
+      stop_price,
     });
 
     res.status(200).json(order);
   } catch (error: any) {
-    console.error(
-      "Error creating order:",
-      error.response?.data || error.message
-    );
+    console.error("Error creating order:", error.message);
+
+    if (
+      error.message.includes("should not include") ||
+      error.message.includes("require") ||
+      error.message.includes("missing")
+    ) {
+      return res.status(400).json({
+        error: "Invalid order parameters",
+        details: error.message,
+      });
+    }
+
     res.status(error.response?.status || 500).json({
       error: "Failed to create order",
       details: error.response?.data || error.message,

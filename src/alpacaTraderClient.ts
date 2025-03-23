@@ -39,8 +39,40 @@ export class AlpacaTraderClient {
         side: "buy" | "sell";
         type: "market" | "limit" | "stop" | "stop_limit";
         time_in_force: "day" | "gtc" | "opg" | "cls" | "ioc" | "fok";
+        limit_price?: number;
+        stop_price?: number;
     }) {
         try {
+            // based on what type of order it is were gonna switch what parameters are required
+            switch (order.type) {
+                case "market":
+                    if (order.limit_price || order.stop_price) {
+                        throw new Error("Market orders should not include limit_price or stop_price");
+                    }
+                    break;
+                case "limit":
+                    if (!order.limit_price) {
+                        throw new Error("Limit orders require limit_price");
+                    }
+                    if (order.stop_price) {
+                        throw new Error("Limit orders should not include stop_price");
+                    }
+                    break;
+                case "stop":
+                    if (!order.stop_price) {
+                        throw new Error("Stop orders require stop_price");
+                    }
+                    if (order.limit_price) {
+                        throw new Error("Stop orders should not include limit_price");
+                    }
+                    break;
+                case "stop_limit":
+                    if (!order.limit_price || !order.stop_price) {
+                        throw new Error("Stop limit orders require both limit_price and stop_price");
+                    }
+                    break;
+            }
+
             const response = await this.alpaca.createOrder(order);
             return response;
         } catch (error: any) {
