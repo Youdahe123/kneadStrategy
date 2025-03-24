@@ -1,138 +1,87 @@
-import { motion } from "framer-motion";
-import { cn } from "@/lib/utils";
-import { useEffect, useState } from "react";
+import React from "react";
 
-interface LoadingSpinnerProps {
+type SpinnerSize = "small" | "medium" | "large";
+
+interface LogoSpinnerProps {
+  logoSrc: string;
+  size?: SpinnerSize;
   className?: string;
-  logoSrc?: string;
-  size?: "sm" | "md" | "lg";
-  color?: string;
+  isLoading?: boolean;
 }
 
-const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
-  className,
-  logoSrc = "/assets/kneadlogo.jpeg",
-  size = "sm",
-  color = "primary",
+interface SizeConfig {
+  container: {
+    width: string;
+    height: string;
+  };
+  logo: {
+    width: number;
+    height: number;
+  };
+}
+
+const sizes: Record<SpinnerSize, SizeConfig> = {
+  small: {
+    container: {
+      width: "48px",
+      height: "48px",
+    },
+    logo: {
+      width: 32,
+      height: 32,
+    },
+  },
+  medium: {
+    container: {
+      width: "64px",
+      height: "64px",
+    },
+    logo: {
+      width: 48,
+      height: 48,
+    },
+  },
+  large: {
+    container: {
+      width: "96px",
+      height: "96px",
+    },
+    logo: {
+      width: 72,
+      height: 72,
+    },
+  },
+};
+
+const LogoSpinner: React.FC<LogoSpinnerProps> = ({
+  logoSrc,
+  size = "medium",
+  className = "",
+  isLoading = true,
 }) => {
-  const [isVisible, setIsVisible] = useState(false);
+  if (!isLoading) return null;
 
-  const sizes = {
-    sm: {
-      container: "size-24",
-      spinner: "size-24",
-      logo: { width: 40, height: 40 },
-      borderWidth: "border-2",
-    },
-    md: {
-      container: "size-32",
-      spinner: "size-32",
-      logo: { width: 56, height: 56 },
-      borderWidth: "border-3",
-    },
-    lg: {
-      container: "size-40",
-      spinner: "size-40",
-      logo: { width: 72, height: 72 },
-      borderWidth: "border-4",
-    },
-  };
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsVisible(true);
-    }, 100);
-
-    return () => clearTimeout(timer);
-  }, []);
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        duration: 0.3,
-        when: "beforeChildren",
-        staggerChildren: 0.1,
-      },
-    },
-  };
-
-  const spinnerVariants = {
-    hidden: {
-      opacity: 0,
-      scale: 0.8,
-    },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      transition: {
-        duration: 0.3,
-      },
-    },
-  };
-
-  const pulseVariants = {
-    hidden: {
-      opacity: 0.7,
-      scale: 0.95,
-    },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      transition: {
-        duration: 1.2,
-        repeat: Infinity,
-        repeatType: "reverse" as const,
-        ease: "easeInOut",
-      },
-    },
-  };
+  const validSize = Object.keys(sizes).includes(size) ? size : "medium";
 
   return (
-    <motion.div
-      className={cn(
-        "absolute inset-0 flex flex-col items-center justify-center bg-background/80 backdrop-blur-sm z-50",
-        className
-      )}
-      initial="hidden"
-      animate={isVisible ? "visible" : "hidden"}
-      variants={containerVariants}
+    <div
+      className={`flex items-center justify-center ${className}`}
+      style={{
+        width: sizes[validSize].container.width,
+        height: sizes[validSize].container.height,
+      }}
     >
-      <div className="relative">
-        <motion.div
-          className={cn(
-            `${sizes[size].spinner} rounded-full`,
-            `border-t-${color} border-r-${color}/30 border-b-${color}/10 border-l-${color}/60`,
-            sizes[size].borderWidth
-          )}
-          variants={spinnerVariants}
-          animate={{
-            rotate: 360,
-          }}
-          transition={{
-            duration: 1.5,
-            repeat: Infinity,
-            ease: "linear",
-          }}
+      <div className="animate-spin">
+        <img
+          src={logoSrc}
+          alt="Loading"
+          width={sizes[validSize].logo.width}
+          height={sizes[validSize].logo.height}
+          className="rounded-md shadow-md"
         />
-
-        {/* Centered logo with subtle pulse effect */}
-        <motion.div
-          className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
-          variants={pulseVariants}
-        >
-          <img
-            src={logoSrc}
-            alt="Logo"
-            width={sizes[size].logo.width}
-            height={sizes[size].logo.height}
-            className="rounded-md shadow-md"
-          />
-        </motion.div>
       </div>
-    </motion.div>
+    </div>
   );
 };
 
-export default LoadingSpinner;
+export default LogoSpinner;

@@ -1,7 +1,6 @@
 import { ReactNode } from "react";
 import { Navigate, useLocation } from "react-router";
 import { useAuth } from "@/hooks/useAuth";
-import LoadingSpinner from "@/components/ui/loading-spinner";
 
 interface ProtectedRouteProps {
   children: ReactNode;
@@ -12,7 +11,7 @@ const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
   const location = useLocation();
 
   if (loading) {
-    return <LoadingSpinner size="lg" />;
+    return;
   }
 
   if (!currentUser) {

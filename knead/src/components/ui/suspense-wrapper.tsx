@@ -6,8 +6,10 @@ interface SuspenseWrapperProps {
 }
 
 const SuspenseWrapper = ({ children }: SuspenseWrapperProps) => (
-  <div className="relative flex-1 w-full h-full">
-    <Suspense fallback={<LoadingSpinner />}>{children}</Suspense>
+  <div className="relative flex items-center justify-center flex-1 w-full h-full">
+    <Suspense fallback={<LoadingSpinner logoSrc="/assets/kneadlogo.jpeg" />}>
+      {children}
+    </Suspense>
   </div>
 );
 
