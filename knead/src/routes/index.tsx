@@ -4,24 +4,24 @@ import { createBrowserRouter, Navigate, type RouteObject } from "react-router";
 import DashboardLayout from "@/components/layouts/DashboardLayout";
 import ProtectedRoute from "@/components/protected-route";
 import SuspenseWrapper from "@/components/ui/suspense-wrapper";
-import Trade from "@/pages/platform/Trade";
+import Trade from "@/components/platform/Trade";
 
-const LoginForm = lazy(() => import("@/pages/auth/Login"));
-const SignUpForm = lazy(() => import("@/pages/auth/SignUp"));
-const Success = lazy(() => import("@/pages/auth/Success"));
-const AccountCreationForm = lazy(() => import("@/pages/auth/AccountForm"));
-const StrategyBuilder = lazy(() => import("@/pages/platform/StrategyBuilder"));
+const LoginForm = lazy(() => import("@/components/auth/Login"));
+const SignUpForm = lazy(() => import("@/components/auth/SignUp"));
+const Success = lazy(() => import("@/components/auth/Success"));
+const AccountCreationForm = lazy(() => import("@/components/auth/AccountForm"));
+const StrategyBuilder = lazy(() => import("@/components/platform/StrategyBuilder"));
 const BacktestingModule = lazy(
-  () => import("@/pages/platform/BacktestingModule")
+  () => import("@/components/platform/BacktestingModule")
 );
 const PreBuiltStrategies = lazy(
-  () => import("@/pages/platform/PreBuiltStrategies")
+  () => import("@/components/platform/PreBuiltStrategies")
 );
-const CommunitySection = lazy(() => import("@/pages/social/CommunitySection"));
+const CommunitySection = lazy(() => import("@/components/social/CommunitySection"));
 
-const AccountSettings = lazy(() => import("@/pages/account/AccountSettings"));
-const ShareStrategies = lazy(() => import("@/pages/social/ShareStrategies"));
-const Billing = lazy(() => import("@/pages/account/Billing"));
+const AccountSettings = lazy(() => import("@/components/account/AccountSettings"));
+const ShareStrategies = lazy(() => import("@/components/social/ShareStrategies"));
+const Billing = lazy(() => import("@/components/account/Billing"));
 
 const routes: RouteObject[] = [
   {
