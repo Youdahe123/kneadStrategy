@@ -1,7 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
 
-// UI Components
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -52,6 +51,10 @@ interface OrderResponse {
   hwm: string | null;
 }
 
+// Temporary user ID to use until the backend provides a function
+// This will be replaced with a function call in the future
+const TEMP_USER_ID = "bef94636-8ca5-445f-a538-1991d81f2afe";
+
 export default function TradeForm() {
   // Form state
   const [symbol, setSymbol] = useState("");
@@ -59,7 +62,7 @@ export default function TradeForm() {
   const [side, setSide] = useState<"buy" | "sell">("buy");
   const [orderType, setOrderType] = useState<"market" | "limit">("market");
   const [timeInForce, setTimeInForce] = useState<"day" | "gtc" | "ioc" | "fok">(
-    "gtc"
+    "day"
   );
   const [limitPrice, setLimitPrice] = useState<string>("");
 
@@ -95,8 +98,8 @@ export default function TradeForm() {
         throw new Error("Limit price is required for limit orders");
       }
 
-      // Prepare order data
       let orderData: any = {
+        account_id: TEMP_USER_ID, // Add the account_id parameter
         symbol: symbol.toUpperCase(),
         qty: quantity,
         side,
@@ -254,7 +257,7 @@ export default function TradeForm() {
                 setQuantity(1);
                 setSide("buy");
                 setOrderType("market");
-                setTimeInForce("gtc");
+                setTimeInForce("day");
                 setLimitPrice("");
                 setOrderResponse(null);
                 setError(null);
