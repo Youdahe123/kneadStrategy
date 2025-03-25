@@ -57,7 +57,14 @@ export default function CommunitySection() {
   return (
     <div className="grid gap-6 max-w-7xl  bg-background text-foreground p-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-2xl font-bold tracking-tight">Community</h2>
+        <div className="flex flex-col">
+          <h2 className="text-2xl font-bold">Community</h2>
+          <p className="text-muted-foreground text-xs mt-1">
+            Connect with fellow investors, discover trending strategies, and
+            share your own insights. Learn from the community and improve your
+            investment approach.
+          </p>
+        </div>
         <div className="flex items-center gap-2">
           <Input
             className="w-[250px] bg-background border-input"

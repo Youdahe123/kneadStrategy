@@ -67,11 +67,16 @@ const strategies = [
 
 export default function PreBuiltStrategies() {
   return (
-    <div className="grid gap-6 max-w-7xl  bg-background text-foreground p-6 w-full">
+    <div className="grid gap-6 max-w-7xl w-full bg-background text-foreground p-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-2xl font-bold tracking-tight">
-          Pre-Built Strategies
-        </h2>
+        <div className="flex flex-col">
+          <h2 className="text-2xl font-bold">Pre-Built Strategies</h2>
+          <p className="text-muted-foreground text-xs mt-1">
+            Browse expert-crafted investment strategies designed for different
+            goals and risk profiles. Choose a strategy to use as-is or customize
+            it to fit your needs.
+          </p>
+        </div>
         <div className="flex items-center gap-2">
           <Select defaultValue="popular">
             <SelectTrigger className="w-[180px] bg-background border-input">
