@@ -5,6 +5,7 @@ import {
   CreditCard,
   History,
   LogOut,
+  Puzzle,
   Settings,
   Share2,
   TrendingUp,
@@ -144,6 +145,21 @@ export default function AppSidebar({
                       >
                         <TrendingUp size={16} />
                         <span>Trading</span>
+                      </SidebarMenuButton>
+                    </Link>
+                  </SidebarMenuItem>
+                  <SidebarMenuItem>
+                    <Link
+                      to="/dashboard/block-trading"
+                      style={{ width: "100%", textDecoration: "none" }}
+                    >
+                      <SidebarMenuButton
+                        isActive={activeTab === "block-trading"}
+                        onClick={() => handleTabClick("block-trading")}
+                        tooltip="Block trading"
+                      >
+                        <Puzzle size={16} />
+                        <span>Block Trading</span>
                       </SidebarMenuButton>
                     </Link>
                   </SidebarMenuItem>

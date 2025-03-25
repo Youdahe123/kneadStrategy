@@ -26,6 +26,7 @@ import { Route as DashboardsocialCommunityImport } from './routes/dashboard/(soc
 import { Route as DashboardplatformTradeImport } from './routes/dashboard/(platform)/trade'
 import { Route as DashboardplatformStrategyBuilderImport } from './routes/dashboard/(platform)/strategy-builder'
 import { Route as DashboardplatformPreBuiltImport } from './routes/dashboard/(platform)/pre-built'
+import { Route as DashboardplatformBlockTradingImport } from './routes/dashboard/(platform)/block-trading'
 import { Route as DashboardplatformBacktestingImport } from './routes/dashboard/(platform)/backtesting'
 import { Route as DashboardaccountBillingImport } from './routes/dashboard/(account)/billing'
 import { Route as DashboardaccountAccountImport } from './routes/dashboard/(account)/account'
@@ -122,6 +123,13 @@ const DashboardplatformPreBuiltRoute = DashboardplatformPreBuiltImport.update({
   path: '/pre-built',
   getParentRoute: () => DashboardLayoutRoute,
 } as any)
+
+const DashboardplatformBlockTradingRoute =
+  DashboardplatformBlockTradingImport.update({
+    id: '/(platform)/block-trading',
+    path: '/block-trading',
+    getParentRoute: () => DashboardLayoutRoute,
+  } as any)
 
 const DashboardplatformBacktestingRoute =
   DashboardplatformBacktestingImport.update({
@@ -237,6 +245,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardplatformBacktestingImport
       parentRoute: typeof DashboardLayoutImport
     }
+    '/dashboard/(platform)/block-trading': {
+      id: '/dashboard/(platform)/block-trading'
+      path: '/block-trading'
+      fullPath: '/dashboard/block-trading'
+      preLoaderRoute: typeof DashboardplatformBlockTradingImport
+      parentRoute: typeof DashboardLayoutImport
+    }
     '/dashboard/(platform)/pre-built': {
       id: '/dashboard/(platform)/pre-built'
       path: '/pre-built'
@@ -282,6 +297,7 @@ interface DashboardLayoutRouteChildren {
   DashboardaccountAccountRoute: typeof DashboardaccountAccountRoute
   DashboardaccountBillingRoute: typeof DashboardaccountBillingRoute
   DashboardplatformBacktestingRoute: typeof DashboardplatformBacktestingRoute
+  DashboardplatformBlockTradingRoute: typeof DashboardplatformBlockTradingRoute
   DashboardplatformPreBuiltRoute: typeof DashboardplatformPreBuiltRoute
   DashboardplatformStrategyBuilderRoute: typeof DashboardplatformStrategyBuilderRoute
   DashboardplatformTradeRoute: typeof DashboardplatformTradeRoute
@@ -294,6 +310,7 @@ const DashboardLayoutRouteChildren: DashboardLayoutRouteChildren = {
   DashboardaccountAccountRoute: DashboardaccountAccountRoute,
   DashboardaccountBillingRoute: DashboardaccountBillingRoute,
   DashboardplatformBacktestingRoute: DashboardplatformBacktestingRoute,
+  DashboardplatformBlockTradingRoute: DashboardplatformBlockTradingRoute,
   DashboardplatformPreBuiltRoute: DashboardplatformPreBuiltRoute,
   DashboardplatformStrategyBuilderRoute: DashboardplatformStrategyBuilderRoute,
   DashboardplatformTradeRoute: DashboardplatformTradeRoute,
@@ -319,6 +336,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/account': typeof DashboardaccountAccountRoute
   '/dashboard/billing': typeof DashboardaccountBillingRoute
   '/dashboard/backtesting': typeof DashboardplatformBacktestingRoute
+  '/dashboard/block-trading': typeof DashboardplatformBlockTradingRoute
   '/dashboard/pre-built': typeof DashboardplatformPreBuiltRoute
   '/dashboard/strategy-builder': typeof DashboardplatformStrategyBuilderRoute
   '/dashboard/trade': typeof DashboardplatformTradeRoute
@@ -339,6 +357,7 @@ export interface FileRoutesByTo {
   '/dashboard/account': typeof DashboardaccountAccountRoute
   '/dashboard/billing': typeof DashboardaccountBillingRoute
   '/dashboard/backtesting': typeof DashboardplatformBacktestingRoute
+  '/dashboard/block-trading': typeof DashboardplatformBlockTradingRoute
   '/dashboard/pre-built': typeof DashboardplatformPreBuiltRoute
   '/dashboard/strategy-builder': typeof DashboardplatformStrategyBuilderRoute
   '/dashboard/trade': typeof DashboardplatformTradeRoute
@@ -361,6 +380,7 @@ export interface FileRoutesById {
   '/dashboard/(account)/account': typeof DashboardaccountAccountRoute
   '/dashboard/(account)/billing': typeof DashboardaccountBillingRoute
   '/dashboard/(platform)/backtesting': typeof DashboardplatformBacktestingRoute
+  '/dashboard/(platform)/block-trading': typeof DashboardplatformBlockTradingRoute
   '/dashboard/(platform)/pre-built': typeof DashboardplatformPreBuiltRoute
   '/dashboard/(platform)/strategy-builder': typeof DashboardplatformStrategyBuilderRoute
   '/dashboard/(platform)/trade': typeof DashboardplatformTradeRoute
@@ -384,6 +404,7 @@ export interface FileRouteTypes {
     | '/dashboard/account'
     | '/dashboard/billing'
     | '/dashboard/backtesting'
+    | '/dashboard/block-trading'
     | '/dashboard/pre-built'
     | '/dashboard/strategy-builder'
     | '/dashboard/trade'
@@ -403,6 +424,7 @@ export interface FileRouteTypes {
     | '/dashboard/account'
     | '/dashboard/billing'
     | '/dashboard/backtesting'
+    | '/dashboard/block-trading'
     | '/dashboard/pre-built'
     | '/dashboard/strategy-builder'
     | '/dashboard/trade'
@@ -423,6 +445,7 @@ export interface FileRouteTypes {
     | '/dashboard/(account)/account'
     | '/dashboard/(account)/billing'
     | '/dashboard/(platform)/backtesting'
+    | '/dashboard/(platform)/block-trading'
     | '/dashboard/(platform)/pre-built'
     | '/dashboard/(platform)/strategy-builder'
     | '/dashboard/(platform)/trade'
@@ -483,6 +506,7 @@ export const routeTree = rootRoute
         "/dashboard/(account)/account",
         "/dashboard/(account)/billing",
         "/dashboard/(platform)/backtesting",
+        "/dashboard/(platform)/block-trading",
         "/dashboard/(platform)/pre-built",
         "/dashboard/(platform)/strategy-builder",
         "/dashboard/(platform)/trade",
@@ -528,6 +552,10 @@ export const routeTree = rootRoute
     },
     "/dashboard/(platform)/backtesting": {
       "filePath": "dashboard/(platform)/backtesting.tsx",
+      "parent": "/dashboard"
+    },
+    "/dashboard/(platform)/block-trading": {
+      "filePath": "dashboard/(platform)/block-trading.tsx",
       "parent": "/dashboard"
     },
     "/dashboard/(platform)/pre-built": {
