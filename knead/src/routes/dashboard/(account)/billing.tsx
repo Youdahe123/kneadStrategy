@@ -2,16 +2,16 @@ import SuspenseWrapper from "@/components/ui/suspense-wrapper";
 import { createFileRoute } from "@tanstack/react-router";
 import { lazy } from "react";
 
-const ForgotPassword = lazy(() => import("@/components/auth/ForgotPassword"));
+const Billing = lazy(() => import("@/features/account/Billing"));
 
-export const Route = createFileRoute("/forgot-password")({
+export const Route = createFileRoute("/dashboard/(account)/billing")({
   component: RouteComponent,
 });
 
 function RouteComponent() {
   return (
     <SuspenseWrapper>
-      <ForgotPassword />
+      <Billing />
     </SuspenseWrapper>
   );
 }

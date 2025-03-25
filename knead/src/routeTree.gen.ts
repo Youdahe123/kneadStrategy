@@ -11,383 +11,367 @@
 // Import Routes
 
 import { Route as rootRoute } from './routes/__root'
-import { Route as TermsImport } from './routes/terms'
-import { Route as SuccessImport } from './routes/success'
-import { Route as SignupImport } from './routes/signup'
-import { Route as PrivacyImport } from './routes/privacy'
-import { Route as LoginImport } from './routes/login'
-import { Route as ForgotPasswordImport } from './routes/forgot-password'
-import { Route as CreateAccountImport } from './routes/createAccount'
-import { Route as R404Import } from './routes/_404'
-import { Route as DashboardRouteImport } from './routes/dashboard/route'
-import { Route as IndexImport } from './routes/index'
+import { Route as DashboardLayoutImport } from './routes/dashboard/layout'
 import { Route as DashboardIndexImport } from './routes/dashboard/index'
-import { Route as DashboardTradeImport } from './routes/dashboard/trade'
-import { Route as DashboardStrategyBuilderImport } from './routes/dashboard/strategy-builder'
-import { Route as DashboardShareImport } from './routes/dashboard/share'
-import { Route as DashboardPreBuiltImport } from './routes/dashboard/pre-built'
-import { Route as DashboardCommunityImport } from './routes/dashboard/community'
-import { Route as DashboardBillingImport } from './routes/dashboard/billing'
-import { Route as DashboardBacktestingImport } from './routes/dashboard/backtesting'
-import { Route as DashboardAccountImport } from './routes/dashboard/account'
+import { Route as onboardingIndexImport } from './routes/(onboarding)/index'
+import { Route as onboardingTermsImport } from './routes/(onboarding)/terms'
+import { Route as onboardingSuccessImport } from './routes/(onboarding)/success'
+import { Route as onboardingSignupImport } from './routes/(onboarding)/signup'
+import { Route as onboardingPrivacyImport } from './routes/(onboarding)/privacy'
+import { Route as onboardingLoginImport } from './routes/(onboarding)/login'
+import { Route as onboardingForgotPasswordImport } from './routes/(onboarding)/forgot-password'
+import { Route as onboardingCreateAccountImport } from './routes/(onboarding)/createAccount'
+import { Route as DashboardsocialShareImport } from './routes/dashboard/(social)/share'
+import { Route as DashboardsocialCommunityImport } from './routes/dashboard/(social)/community'
+import { Route as DashboardplatformTradeImport } from './routes/dashboard/(platform)/trade'
+import { Route as DashboardplatformStrategyBuilderImport } from './routes/dashboard/(platform)/strategy-builder'
+import { Route as DashboardplatformPreBuiltImport } from './routes/dashboard/(platform)/pre-built'
+import { Route as DashboardplatformBacktestingImport } from './routes/dashboard/(platform)/backtesting'
+import { Route as DashboardaccountBillingImport } from './routes/dashboard/(account)/billing'
+import { Route as DashboardaccountAccountImport } from './routes/dashboard/(account)/account'
 
 // Create/Update Routes
 
-const TermsRoute = TermsImport.update({
-  id: '/terms',
-  path: '/terms',
-  getParentRoute: () => rootRoute,
-} as any)
-
-const SuccessRoute = SuccessImport.update({
-  id: '/success',
-  path: '/success',
-  getParentRoute: () => rootRoute,
-} as any)
-
-const SignupRoute = SignupImport.update({
-  id: '/signup',
-  path: '/signup',
-  getParentRoute: () => rootRoute,
-} as any)
-
-const PrivacyRoute = PrivacyImport.update({
-  id: '/privacy',
-  path: '/privacy',
-  getParentRoute: () => rootRoute,
-} as any)
-
-const LoginRoute = LoginImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => rootRoute,
-} as any)
-
-const ForgotPasswordRoute = ForgotPasswordImport.update({
-  id: '/forgot-password',
-  path: '/forgot-password',
-  getParentRoute: () => rootRoute,
-} as any)
-
-const CreateAccountRoute = CreateAccountImport.update({
-  id: '/createAccount',
-  path: '/createAccount',
-  getParentRoute: () => rootRoute,
-} as any)
-
-const R404Route = R404Import.update({
-  id: '/_404',
-  getParentRoute: () => rootRoute,
-} as any)
-
-const DashboardRouteRoute = DashboardRouteImport.update({
+const DashboardLayoutRoute = DashboardLayoutImport.update({
   id: '/dashboard',
   path: '/dashboard',
-  getParentRoute: () => rootRoute,
-} as any)
-
-const IndexRoute = IndexImport.update({
-  id: '/',
-  path: '/',
   getParentRoute: () => rootRoute,
 } as any)
 
 const DashboardIndexRoute = DashboardIndexImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => DashboardRouteRoute,
+  getParentRoute: () => DashboardLayoutRoute,
 } as any)
 
-const DashboardTradeRoute = DashboardTradeImport.update({
-  id: '/trade',
-  path: '/trade',
-  getParentRoute: () => DashboardRouteRoute,
+const onboardingIndexRoute = onboardingIndexImport.update({
+  id: '/(onboarding)/',
+  path: '/',
+  getParentRoute: () => rootRoute,
 } as any)
 
-const DashboardStrategyBuilderRoute = DashboardStrategyBuilderImport.update({
-  id: '/strategy-builder',
-  path: '/strategy-builder',
-  getParentRoute: () => DashboardRouteRoute,
+const onboardingTermsRoute = onboardingTermsImport.update({
+  id: '/(onboarding)/terms',
+  path: '/terms',
+  getParentRoute: () => rootRoute,
 } as any)
 
-const DashboardShareRoute = DashboardShareImport.update({
-  id: '/share',
+const onboardingSuccessRoute = onboardingSuccessImport.update({
+  id: '/(onboarding)/success',
+  path: '/success',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const onboardingSignupRoute = onboardingSignupImport.update({
+  id: '/(onboarding)/signup',
+  path: '/signup',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const onboardingPrivacyRoute = onboardingPrivacyImport.update({
+  id: '/(onboarding)/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const onboardingLoginRoute = onboardingLoginImport.update({
+  id: '/(onboarding)/login',
+  path: '/login',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const onboardingForgotPasswordRoute = onboardingForgotPasswordImport.update({
+  id: '/(onboarding)/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const onboardingCreateAccountRoute = onboardingCreateAccountImport.update({
+  id: '/(onboarding)/createAccount',
+  path: '/createAccount',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const DashboardsocialShareRoute = DashboardsocialShareImport.update({
+  id: '/(social)/share',
   path: '/share',
-  getParentRoute: () => DashboardRouteRoute,
+  getParentRoute: () => DashboardLayoutRoute,
 } as any)
 
-const DashboardPreBuiltRoute = DashboardPreBuiltImport.update({
-  id: '/pre-built',
-  path: '/pre-built',
-  getParentRoute: () => DashboardRouteRoute,
-} as any)
-
-const DashboardCommunityRoute = DashboardCommunityImport.update({
-  id: '/community',
+const DashboardsocialCommunityRoute = DashboardsocialCommunityImport.update({
+  id: '/(social)/community',
   path: '/community',
-  getParentRoute: () => DashboardRouteRoute,
+  getParentRoute: () => DashboardLayoutRoute,
 } as any)
 
-const DashboardBillingRoute = DashboardBillingImport.update({
-  id: '/billing',
+const DashboardplatformTradeRoute = DashboardplatformTradeImport.update({
+  id: '/(platform)/trade',
+  path: '/trade',
+  getParentRoute: () => DashboardLayoutRoute,
+} as any)
+
+const DashboardplatformStrategyBuilderRoute =
+  DashboardplatformStrategyBuilderImport.update({
+    id: '/(platform)/strategy-builder',
+    path: '/strategy-builder',
+    getParentRoute: () => DashboardLayoutRoute,
+  } as any)
+
+const DashboardplatformPreBuiltRoute = DashboardplatformPreBuiltImport.update({
+  id: '/(platform)/pre-built',
+  path: '/pre-built',
+  getParentRoute: () => DashboardLayoutRoute,
+} as any)
+
+const DashboardplatformBacktestingRoute =
+  DashboardplatformBacktestingImport.update({
+    id: '/(platform)/backtesting',
+    path: '/backtesting',
+    getParentRoute: () => DashboardLayoutRoute,
+  } as any)
+
+const DashboardaccountBillingRoute = DashboardaccountBillingImport.update({
+  id: '/(account)/billing',
   path: '/billing',
-  getParentRoute: () => DashboardRouteRoute,
+  getParentRoute: () => DashboardLayoutRoute,
 } as any)
 
-const DashboardBacktestingRoute = DashboardBacktestingImport.update({
-  id: '/backtesting',
-  path: '/backtesting',
-  getParentRoute: () => DashboardRouteRoute,
-} as any)
-
-const DashboardAccountRoute = DashboardAccountImport.update({
-  id: '/account',
+const DashboardaccountAccountRoute = DashboardaccountAccountImport.update({
+  id: '/(account)/account',
   path: '/account',
-  getParentRoute: () => DashboardRouteRoute,
+  getParentRoute: () => DashboardLayoutRoute,
 } as any)
 
 // Populate the FileRoutesByPath interface
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexImport
-      parentRoute: typeof rootRoute
-    }
     '/dashboard': {
       id: '/dashboard'
       path: '/dashboard'
       fullPath: '/dashboard'
-      preLoaderRoute: typeof DashboardRouteImport
+      preLoaderRoute: typeof DashboardLayoutImport
       parentRoute: typeof rootRoute
     }
-    '/_404': {
-      id: '/_404'
-      path: ''
-      fullPath: ''
-      preLoaderRoute: typeof R404Import
-      parentRoute: typeof rootRoute
-    }
-    '/createAccount': {
-      id: '/createAccount'
+    '/(onboarding)/createAccount': {
+      id: '/(onboarding)/createAccount'
       path: '/createAccount'
       fullPath: '/createAccount'
-      preLoaderRoute: typeof CreateAccountImport
+      preLoaderRoute: typeof onboardingCreateAccountImport
       parentRoute: typeof rootRoute
     }
-    '/forgot-password': {
-      id: '/forgot-password'
+    '/(onboarding)/forgot-password': {
+      id: '/(onboarding)/forgot-password'
       path: '/forgot-password'
       fullPath: '/forgot-password'
-      preLoaderRoute: typeof ForgotPasswordImport
+      preLoaderRoute: typeof onboardingForgotPasswordImport
       parentRoute: typeof rootRoute
     }
-    '/login': {
-      id: '/login'
+    '/(onboarding)/login': {
+      id: '/(onboarding)/login'
       path: '/login'
       fullPath: '/login'
-      preLoaderRoute: typeof LoginImport
+      preLoaderRoute: typeof onboardingLoginImport
       parentRoute: typeof rootRoute
     }
-    '/privacy': {
-      id: '/privacy'
+    '/(onboarding)/privacy': {
+      id: '/(onboarding)/privacy'
       path: '/privacy'
       fullPath: '/privacy'
-      preLoaderRoute: typeof PrivacyImport
+      preLoaderRoute: typeof onboardingPrivacyImport
       parentRoute: typeof rootRoute
     }
-    '/signup': {
-      id: '/signup'
+    '/(onboarding)/signup': {
+      id: '/(onboarding)/signup'
       path: '/signup'
       fullPath: '/signup'
-      preLoaderRoute: typeof SignupImport
+      preLoaderRoute: typeof onboardingSignupImport
       parentRoute: typeof rootRoute
     }
-    '/success': {
-      id: '/success'
+    '/(onboarding)/success': {
+      id: '/(onboarding)/success'
       path: '/success'
       fullPath: '/success'
-      preLoaderRoute: typeof SuccessImport
+      preLoaderRoute: typeof onboardingSuccessImport
       parentRoute: typeof rootRoute
     }
-    '/terms': {
-      id: '/terms'
+    '/(onboarding)/terms': {
+      id: '/(onboarding)/terms'
       path: '/terms'
       fullPath: '/terms'
-      preLoaderRoute: typeof TermsImport
+      preLoaderRoute: typeof onboardingTermsImport
       parentRoute: typeof rootRoute
     }
-    '/dashboard/account': {
-      id: '/dashboard/account'
-      path: '/account'
-      fullPath: '/dashboard/account'
-      preLoaderRoute: typeof DashboardAccountImport
-      parentRoute: typeof DashboardRouteImport
-    }
-    '/dashboard/backtesting': {
-      id: '/dashboard/backtesting'
-      path: '/backtesting'
-      fullPath: '/dashboard/backtesting'
-      preLoaderRoute: typeof DashboardBacktestingImport
-      parentRoute: typeof DashboardRouteImport
-    }
-    '/dashboard/billing': {
-      id: '/dashboard/billing'
-      path: '/billing'
-      fullPath: '/dashboard/billing'
-      preLoaderRoute: typeof DashboardBillingImport
-      parentRoute: typeof DashboardRouteImport
-    }
-    '/dashboard/community': {
-      id: '/dashboard/community'
-      path: '/community'
-      fullPath: '/dashboard/community'
-      preLoaderRoute: typeof DashboardCommunityImport
-      parentRoute: typeof DashboardRouteImport
-    }
-    '/dashboard/pre-built': {
-      id: '/dashboard/pre-built'
-      path: '/pre-built'
-      fullPath: '/dashboard/pre-built'
-      preLoaderRoute: typeof DashboardPreBuiltImport
-      parentRoute: typeof DashboardRouteImport
-    }
-    '/dashboard/share': {
-      id: '/dashboard/share'
-      path: '/share'
-      fullPath: '/dashboard/share'
-      preLoaderRoute: typeof DashboardShareImport
-      parentRoute: typeof DashboardRouteImport
-    }
-    '/dashboard/strategy-builder': {
-      id: '/dashboard/strategy-builder'
-      path: '/strategy-builder'
-      fullPath: '/dashboard/strategy-builder'
-      preLoaderRoute: typeof DashboardStrategyBuilderImport
-      parentRoute: typeof DashboardRouteImport
-    }
-    '/dashboard/trade': {
-      id: '/dashboard/trade'
-      path: '/trade'
-      fullPath: '/dashboard/trade'
-      preLoaderRoute: typeof DashboardTradeImport
-      parentRoute: typeof DashboardRouteImport
+    '/(onboarding)/': {
+      id: '/(onboarding)/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof onboardingIndexImport
+      parentRoute: typeof rootRoute
     }
     '/dashboard/': {
       id: '/dashboard/'
       path: '/'
       fullPath: '/dashboard/'
       preLoaderRoute: typeof DashboardIndexImport
-      parentRoute: typeof DashboardRouteImport
+      parentRoute: typeof DashboardLayoutImport
+    }
+    '/dashboard/(account)/account': {
+      id: '/dashboard/(account)/account'
+      path: '/account'
+      fullPath: '/dashboard/account'
+      preLoaderRoute: typeof DashboardaccountAccountImport
+      parentRoute: typeof DashboardLayoutImport
+    }
+    '/dashboard/(account)/billing': {
+      id: '/dashboard/(account)/billing'
+      path: '/billing'
+      fullPath: '/dashboard/billing'
+      preLoaderRoute: typeof DashboardaccountBillingImport
+      parentRoute: typeof DashboardLayoutImport
+    }
+    '/dashboard/(platform)/backtesting': {
+      id: '/dashboard/(platform)/backtesting'
+      path: '/backtesting'
+      fullPath: '/dashboard/backtesting'
+      preLoaderRoute: typeof DashboardplatformBacktestingImport
+      parentRoute: typeof DashboardLayoutImport
+    }
+    '/dashboard/(platform)/pre-built': {
+      id: '/dashboard/(platform)/pre-built'
+      path: '/pre-built'
+      fullPath: '/dashboard/pre-built'
+      preLoaderRoute: typeof DashboardplatformPreBuiltImport
+      parentRoute: typeof DashboardLayoutImport
+    }
+    '/dashboard/(platform)/strategy-builder': {
+      id: '/dashboard/(platform)/strategy-builder'
+      path: '/strategy-builder'
+      fullPath: '/dashboard/strategy-builder'
+      preLoaderRoute: typeof DashboardplatformStrategyBuilderImport
+      parentRoute: typeof DashboardLayoutImport
+    }
+    '/dashboard/(platform)/trade': {
+      id: '/dashboard/(platform)/trade'
+      path: '/trade'
+      fullPath: '/dashboard/trade'
+      preLoaderRoute: typeof DashboardplatformTradeImport
+      parentRoute: typeof DashboardLayoutImport
+    }
+    '/dashboard/(social)/community': {
+      id: '/dashboard/(social)/community'
+      path: '/community'
+      fullPath: '/dashboard/community'
+      preLoaderRoute: typeof DashboardsocialCommunityImport
+      parentRoute: typeof DashboardLayoutImport
+    }
+    '/dashboard/(social)/share': {
+      id: '/dashboard/(social)/share'
+      path: '/share'
+      fullPath: '/dashboard/share'
+      preLoaderRoute: typeof DashboardsocialShareImport
+      parentRoute: typeof DashboardLayoutImport
     }
   }
 }
 
 // Create and export the route tree
 
-interface DashboardRouteRouteChildren {
-  DashboardAccountRoute: typeof DashboardAccountRoute
-  DashboardBacktestingRoute: typeof DashboardBacktestingRoute
-  DashboardBillingRoute: typeof DashboardBillingRoute
-  DashboardCommunityRoute: typeof DashboardCommunityRoute
-  DashboardPreBuiltRoute: typeof DashboardPreBuiltRoute
-  DashboardShareRoute: typeof DashboardShareRoute
-  DashboardStrategyBuilderRoute: typeof DashboardStrategyBuilderRoute
-  DashboardTradeRoute: typeof DashboardTradeRoute
+interface DashboardLayoutRouteChildren {
   DashboardIndexRoute: typeof DashboardIndexRoute
+  DashboardaccountAccountRoute: typeof DashboardaccountAccountRoute
+  DashboardaccountBillingRoute: typeof DashboardaccountBillingRoute
+  DashboardplatformBacktestingRoute: typeof DashboardplatformBacktestingRoute
+  DashboardplatformPreBuiltRoute: typeof DashboardplatformPreBuiltRoute
+  DashboardplatformStrategyBuilderRoute: typeof DashboardplatformStrategyBuilderRoute
+  DashboardplatformTradeRoute: typeof DashboardplatformTradeRoute
+  DashboardsocialCommunityRoute: typeof DashboardsocialCommunityRoute
+  DashboardsocialShareRoute: typeof DashboardsocialShareRoute
 }
 
-const DashboardRouteRouteChildren: DashboardRouteRouteChildren = {
-  DashboardAccountRoute: DashboardAccountRoute,
-  DashboardBacktestingRoute: DashboardBacktestingRoute,
-  DashboardBillingRoute: DashboardBillingRoute,
-  DashboardCommunityRoute: DashboardCommunityRoute,
-  DashboardPreBuiltRoute: DashboardPreBuiltRoute,
-  DashboardShareRoute: DashboardShareRoute,
-  DashboardStrategyBuilderRoute: DashboardStrategyBuilderRoute,
-  DashboardTradeRoute: DashboardTradeRoute,
+const DashboardLayoutRouteChildren: DashboardLayoutRouteChildren = {
   DashboardIndexRoute: DashboardIndexRoute,
+  DashboardaccountAccountRoute: DashboardaccountAccountRoute,
+  DashboardaccountBillingRoute: DashboardaccountBillingRoute,
+  DashboardplatformBacktestingRoute: DashboardplatformBacktestingRoute,
+  DashboardplatformPreBuiltRoute: DashboardplatformPreBuiltRoute,
+  DashboardplatformStrategyBuilderRoute: DashboardplatformStrategyBuilderRoute,
+  DashboardplatformTradeRoute: DashboardplatformTradeRoute,
+  DashboardsocialCommunityRoute: DashboardsocialCommunityRoute,
+  DashboardsocialShareRoute: DashboardsocialShareRoute,
 }
 
-const DashboardRouteRouteWithChildren = DashboardRouteRoute._addFileChildren(
-  DashboardRouteRouteChildren,
+const DashboardLayoutRouteWithChildren = DashboardLayoutRoute._addFileChildren(
+  DashboardLayoutRouteChildren,
 )
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/dashboard': typeof DashboardRouteRouteWithChildren
-  '': typeof R404Route
-  '/createAccount': typeof CreateAccountRoute
-  '/forgot-password': typeof ForgotPasswordRoute
-  '/login': typeof LoginRoute
-  '/privacy': typeof PrivacyRoute
-  '/signup': typeof SignupRoute
-  '/success': typeof SuccessRoute
-  '/terms': typeof TermsRoute
-  '/dashboard/account': typeof DashboardAccountRoute
-  '/dashboard/backtesting': typeof DashboardBacktestingRoute
-  '/dashboard/billing': typeof DashboardBillingRoute
-  '/dashboard/community': typeof DashboardCommunityRoute
-  '/dashboard/pre-built': typeof DashboardPreBuiltRoute
-  '/dashboard/share': typeof DashboardShareRoute
-  '/dashboard/strategy-builder': typeof DashboardStrategyBuilderRoute
-  '/dashboard/trade': typeof DashboardTradeRoute
+  '/dashboard': typeof DashboardLayoutRouteWithChildren
+  '/createAccount': typeof onboardingCreateAccountRoute
+  '/forgot-password': typeof onboardingForgotPasswordRoute
+  '/login': typeof onboardingLoginRoute
+  '/privacy': typeof onboardingPrivacyRoute
+  '/signup': typeof onboardingSignupRoute
+  '/success': typeof onboardingSuccessRoute
+  '/terms': typeof onboardingTermsRoute
+  '/': typeof onboardingIndexRoute
   '/dashboard/': typeof DashboardIndexRoute
+  '/dashboard/account': typeof DashboardaccountAccountRoute
+  '/dashboard/billing': typeof DashboardaccountBillingRoute
+  '/dashboard/backtesting': typeof DashboardplatformBacktestingRoute
+  '/dashboard/pre-built': typeof DashboardplatformPreBuiltRoute
+  '/dashboard/strategy-builder': typeof DashboardplatformStrategyBuilderRoute
+  '/dashboard/trade': typeof DashboardplatformTradeRoute
+  '/dashboard/community': typeof DashboardsocialCommunityRoute
+  '/dashboard/share': typeof DashboardsocialShareRoute
 }
 
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '': typeof R404Route
-  '/createAccount': typeof CreateAccountRoute
-  '/forgot-password': typeof ForgotPasswordRoute
-  '/login': typeof LoginRoute
-  '/privacy': typeof PrivacyRoute
-  '/signup': typeof SignupRoute
-  '/success': typeof SuccessRoute
-  '/terms': typeof TermsRoute
-  '/dashboard/account': typeof DashboardAccountRoute
-  '/dashboard/backtesting': typeof DashboardBacktestingRoute
-  '/dashboard/billing': typeof DashboardBillingRoute
-  '/dashboard/community': typeof DashboardCommunityRoute
-  '/dashboard/pre-built': typeof DashboardPreBuiltRoute
-  '/dashboard/share': typeof DashboardShareRoute
-  '/dashboard/strategy-builder': typeof DashboardStrategyBuilderRoute
-  '/dashboard/trade': typeof DashboardTradeRoute
+  '/createAccount': typeof onboardingCreateAccountRoute
+  '/forgot-password': typeof onboardingForgotPasswordRoute
+  '/login': typeof onboardingLoginRoute
+  '/privacy': typeof onboardingPrivacyRoute
+  '/signup': typeof onboardingSignupRoute
+  '/success': typeof onboardingSuccessRoute
+  '/terms': typeof onboardingTermsRoute
+  '/': typeof onboardingIndexRoute
   '/dashboard': typeof DashboardIndexRoute
+  '/dashboard/account': typeof DashboardaccountAccountRoute
+  '/dashboard/billing': typeof DashboardaccountBillingRoute
+  '/dashboard/backtesting': typeof DashboardplatformBacktestingRoute
+  '/dashboard/pre-built': typeof DashboardplatformPreBuiltRoute
+  '/dashboard/strategy-builder': typeof DashboardplatformStrategyBuilderRoute
+  '/dashboard/trade': typeof DashboardplatformTradeRoute
+  '/dashboard/community': typeof DashboardsocialCommunityRoute
+  '/dashboard/share': typeof DashboardsocialShareRoute
 }
 
 export interface FileRoutesById {
   __root__: typeof rootRoute
-  '/': typeof IndexRoute
-  '/dashboard': typeof DashboardRouteRouteWithChildren
-  '/_404': typeof R404Route
-  '/createAccount': typeof CreateAccountRoute
-  '/forgot-password': typeof ForgotPasswordRoute
-  '/login': typeof LoginRoute
-  '/privacy': typeof PrivacyRoute
-  '/signup': typeof SignupRoute
-  '/success': typeof SuccessRoute
-  '/terms': typeof TermsRoute
-  '/dashboard/account': typeof DashboardAccountRoute
-  '/dashboard/backtesting': typeof DashboardBacktestingRoute
-  '/dashboard/billing': typeof DashboardBillingRoute
-  '/dashboard/community': typeof DashboardCommunityRoute
-  '/dashboard/pre-built': typeof DashboardPreBuiltRoute
-  '/dashboard/share': typeof DashboardShareRoute
-  '/dashboard/strategy-builder': typeof DashboardStrategyBuilderRoute
-  '/dashboard/trade': typeof DashboardTradeRoute
+  '/dashboard': typeof DashboardLayoutRouteWithChildren
+  '/(onboarding)/createAccount': typeof onboardingCreateAccountRoute
+  '/(onboarding)/forgot-password': typeof onboardingForgotPasswordRoute
+  '/(onboarding)/login': typeof onboardingLoginRoute
+  '/(onboarding)/privacy': typeof onboardingPrivacyRoute
+  '/(onboarding)/signup': typeof onboardingSignupRoute
+  '/(onboarding)/success': typeof onboardingSuccessRoute
+  '/(onboarding)/terms': typeof onboardingTermsRoute
+  '/(onboarding)/': typeof onboardingIndexRoute
   '/dashboard/': typeof DashboardIndexRoute
+  '/dashboard/(account)/account': typeof DashboardaccountAccountRoute
+  '/dashboard/(account)/billing': typeof DashboardaccountBillingRoute
+  '/dashboard/(platform)/backtesting': typeof DashboardplatformBacktestingRoute
+  '/dashboard/(platform)/pre-built': typeof DashboardplatformPreBuiltRoute
+  '/dashboard/(platform)/strategy-builder': typeof DashboardplatformStrategyBuilderRoute
+  '/dashboard/(platform)/trade': typeof DashboardplatformTradeRoute
+  '/dashboard/(social)/community': typeof DashboardsocialCommunityRoute
+  '/dashboard/(social)/share': typeof DashboardsocialShareRoute
 }
 
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/'
     | '/dashboard'
-    | ''
     | '/createAccount'
     | '/forgot-password'
     | '/login'
@@ -395,19 +379,18 @@ export interface FileRouteTypes {
     | '/signup'
     | '/success'
     | '/terms'
+    | '/'
+    | '/dashboard/'
     | '/dashboard/account'
-    | '/dashboard/backtesting'
     | '/dashboard/billing'
-    | '/dashboard/community'
+    | '/dashboard/backtesting'
     | '/dashboard/pre-built'
-    | '/dashboard/share'
     | '/dashboard/strategy-builder'
     | '/dashboard/trade'
-    | '/dashboard/'
+    | '/dashboard/community'
+    | '/dashboard/share'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/'
-    | ''
     | '/createAccount'
     | '/forgot-password'
     | '/login'
@@ -415,63 +398,61 @@ export interface FileRouteTypes {
     | '/signup'
     | '/success'
     | '/terms'
+    | '/'
+    | '/dashboard'
     | '/dashboard/account'
-    | '/dashboard/backtesting'
     | '/dashboard/billing'
-    | '/dashboard/community'
+    | '/dashboard/backtesting'
     | '/dashboard/pre-built'
-    | '/dashboard/share'
     | '/dashboard/strategy-builder'
     | '/dashboard/trade'
-    | '/dashboard'
+    | '/dashboard/community'
+    | '/dashboard/share'
   id:
     | '__root__'
-    | '/'
     | '/dashboard'
-    | '/_404'
-    | '/createAccount'
-    | '/forgot-password'
-    | '/login'
-    | '/privacy'
-    | '/signup'
-    | '/success'
-    | '/terms'
-    | '/dashboard/account'
-    | '/dashboard/backtesting'
-    | '/dashboard/billing'
-    | '/dashboard/community'
-    | '/dashboard/pre-built'
-    | '/dashboard/share'
-    | '/dashboard/strategy-builder'
-    | '/dashboard/trade'
+    | '/(onboarding)/createAccount'
+    | '/(onboarding)/forgot-password'
+    | '/(onboarding)/login'
+    | '/(onboarding)/privacy'
+    | '/(onboarding)/signup'
+    | '/(onboarding)/success'
+    | '/(onboarding)/terms'
+    | '/(onboarding)/'
     | '/dashboard/'
+    | '/dashboard/(account)/account'
+    | '/dashboard/(account)/billing'
+    | '/dashboard/(platform)/backtesting'
+    | '/dashboard/(platform)/pre-built'
+    | '/dashboard/(platform)/strategy-builder'
+    | '/dashboard/(platform)/trade'
+    | '/dashboard/(social)/community'
+    | '/dashboard/(social)/share'
   fileRoutesById: FileRoutesById
 }
 
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  DashboardRouteRoute: typeof DashboardRouteRouteWithChildren
-  R404Route: typeof R404Route
-  CreateAccountRoute: typeof CreateAccountRoute
-  ForgotPasswordRoute: typeof ForgotPasswordRoute
-  LoginRoute: typeof LoginRoute
-  PrivacyRoute: typeof PrivacyRoute
-  SignupRoute: typeof SignupRoute
-  SuccessRoute: typeof SuccessRoute
-  TermsRoute: typeof TermsRoute
+  DashboardLayoutRoute: typeof DashboardLayoutRouteWithChildren
+  onboardingCreateAccountRoute: typeof onboardingCreateAccountRoute
+  onboardingForgotPasswordRoute: typeof onboardingForgotPasswordRoute
+  onboardingLoginRoute: typeof onboardingLoginRoute
+  onboardingPrivacyRoute: typeof onboardingPrivacyRoute
+  onboardingSignupRoute: typeof onboardingSignupRoute
+  onboardingSuccessRoute: typeof onboardingSuccessRoute
+  onboardingTermsRoute: typeof onboardingTermsRoute
+  onboardingIndexRoute: typeof onboardingIndexRoute
 }
 
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  DashboardRouteRoute: DashboardRouteRouteWithChildren,
-  R404Route: R404Route,
-  CreateAccountRoute: CreateAccountRoute,
-  ForgotPasswordRoute: ForgotPasswordRoute,
-  LoginRoute: LoginRoute,
-  PrivacyRoute: PrivacyRoute,
-  SignupRoute: SignupRoute,
-  SuccessRoute: SuccessRoute,
-  TermsRoute: TermsRoute,
+  DashboardLayoutRoute: DashboardLayoutRouteWithChildren,
+  onboardingCreateAccountRoute: onboardingCreateAccountRoute,
+  onboardingForgotPasswordRoute: onboardingForgotPasswordRoute,
+  onboardingLoginRoute: onboardingLoginRoute,
+  onboardingPrivacyRoute: onboardingPrivacyRoute,
+  onboardingSignupRoute: onboardingSignupRoute,
+  onboardingSuccessRoute: onboardingSuccessRoute,
+  onboardingTermsRoute: onboardingTermsRoute,
+  onboardingIndexRoute: onboardingIndexRoute,
 }
 
 export const routeTree = rootRoute
@@ -484,93 +465,89 @@ export const routeTree = rootRoute
     "__root__": {
       "filePath": "__root.tsx",
       "children": [
-        "/",
         "/dashboard",
-        "/_404",
-        "/createAccount",
-        "/forgot-password",
-        "/login",
-        "/privacy",
-        "/signup",
-        "/success",
-        "/terms"
+        "/(onboarding)/createAccount",
+        "/(onboarding)/forgot-password",
+        "/(onboarding)/login",
+        "/(onboarding)/privacy",
+        "/(onboarding)/signup",
+        "/(onboarding)/success",
+        "/(onboarding)/terms",
+        "/(onboarding)/"
       ]
-    },
-    "/": {
-      "filePath": "index.tsx"
     },
     "/dashboard": {
-      "filePath": "dashboard/route.tsx",
+      "filePath": "dashboard/layout.tsx",
       "children": [
-        "/dashboard/account",
-        "/dashboard/backtesting",
-        "/dashboard/billing",
-        "/dashboard/community",
-        "/dashboard/pre-built",
-        "/dashboard/share",
-        "/dashboard/strategy-builder",
-        "/dashboard/trade",
-        "/dashboard/"
+        "/dashboard/",
+        "/dashboard/(account)/account",
+        "/dashboard/(account)/billing",
+        "/dashboard/(platform)/backtesting",
+        "/dashboard/(platform)/pre-built",
+        "/dashboard/(platform)/strategy-builder",
+        "/dashboard/(platform)/trade",
+        "/dashboard/(social)/community",
+        "/dashboard/(social)/share"
       ]
     },
-    "/_404": {
-      "filePath": "_404.tsx"
+    "/(onboarding)/createAccount": {
+      "filePath": "(onboarding)/createAccount.tsx"
     },
-    "/createAccount": {
-      "filePath": "createAccount.tsx"
+    "/(onboarding)/forgot-password": {
+      "filePath": "(onboarding)/forgot-password.tsx"
     },
-    "/forgot-password": {
-      "filePath": "forgot-password.tsx"
+    "/(onboarding)/login": {
+      "filePath": "(onboarding)/login.tsx"
     },
-    "/login": {
-      "filePath": "login.tsx"
+    "/(onboarding)/privacy": {
+      "filePath": "(onboarding)/privacy.tsx"
     },
-    "/privacy": {
-      "filePath": "privacy.tsx"
+    "/(onboarding)/signup": {
+      "filePath": "(onboarding)/signup.tsx"
     },
-    "/signup": {
-      "filePath": "signup.tsx"
+    "/(onboarding)/success": {
+      "filePath": "(onboarding)/success.tsx"
     },
-    "/success": {
-      "filePath": "success.tsx"
+    "/(onboarding)/terms": {
+      "filePath": "(onboarding)/terms.tsx"
     },
-    "/terms": {
-      "filePath": "terms.tsx"
-    },
-    "/dashboard/account": {
-      "filePath": "dashboard/account.tsx",
-      "parent": "/dashboard"
-    },
-    "/dashboard/backtesting": {
-      "filePath": "dashboard/backtesting.tsx",
-      "parent": "/dashboard"
-    },
-    "/dashboard/billing": {
-      "filePath": "dashboard/billing.tsx",
-      "parent": "/dashboard"
-    },
-    "/dashboard/community": {
-      "filePath": "dashboard/community.tsx",
-      "parent": "/dashboard"
-    },
-    "/dashboard/pre-built": {
-      "filePath": "dashboard/pre-built.tsx",
-      "parent": "/dashboard"
-    },
-    "/dashboard/share": {
-      "filePath": "dashboard/share.tsx",
-      "parent": "/dashboard"
-    },
-    "/dashboard/strategy-builder": {
-      "filePath": "dashboard/strategy-builder.tsx",
-      "parent": "/dashboard"
-    },
-    "/dashboard/trade": {
-      "filePath": "dashboard/trade.tsx",
-      "parent": "/dashboard"
+    "/(onboarding)/": {
+      "filePath": "(onboarding)/index.tsx"
     },
     "/dashboard/": {
       "filePath": "dashboard/index.tsx",
+      "parent": "/dashboard"
+    },
+    "/dashboard/(account)/account": {
+      "filePath": "dashboard/(account)/account.tsx",
+      "parent": "/dashboard"
+    },
+    "/dashboard/(account)/billing": {
+      "filePath": "dashboard/(account)/billing.tsx",
+      "parent": "/dashboard"
+    },
+    "/dashboard/(platform)/backtesting": {
+      "filePath": "dashboard/(platform)/backtesting.tsx",
+      "parent": "/dashboard"
+    },
+    "/dashboard/(platform)/pre-built": {
+      "filePath": "dashboard/(platform)/pre-built.tsx",
+      "parent": "/dashboard"
+    },
+    "/dashboard/(platform)/strategy-builder": {
+      "filePath": "dashboard/(platform)/strategy-builder.tsx",
+      "parent": "/dashboard"
+    },
+    "/dashboard/(platform)/trade": {
+      "filePath": "dashboard/(platform)/trade.tsx",
+      "parent": "/dashboard"
+    },
+    "/dashboard/(social)/community": {
+      "filePath": "dashboard/(social)/community.tsx",
+      "parent": "/dashboard"
+    },
+    "/dashboard/(social)/share": {
+      "filePath": "dashboard/(social)/share.tsx",
       "parent": "/dashboard"
     }
   }

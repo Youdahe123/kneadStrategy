@@ -2,18 +2,16 @@ import SuspenseWrapper from "@/components/ui/suspense-wrapper";
 import { createFileRoute } from "@tanstack/react-router";
 import { lazy } from "react";
 
-const StrategyBuilder = lazy(
-  () => import("@/components/platform/StrategyBuilder")
-);
+const Trade = lazy(() => import("@/features/platform/Trade"));
 
-export const Route = createFileRoute("/dashboard/strategy-builder")({
+export const Route = createFileRoute("/dashboard/(platform)/trade")({
   component: RouteComponent,
 });
 
 function RouteComponent() {
   return (
     <SuspenseWrapper>
-      <StrategyBuilder />
+      <Trade />
     </SuspenseWrapper>
   );
 }

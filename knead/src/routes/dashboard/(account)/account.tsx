@@ -2,16 +2,18 @@ import SuspenseWrapper from "@/components/ui/suspense-wrapper";
 import { createFileRoute } from "@tanstack/react-router";
 import { lazy } from "react";
 
-const AccountCreationForm = lazy(() => import("@/components/auth/AccountForm"));
+const AccountSettings = lazy(
+  () => import("@/features/account/AccountSettings")
+);
 
-export const Route = createFileRoute("/createAccount")({
+export const Route = createFileRoute("/dashboard/(account)/account")({
   component: RouteComponent,
 });
 
 function RouteComponent() {
   return (
     <SuspenseWrapper>
-      <AccountCreationForm />
+      <AccountSettings />
     </SuspenseWrapper>
   );
 }

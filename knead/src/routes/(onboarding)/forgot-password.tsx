@@ -2,18 +2,16 @@ import SuspenseWrapper from "@/components/ui/suspense-wrapper";
 import { createFileRoute } from "@tanstack/react-router";
 import { lazy } from "react";
 
-const PreBuiltStrategies = lazy(
-  () => import("@/components/platform/PreBuiltStrategies")
-);
+const ForgotPassword = lazy(() => import("@/features/auth/ForgotPassword"));
 
-export const Route = createFileRoute("/dashboard/pre-built")({
+export const Route = createFileRoute("/(onboarding)/forgot-password")({
   component: RouteComponent,
 });
 
 function RouteComponent() {
   return (
     <SuspenseWrapper>
-      <PreBuiltStrategies />
+      <ForgotPassword />
     </SuspenseWrapper>
   );
 }

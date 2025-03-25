@@ -1,6 +1,6 @@
 import { useState } from "react";
-import SimpleTradeForm from "@/components/trading/TradeForm";
-import TradeHistory from "@/components/trading/TradeHistory";
+import SimpleTradeForm from "@/components/trading/trade-form";
+import TradeHistory from "@/components/trading/trade-history";
 import {
   Card,
   CardContent,
