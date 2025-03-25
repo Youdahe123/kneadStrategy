@@ -1,4 +1,4 @@
-import SuspenseWrapper from "@/components/ui/suspense-wrapper";
+import SuspenseWrapper from "@/components/suspense-wrapper";
 import { createFileRoute } from "@tanstack/react-router";
 import { lazy } from "react";
 
@@ -10,7 +10,7 @@ export const Route = createFileRoute("/dashboard/(platform)/trade")({
 
 function RouteComponent() {
   return (
-    <SuspenseWrapper>
+    <SuspenseWrapper skeletonType="trade">
       <Trade />
     </SuspenseWrapper>
   );

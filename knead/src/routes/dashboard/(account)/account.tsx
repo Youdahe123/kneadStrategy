@@ -1,4 +1,4 @@
-import SuspenseWrapper from "@/components/ui/suspense-wrapper";
+import SuspenseWrapper from "@/components/suspense-wrapper";
 import { createFileRoute } from "@tanstack/react-router";
 import { lazy } from "react";
 
@@ -12,7 +12,7 @@ export const Route = createFileRoute("/dashboard/(account)/account")({
 
 function RouteComponent() {
   return (
-    <SuspenseWrapper>
+    <SuspenseWrapper skeletonType="account-settings">
       <AccountSettings />
     </SuspenseWrapper>
   );

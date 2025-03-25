@@ -1,18 +1,9 @@
-import SuspenseWrapper from "@/components/ui/suspense-wrapper";
+import SuspenseWrapper from "@/components/suspense-wrapper";
 import { createFileRoute } from "@tanstack/react-router";
 import { lazy } from "react";
 
 const StrategyBuilder = lazy(
-  () =>
-    // Return a function that returns a Promise
-    new Promise<{ default: React.ComponentType<any> }>((resolve) => {
-      // Delay for 2 seconds (2000ms)
-      setTimeout(() => {
-        import("@/features/platform/StrategyBuilder").then((module) => {
-          resolve(module);
-        });
-      }, 2000);
-    })
+  () => import("@/features/platform/StrategyBuilder")
 );
 
 export const Route = createFileRoute("/dashboard/(platform)/strategy-builder")({
@@ -21,7 +12,7 @@ export const Route = createFileRoute("/dashboard/(platform)/strategy-builder")({
 
 function RouteComponent() {
   return (
-    <SuspenseWrapper>
+    <SuspenseWrapper skeletonType="strategy-builder">
       <StrategyBuilder />
     </SuspenseWrapper>
   );

@@ -1,4 +1,4 @@
-import SuspenseWrapper from "@/components/ui/suspense-wrapper";
+import SuspenseWrapper from "@/components/suspense-wrapper";
 import { createFileRoute } from "@tanstack/react-router";
 import { lazy } from "react";
 

@@ -10,7 +10,7 @@ function RootComponent() {
   return (
     <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
       <AuthProvider>
-        <div className="min-h-screen bg-background">
+        <div className="min-h-screen">
           <Outlet />
         </div>
       </AuthProvider>
