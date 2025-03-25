@@ -11,7 +11,7 @@ import {
   User,
   Users,
 } from "lucide-react";
-import { Link, useNavigate } from "react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import {
   Sidebar,
   SidebarContent,
@@ -68,7 +68,7 @@ export default function AppSidebar({
     try {
       setIsLoggingOut(true);
       await logOut();
-      navigate("/login");
+      navigate({ to: "/login" });
     } catch (error) {
       const firebaseError = error as FirebaseAuthError;
       console.error("Error signing out: ", firebaseError);
@@ -304,7 +304,7 @@ export default function AppSidebar({
           <DropdownMenuContent align="end" className="w-56">
             <DropdownMenuItem
               onClick={() => {
-                navigate("/dashboard/account");
+                navigate({ to: "/dashboard/account" });
                 setActiveTab("account");
               }}
             >
@@ -313,7 +313,7 @@ export default function AppSidebar({
             </DropdownMenuItem>
             <DropdownMenuItem
               onClick={() => {
-                navigate("/dashboard/account");
+                navigate({ to: "/dashboard/account" });
                 setActiveTab("account");
               }}
             >

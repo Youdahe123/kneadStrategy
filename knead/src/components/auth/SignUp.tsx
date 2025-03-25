@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { FcGoogle } from "react-icons/fc";
 import { FaRocket, FaShieldAlt, FaChartLine } from "react-icons/fa";
 import { useAuth } from "@/hooks/useAuth";
@@ -60,7 +60,7 @@ const SignUpForm = () => {
       setSuccess(true);
       setError("");
       setTimeout(() => {
-        navigate("/login");
+        navigate({ to: "/login" });
       }, 2000);
     } catch (err) {
       console.error("Error signing up:", err);

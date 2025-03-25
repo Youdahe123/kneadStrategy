@@ -1,17 +1,19 @@
-import "./App.css";
-import { RouterProvider } from "react-router";
-import { router } from "@/routes";
+import { Outlet, createRootRoute } from "@tanstack/react-router";
 import { ThemeProvider } from "@/components/theme-provider";
 import { AuthProvider } from "@/hooks/useAuth";
 
-function App() {
+export const Route = createRootRoute({
+  component: RootComponent,
+});
+
+function RootComponent() {
   return (
     <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
       <AuthProvider>
-        <RouterProvider router={router} />
+        <div className="min-h-screen bg-background">
+          <Outlet />
+        </div>
       </AuthProvider>
     </ThemeProvider>
   );
 }
-
-export default App;

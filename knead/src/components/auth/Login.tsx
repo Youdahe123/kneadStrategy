@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link, useNavigate, useLocation } from "react-router";
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { AlertCircle } from "lucide-react";
 import { FcGoogle } from "react-icons/fc";
 
@@ -25,14 +25,17 @@ const LoginForm = () => {
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
-  const location = useLocation();
+  const routerState = useRouterState();
   const { signIn, currentUser } = useAuth();
 
-  const from = location.state?.from?.pathname || "/dashboard";
+  const from =
+    routerState.location.state && "from" in routerState.location.state
+      ? (routerState.location.state.from as string)
+      : "/dashboard";
 
   useEffect(() => {
     if (currentUser) {
-      navigate("/dashboard", { replace: true });
+      navigate({ to: from, replace: true });
     }
   }, [currentUser, navigate]);
 
@@ -47,7 +50,7 @@ const LoginForm = () => {
       await signIn(formData.email, formData.password);
       setError("");
 
-      navigate(from, { replace: true });
+      navigate({ to: from, replace: true });
     } catch (err) {
       console.error("Error logging in:", err);
       const firebaseError = err as FirebaseAuthError;

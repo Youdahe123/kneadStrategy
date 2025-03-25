@@ -1,0 +1,17 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { lazy } from "react";
+import SuspenseWrapper from "@/components/ui/suspense-wrapper";
+
+const Terms = lazy(() => import("@/components/legal/Terms"));
+
+export const Route = createFileRoute("/terms")({
+  component: RouteComponent,
+});
+
+function RouteComponent() {
+  return (
+    <SuspenseWrapper>
+      <Terms />
+    </SuspenseWrapper>
+  );
+}
