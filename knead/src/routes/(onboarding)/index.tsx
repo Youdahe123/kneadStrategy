@@ -1,9 +1,9 @@
-import { createFileRoute } from '@tanstack/react-router';
-import { lazy } from 'react';
+import { createFileRoute } from "@tanstack/react-router";
+import { lazy } from "react";
 
-const LandingPage = lazy(() => import('@/features/landing/LandingPage'));
+const LandingPage = lazy(() => import("@/pages/landing/LandingPage"));
 
-export const Route = createFileRoute('/(onboarding)/')({
+export const Route = createFileRoute("/(onboarding)/")({
   component: RouteComponent,
 });
 

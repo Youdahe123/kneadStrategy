@@ -1,6 +1,6 @@
 import React, { Suspense } from "react";
 import { SkeletonType } from "@/components/ui/skeletons";
-import LoadingState from "@/components/loading";
+import LoadingState from "@/components/ui/loading";
 
 interface SuspenseWrapperProps {
   children: React.ReactNode;
