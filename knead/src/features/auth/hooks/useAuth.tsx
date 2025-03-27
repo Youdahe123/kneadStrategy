@@ -5,26 +5,10 @@ import {
   useEffect,
   ReactNode,
 } from "react";
-import {
-  User,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  signOut,
-  onAuthStateChanged,
-  updateProfile,
-} from "firebase/auth";
+import { User, onAuthStateChanged } from "firebase/auth";
 import { auth } from "@/services/firebase";
-import { FirebaseAuthError } from "@/types/firebase";
-
-interface AuthContextType {
-  currentUser: User | null;
-  loading: boolean;
-  error: string | null;
-  signUp: (email: string, password: string, username: string) => Promise<void>;
-  signIn: (email: string, password: string) => Promise<void>;
-  logOut: () => Promise<void>;
-  updateUserProfile: (displayName?: string, photoURL?: string) => Promise<void>;
-}
+import { authService } from "../services/authService";
+import { AuthContextType, FirebaseAuthError } from "../types/AuthTypes";
 
 const AuthContext = createContext<AuthContextType>({
   currentUser: null,
@@ -36,8 +20,6 @@ const AuthContext = createContext<AuthContextType>({
   updateUserProfile: async () => {},
 });
 
-// Create a provider component to wrap the app with
-// This provides authentication context to all components in the app
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
@@ -56,19 +38,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const signUp = async (email: string, password: string, username: string) => {
     setError(null);
     try {
-      const userCredential = await createUserWithEmailAndPassword(
-        auth,
-        email,
-        password
-      );
-
-      if (userCredential.user) {
-        await updateProfile(userCredential.user, {
-          displayName: username,
-        });
-
-        setCurrentUser({ ...userCredential.user });
-      }
+      const user = await authService.signUp(email, password, username);
+      setCurrentUser(user);
     } catch (err) {
       const firebaseError = err as FirebaseAuthError;
       setError(firebaseError.message);
@@ -80,7 +51,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const signIn = async (email: string, password: string) => {
     setError(null);
     try {
-      await signInWithEmailAndPassword(auth, email, password);
+      await authService.signIn(email, password);
     } catch (err) {
       const firebaseError = err as FirebaseAuthError;
       setError(firebaseError.message);
@@ -92,7 +63,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const logOut = async () => {
     setError(null);
     try {
-      await signOut(auth);
+      await authService.signOut();
     } catch (err) {
       const firebaseError = err as FirebaseAuthError;
       setError(firebaseError.message);
@@ -108,7 +79,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         throw new Error("No user is currently signed in");
       }
 
-      await updateProfile(currentUser, {
+      await authService.updateProfile(currentUser, {
         ...(displayName && { displayName }),
         ...(photoURL && { photoURL }),
       });

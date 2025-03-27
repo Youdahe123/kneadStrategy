@@ -1,6 +1,6 @@
 import { Outlet, createRootRoute } from "@tanstack/react-router";
 import { ThemeProvider } from "@/context/theme-provider";
-import { AuthProvider } from "@/hooks/useAuth";
+import { AuthProvider } from "@/features/auth/hooks/useAuth";
 
 export const Route = createRootRoute({
   component: RootComponent,
