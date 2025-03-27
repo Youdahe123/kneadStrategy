@@ -26,6 +26,8 @@ export const strategyService = {
   ): Promise<StrategyResult> => {
     // In a real application, this would be an API call
     // For now, we'll simulate a network request
+    formData;
+
     return new Promise((resolve) => {
       setTimeout(() => {
         resolve({
