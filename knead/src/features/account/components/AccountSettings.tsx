@@ -8,6 +8,9 @@ import { useAuth } from "@/features/auth";
 import { useAccountSettings } from "@/features/account/hooks/useAccountSettings";
 
 import ProfileForm from "./ProfileForm";
+import Portfolios from "./Portfolios";
+import Notifications from "./Notifications";
+import Security from "./Security";
 
 export default function AccountSettings() {
   const { currentUser, refreshUser } = useAuth();
@@ -101,24 +104,15 @@ export default function AccountSettings() {
             </TabsContent>
 
             <TabsContent value="portfolios">
-              <div>
-                <h3>Portfolio Management</h3>
-                <p>Your portfolio management interface will appear here</p>
-              </div>
+              <Portfolios />
             </TabsContent>
 
             <TabsContent value="notifications">
-              <div>
-                <h3>Notification Preferences</h3>
-                <p>Your notification settings will appear here</p>
-              </div>
+              <Notifications />
             </TabsContent>
 
             <TabsContent value="security">
-              <div>
-                <h3>Security Options</h3>
-                <p>Your security settings will appear here</p>
-              </div>
+              <Security />
             </TabsContent>
           </div>
         </div>
