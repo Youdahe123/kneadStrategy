@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { lazy } from "react";
 
-const LoginForm = lazy(() => import("@/features/auth/Login"));
+const LoginForm = lazy(() => import("@/pages/auth/Login"));
 
 export const Route = createFileRoute("/(onboarding)/login")({
   component: RouteComponent,

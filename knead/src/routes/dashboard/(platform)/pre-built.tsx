@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { lazy } from "react";
 
 const PreBuiltStrategies = lazy(
-  () => import("@/features/platform/PreBuiltStrategies")
+  () => import("@/pages/platform/PreBuiltStrategies")
 );
 
 export const Route = createFileRoute("/dashboard/(platform)/pre-built")({

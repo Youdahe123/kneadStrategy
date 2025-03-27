@@ -2,7 +2,7 @@ import SuspenseWrapper from "@/components/suspense-wrapper";
 import { createFileRoute } from "@tanstack/react-router";
 import { lazy } from "react";
 
-const Billing = lazy(() => import("@/features/account/Billing"));
+const Billing = lazy(() => import("@/pages/account/Billing"));
 
 export const Route = createFileRoute("/dashboard/(account)/billing")({
   component: RouteComponent,

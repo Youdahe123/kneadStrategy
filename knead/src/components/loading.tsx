@@ -1,6 +1,6 @@
 import React from "react";
 import { Skeleton } from "@/components/ui/skeleton";
-import { SkeletonType } from "./skeletons";
+import { SkeletonType } from "./ui/skeletons";
 import {
   StrategyBuilderSkeleton,
   BacktestingModuleSkeleton,
@@ -10,7 +10,7 @@ import {
   ShareStrategiesSkeleton,
   AccountSettingsSkeleton,
   BillingSkeleton,
-} from "./skeletons";
+} from "./ui/skeletons";
 
 interface LoadingStateProps {
   children: React.ReactNode;

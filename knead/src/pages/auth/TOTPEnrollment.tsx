@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { auth } from "@/firebaseConfig";
+import { auth } from "@/services/firebase";
 import {
   multiFactor,
   MultiFactorSession,

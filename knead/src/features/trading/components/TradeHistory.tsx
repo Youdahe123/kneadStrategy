@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import axios from "axios";
 import {
   Card,
   CardContent,
@@ -35,88 +34,30 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-
-interface Order {
-  id: string;
-  client_order_id: string;
-  created_at: string;
-  updated_at: string;
-  submitted_at: string;
-  filled_at: string | null;
-  expired_at: string | null;
-  canceled_at: string | null;
-  failed_at: string | null;
-  asset_id: string;
-  symbol: string;
-  asset_class: string;
-  qty: string;
-  filled_qty: string;
-  type: string;
-  side: string;
-  time_in_force: string;
-  limit_price: string | null;
-  stop_price: string | null;
-  filled_avg_price: string | null;
-  status: string;
-  extended_hours: boolean;
-  legs: any[] | null;
-  trail_percent: string | null;
-  trail_price: string | null;
-  hwm: string | null;
-}
+import {
+  FilterSide,
+  FilterStatus,
+  OrderResponse,
+} from "@/features/trading/types/TradeTypes";
+import { useTradeActions } from "@/features/trading/hooks/useTradeActions";
 
 export default function TradeHistory() {
-  const [orders, setOrders] = useState<Order[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const {
+    isLoading,
+    error,
+    orders,
+    fetchOrders,
+    cancelOrder,
+    cancelAllOrders,
+  } = useTradeActions();
+
   const [currentPage, setCurrentPage] = useState(1);
   const [searchTerm, setSearchTerm] = useState("");
-  const [filterSide, setFilterSide] = useState<"all" | "buy" | "sell">("all");
-  const [filterStatus, setFilterStatus] = useState<
-    "all" | "filled" | "open" | "canceled"
-  >("all");
+  const [filterSide, setFilterSide] = useState<FilterSide>("all");
+  const [filterStatus, setFilterStatus] = useState<FilterStatus>("all");
 
-  const API_BASE_URL = "http://localhost:3001";
   const itemsPerPage = 5;
 
-  // Fetch orders from Alpaca API
-  const fetchOrders = async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const response = await axios.get(`${API_BASE_URL}/paper/orders`);
-      setOrders(response.data);
-    } catch (err: any) {
-      console.error("Error fetching orders:", err);
-      setError(err.response?.data?.error || "Failed to fetch orders");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  // Cancel all orders
-  const cancelAllOrders = async () => {
-    try {
-      await axios.delete(`${API_BASE_URL}/paper/orders`);
-      fetchOrders(); // Refresh orders after cancellation
-    } catch (err: any) {
-      console.error("Error canceling orders:", err);
-      setError(err.response?.data?.error || "Failed to cancel orders");
-    }
-  };
-
-  // Cancel specific order
-  const cancelOrder = async (orderId: string) => {
-    try {
-      await axios.delete(`${API_BASE_URL}/paper/orders/${orderId}`);
-      fetchOrders(); // Refresh orders after cancellation
-    } catch (err: any) {
-      console.error("Error canceling order:", err);
-      setError(err.response?.data?.error || "Failed to cancel order");
-    }
-  };
-
-  // Fetch orders on component mount
   useEffect(() => {
     fetchOrders();
   }, []);
@@ -163,7 +104,7 @@ export default function TradeHistory() {
   const sellOrders = orders.filter((order) => order.side === "sell");
   const filledOrders = orders.filter((order) => order.status === "filled");
 
-  const calculateTotal = (ordersList: Order[]) => {
+  const calculateTotal = (ordersList: OrderResponse[]) => {
     return ordersList.reduce((sum, order) => {
       const qty = parseFloat(order.filled_qty);
       const price = parseFloat(order.filled_avg_price || "0");
@@ -231,8 +172,8 @@ export default function TradeHistory() {
                         {filterSide === "all"
                           ? "All Orders"
                           : filterSide === "buy"
-                          ? "Buy Orders"
-                          : "Sell Orders"}
+                            ? "Buy Orders"
+                            : "Sell Orders"}
                       </span>
                       <ChevronDown className="h-4 w-4 ml-1" />
                     </Button>
@@ -284,7 +225,7 @@ export default function TradeHistory() {
           </div>
         </CardHeader>
         <CardContent>
-          {loading ? (
+          {isLoading ? (
             <div className="flex justify-center items-center h-64">
               <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-primary"></div>
             </div>
@@ -343,8 +284,8 @@ export default function TradeHistory() {
                         {order.filled_avg_price
                           ? `$${parseFloat(order.filled_avg_price).toFixed(2)}`
                           : order.limit_price
-                          ? `$${parseFloat(order.limit_price).toFixed(2)}`
-                          : "Market"}
+                            ? `$${parseFloat(order.limit_price).toFixed(2)}`
+                            : "Market"}
                       </TableCell>
                       <TableCell className="text-right">
                         <span
@@ -352,10 +293,10 @@ export default function TradeHistory() {
                             order.status === "filled"
                               ? "bg-green-100 text-green-800"
                               : order.status === "canceled" ||
-                                order.status === "expired" ||
-                                order.status === "rejected"
-                              ? "bg-red-100 text-red-800"
-                              : "bg-yellow-100 text-yellow-800"
+                                  order.status === "expired" ||
+                                  order.status === "rejected"
+                                ? "bg-red-100 text-red-800"
+                                : "bg-yellow-100 text-yellow-800"
                           }`}
                         >
                           {order.status.replace("_", " ")}
@@ -405,7 +346,7 @@ export default function TradeHistory() {
           )}
 
           {/* Pagination */}
-          {!loading && filteredOrders.length > 0 && (
+          {!isLoading && filteredOrders.length > 0 && (
             <div className="flex items-center justify-between mt-4">
               <p className="text-sm text-muted-foreground">
                 Showing {(currentPage - 1) * itemsPerPage + 1} to{" "}

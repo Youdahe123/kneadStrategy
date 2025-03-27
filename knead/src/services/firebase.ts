@@ -9,7 +9,7 @@ const firebaseConfig = {
   storageBucket: "kneadtoinvest-f63f7.firebasestorage.app",
   messagingSenderId: "957056757455",
   appId: "1:957056757455:web:65e90ffba6312fd45251ba",
-  measurementId: "G-QRVCXQ3GT6"
+  measurementId: "G-QRVCXQ3GT6",
 };
 
 // Initialize Firebase

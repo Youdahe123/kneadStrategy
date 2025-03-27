@@ -1,6 +1,5 @@
 import { useState } from "react";
-import SimpleTradeForm from "@/components/trading/trade-form";
-import TradeHistory from "@/components/trading/trade-history";
+import { TradeForm, TradeHistory } from "@/features/trading";
 import {
   Card,
   CardContent,
@@ -36,7 +35,7 @@ export default function Trade() {
         <TabsContent value="trade" className="w-full">
           <div className="grid gap-6 md:grid-cols-2">
             <div className="md:col-span-1">
-              <SimpleTradeForm />
+              <TradeForm />
             </div>
 
             <div className="md:col-span-1 my-2">

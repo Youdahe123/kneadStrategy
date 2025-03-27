@@ -13,7 +13,7 @@ import {
   onAuthStateChanged,
   updateProfile,
 } from "firebase/auth";
-import { auth } from "@/firebaseConfig";
+import { auth } from "@/services/firebase";
 import { FirebaseAuthError } from "@/types/firebase";
 
 interface AuthContextType {

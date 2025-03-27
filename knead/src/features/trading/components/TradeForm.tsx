@@ -1,7 +1,5 @@
 import { useState } from "react";
-import axios from "axios";
 
-// UI Components
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -22,111 +20,48 @@ import {
 } from "@/components/ui/select";
 import { AlertCircle } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-
-interface OrderResponse {
-  id: string;
-  client_order_id: string;
-  created_at: string;
-  updated_at: string;
-  submitted_at: string;
-  filled_at: string | null;
-  expired_at: string | null;
-  canceled_at: string | null;
-  failed_at: string | null;
-  asset_id: string;
-  symbol: string;
-  asset_class: string;
-  qty: string;
-  filled_qty: string;
-  type: string;
-  side: string;
-  time_in_force: string;
-  limit_price: string | null;
-  stop_price: string | null;
-  filled_avg_price: string | null;
-  status: string;
-  extended_hours: boolean;
-  legs: any[] | null;
-  trail_percent: string | null;
-  trail_price: string | null;
-  hwm: string | null;
-}
+import { OrderFormData } from "@/features/trading/types/TradeTypes";
+import { useTradeActions } from "@/features/trading/hooks/useTradeActions";
 
 export default function TradeForm() {
-  // Form state
-  const [symbol, setSymbol] = useState("");
-  const [quantity, setQuantity] = useState<number>(1);
-  const [side, setSide] = useState<"buy" | "sell">("buy");
-  const [orderType, setOrderType] = useState<"market" | "limit">("market");
-  const [timeInForce, setTimeInForce] = useState<"day" | "gtc" | "ioc" | "fok">(
-    "gtc"
-  );
-  const [limitPrice, setLimitPrice] = useState<string>("");
+  const { isLoading, error, orderResponse, placeOrder, setError } =
+    useTradeActions();
 
-  // API response state
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [orderResponse, setOrderResponse] = useState<OrderResponse | null>(
-    null
-  );
+  const [formData, setFormData] = useState<OrderFormData>({
+    symbol: "",
+    quantity: 1,
+    side: "buy",
+    orderType: "market",
+    timeInForce: "gtc",
+    limitPrice: "",
+  });
+
   const [debugData, setDebugData] = useState<any>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsLoading(true);
-    setError(null);
-    setOrderResponse(null);
     setDebugData(null);
 
     try {
-      // Validate form
-      if (!symbol.trim()) {
-        throw new Error("Symbol is required");
-      }
+      setDebugData({ ...formData });
 
-      if (quantity <= 0) {
-        throw new Error("Quantity must be greater than 0");
-      }
-
-      if (
-        orderType === "limit" &&
-        (!limitPrice || parseFloat(limitPrice) <= 0)
-      ) {
-        throw new Error("Limit price is required for limit orders");
-      }
-
-      // Prepare order data
-      let orderData: any = {
-        symbol: symbol.toUpperCase(),
-        qty: quantity,
-        side,
-        type: orderType,
-        time_in_force: timeInForce,
-      };
-
-      // Add limit price explicitly when order type is limit
-      if (orderType === "limit") {
-        orderData.limit_price = limitPrice;
-      }
-
-      // For debugging, save the order data
-      setDebugData(orderData);
-
-      // Submit order to API
-      const response = await axios.post(
-        "http://localhost:3001/paper/orders",
-        orderData
-      );
-
-      setOrderResponse(response.data);
-    } catch (err: any) {
-      console.error("Error placing order:", err);
-      setError(
-        err.response?.data?.details || err.response?.data?.error || err.message
-      );
-    } finally {
-      setIsLoading(false);
+      await placeOrder(formData);
+    } catch (err) {
+      console.error("Form submission error:", err);
     }
+  };
+
+  const resetForm = () => {
+    setFormData({
+      symbol: "",
+      quantity: 1,
+      side: "buy",
+      orderType: "market",
+      timeInForce: "gtc",
+      limitPrice: "",
+    });
+    setError(null);
+    setDebugData(null);
   };
 
   return (
@@ -153,8 +88,10 @@ export default function TradeForm() {
               <Input
                 id="symbol"
                 placeholder="e.g. AAPL"
-                value={symbol}
-                onChange={(e) => setSymbol(e.target.value)}
+                value={formData.symbol}
+                onChange={(e) =>
+                  setFormData({ ...formData, symbol: e.target.value })
+                }
                 className="uppercase"
               />
             </div>
@@ -166,16 +103,23 @@ export default function TradeForm() {
                 type="number"
                 min="1"
                 step="1"
-                value={quantity}
-                onChange={(e) => setQuantity(parseInt(e.target.value) || 0)}
+                value={formData.quantity}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    quantity: parseInt(e.target.value) || 0,
+                  })
+                }
               />
             </div>
 
             <div className="space-y-2">
               <Label htmlFor="side">Side</Label>
               <Select
-                value={side}
-                onValueChange={(value) => setSide(value as "buy" | "sell")}
+                value={formData.side}
+                onValueChange={(value) =>
+                  setFormData({ ...formData, side: value as "buy" | "sell" })
+                }
               >
                 <SelectTrigger>
                   <SelectValue placeholder="Select buy or sell" />
@@ -190,13 +134,14 @@ export default function TradeForm() {
             <div className="space-y-2">
               <Label htmlFor="orderType">Order Type</Label>
               <Select
-                value={orderType}
+                value={formData.orderType}
                 onValueChange={(value) => {
-                  setOrderType(value as "market" | "limit");
-                  // Reset limit price if changing from limit to market
-                  if (value !== "limit") {
-                    setLimitPrice("");
-                  }
+                  setFormData({
+                    ...formData,
+                    orderType: value as "market" | "limit",
+                    // Reset limit price if changing from limit to market
+                    ...(value !== "limit" && { limitPrice: "" }),
+                  });
                 }}
               >
                 <SelectTrigger>
@@ -209,7 +154,7 @@ export default function TradeForm() {
               </Select>
             </div>
 
-            {orderType === "limit" && (
+            {formData.orderType === "limit" && (
               <div className="space-y-2">
                 <Label htmlFor="limitPrice">Limit Price</Label>
                 <Input
@@ -217,8 +162,10 @@ export default function TradeForm() {
                   type="number"
                   min="0.01"
                   step="0.01"
-                  value={limitPrice}
-                  onChange={(e) => setLimitPrice(e.target.value)}
+                  value={formData.limitPrice}
+                  onChange={(e) =>
+                    setFormData({ ...formData, limitPrice: e.target.value })
+                  }
                   required
                 />
               </div>
@@ -227,9 +174,12 @@ export default function TradeForm() {
             <div className="space-y-2">
               <Label htmlFor="timeInForce">Time In Force</Label>
               <Select
-                value={timeInForce}
+                value={formData.timeInForce}
                 onValueChange={(value) =>
-                  setTimeInForce(value as "day" | "gtc" | "ioc" | "fok")
+                  setFormData({
+                    ...formData,
+                    timeInForce: value as "day" | "gtc" | "ioc" | "fok",
+                  })
                 }
               >
                 <SelectTrigger>
@@ -246,21 +196,7 @@ export default function TradeForm() {
           </CardContent>
 
           <CardFooter className="flex justify-between">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => {
-                setSymbol("");
-                setQuantity(1);
-                setSide("buy");
-                setOrderType("market");
-                setTimeInForce("gtc");
-                setLimitPrice("");
-                setOrderResponse(null);
-                setError(null);
-                setDebugData(null);
-              }}
-            >
+            <Button type="button" variant="outline" onClick={resetForm}>
               Reset
             </Button>
             <Button type="submit" disabled={isLoading}>

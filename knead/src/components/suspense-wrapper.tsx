@@ -1,5 +1,5 @@
 import React, { Suspense } from "react";
-import { SkeletonType } from "@/components/skeletons";
+import { SkeletonType } from "@/components/ui/skeletons";
 import LoadingState from "@/components/loading";
 
 interface SuspenseWrapperProps {

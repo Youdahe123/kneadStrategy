@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { lazy } from "react";
 
 const BacktestingModule = lazy(
-  () => import("@/features/platform/BacktestingModule")
+  () => import("@/pages/platform/BacktestingModule")
 );
 
 export const Route = createFileRoute("/dashboard/(platform)/backtesting")({

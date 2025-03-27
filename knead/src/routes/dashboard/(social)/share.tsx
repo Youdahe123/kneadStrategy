@@ -2,7 +2,7 @@ import SuspenseWrapper from "@/components/suspense-wrapper";
 import { createFileRoute } from "@tanstack/react-router";
 import { lazy } from "react";
 
-const ShareStrategies = lazy(() => import("@/features/social/ShareStrategies"));
+const ShareStrategies = lazy(() => import("@/pages/social/ShareStrategies"));
 
 export const Route = createFileRoute("/dashboard/(social)/share")({
   component: RouteComponent,
