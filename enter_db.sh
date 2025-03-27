@@ -11,6 +11,10 @@ docker exec -it $(docker ps --filter "name=engine_mariadb" --format "{{.ID}}") \
 # This is going to allow us to test injection of the JWT for alpaca id trade authentication 
 
 
+
+#  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE);"
+
+
 # the table schema:
 
 ### CREATE TABLE users (
