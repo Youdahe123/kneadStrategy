@@ -1,6 +1,9 @@
 import { useState } from "react";
-import { StrategyFormData, StrategyResult } from "../types/StrategyTypes";
-import { strategyService } from "@/features/strategy/services/strategyService";
+import {
+  StrategyFormData,
+  StrategyResult,
+} from "@/features/strategy-builder/types/StrategyTypes";
+import { strategyService } from "@/features/strategy-builder/services/strategyService";
 
 export const useStrategyGeneration = () => {
   const [isLoading, setIsLoading] = useState(false);

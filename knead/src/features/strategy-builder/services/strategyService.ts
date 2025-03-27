@@ -1,7 +1,7 @@
 import {
   StrategyFormData,
   StrategyResult,
-} from "@/features/strategy/types/StrategyTypes";
+} from "@/features/strategy-builder/types/StrategyTypes";
 
 // Mock data
 const mockAssetAllocation = [

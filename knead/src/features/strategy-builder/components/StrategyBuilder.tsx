@@ -1,15 +1,11 @@
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { AlertCircle } from "lucide-react";
-import { useStrategyGeneration } from "../hooks/useStrategyGeneration";
+import { useStrategyGeneration } from "@/features/strategy-builder/hooks/useStrategyGeneration";
+
 import StrategyParameters from "./StrategyParameters";
 import AIStrategyAssistant from "./AIStrategyAssistant";
 import StrategyComposition from "./StrategyComposition";
-import {
-  InvestmentGoal,
-  RiskTolerance,
-  TimeHorizon,
-} from "../types/StrategyTypes";
 
 export default function StrategyBuilder() {
   const {

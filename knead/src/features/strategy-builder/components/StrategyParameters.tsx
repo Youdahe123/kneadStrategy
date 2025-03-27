@@ -2,7 +2,7 @@ import {
   InvestmentGoal,
   RiskTolerance,
   TimeHorizon,
-} from "@/features/strategy/types/StrategyTypes";
+} from "@/features/strategy-builder/types/StrategyTypes";
 import { Input } from "@/components/ui/input";
 import {
   Select,
