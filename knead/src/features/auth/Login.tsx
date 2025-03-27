@@ -1,13 +1,11 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { AlertCircle } from "lucide-react";
 import { FcGoogle } from "react-icons/fc";
+import { FaChartLine, FaRocket, FaShieldAlt } from "react-icons/fa";
 
-import { useAuth } from "@/hooks/useAuth";
-import { FirebaseAuthError } from "@/types/firebase";
+import { useAuth } from "@/hooks/useAuth0";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import {
   Card,
   CardContent,
@@ -18,56 +16,29 @@ import {
 } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { FaChartLine, FaRocket, FaShieldAlt } from "react-icons/fa";
 
 const LoginForm = () => {
-  const [formData, setFormData] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
   const routerState = useRouterState();
-  const { signIn, currentUser } = useAuth();
+  const { signIn } = useAuth();
 
   const from =
     routerState.location.state && "from" in routerState.location.state
       ? (routerState.location.state.from as string)
       : "/dashboard";
 
-  useEffect(() => {
-    if (currentUser) {
-      navigate({ to: from, replace: true });
-    }
-  }, [currentUser, navigate]);
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsLoading(true);
     try {
-      await signIn(formData.email, formData.password);
+      await signIn();
       setError("");
-
       navigate({ to: from, replace: true });
     } catch (err) {
       console.error("Error logging in:", err);
-      const firebaseError = err as FirebaseAuthError;
-
-      if (
-        firebaseError.code === "auth/invalid-credential" ||
-        firebaseError.code === "auth/invalid-email" ||
-        firebaseError.code === "auth/user-not-found"
-      ) {
-        setError("Invalid email or password");
-      } else if (firebaseError.code === "auth/too-many-requests") {
-        setError("Too many failed login attempts. Please try again later");
-      } else {
-        setError(
-          firebaseError.message || "An error occurred. Please try again later"
-        );
-      }
+      setError("An error occurred during login. Please try again.");
     } finally {
       setIsLoading(false);
     }
@@ -99,40 +70,8 @@ const LoginForm = () => {
               </Alert>
             )}
             <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="space-y-2">
-                <Label htmlFor="email">Email</Label>
-                <Input
-                  id="email"
-                  name="email"
-                  type="email"
-                  placeholder="Enter your email"
-                  onChange={handleChange}
-                  disabled={isLoading}
-                  required
-                />
-              </div>
-              <div className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <Label htmlFor="password">Password</Label>
-                  <Link
-                    to="/forgot-password"
-                    className="text-xs text-primary hover:underline"
-                  >
-                    Forgot password?
-                  </Link>
-                </div>
-                <Input
-                  id="password"
-                  name="password"
-                  type="password"
-                  placeholder="Enter your password"
-                  onChange={handleChange}
-                  disabled={isLoading}
-                  required
-                />
-              </div>
               <Button type="submit" className="w-full" disabled={isLoading}>
-                {isLoading ? "Signing in..." : "Sign In"}
+                {isLoading ? "Signing in..." : "Sign In with Auth0"}
               </Button>
             </form>
 
