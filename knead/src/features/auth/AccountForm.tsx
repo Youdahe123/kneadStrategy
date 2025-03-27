@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { AccountFormData } from "@/interfaces/AccountFormDataInterfaces";
+import { AccountFormData } from "@/types/account";
 
 // Form component
 const AccountCreationForm: React.FC = () => {
