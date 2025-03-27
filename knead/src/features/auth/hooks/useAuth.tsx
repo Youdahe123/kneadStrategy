@@ -18,6 +18,7 @@ const AuthContext = createContext<AuthContextType>({
   signIn: async () => {},
   logOut: async () => {},
   updateUserProfile: async () => {},
+  refreshUser: () => {},
 });
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -92,6 +93,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   };
 
+  const refreshUser = () => {
+    if (auth.currentUser) {
+      setCurrentUser({ ...auth.currentUser });
+    }
+  };
+
   const value = {
     currentUser,
     loading,
@@ -100,6 +107,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     signIn,
     logOut,
     updateUserProfile,
+    refreshUser,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

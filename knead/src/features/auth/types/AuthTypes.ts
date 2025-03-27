@@ -27,6 +27,7 @@ export interface AuthContextType {
   signIn: (email: string, password: string) => Promise<void>;
   logOut: () => Promise<void>;
   updateUserProfile: (displayName?: string, photoURL?: string) => Promise<void>;
+  refreshUser: () => void;
 }
 
 export interface AccountFormData {
