@@ -23,6 +23,10 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { OrderFormData } from "@/features/trading/types/TradeTypes";
 import { useTradeActions } from "@/features/trading/hooks/useTradeActions";
 
+// Temporary user ID to use until the backend provides a function
+// This will be replaced with a function call in the future
+const TEMP_USER_ID = "bef94636-8ca5-445f-a538-1991d81f2afe";
+
 export default function TradeForm() {
   const { isLoading, error, orderResponse, placeOrder, setError } =
     useTradeActions();
