@@ -1,6 +1,6 @@
 import { createRootRoute, Outlet } from "@tanstack/react-router";
 import { ThemeProvider } from "@/context/theme-provider";
-import { Auth0ProviderWithNavigate } from "@/auth0-provider";
+import { Auth0ProviderWithNavigate } from "@/context/auth0-provider";
 
 console.log("Attempting to load Auth0ProviderWithNavigate");
 

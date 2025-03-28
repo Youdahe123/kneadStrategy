@@ -1,7 +1,7 @@
-import { Auth0Provider } from '@auth0/auth0-react';
-import { ReactNode } from 'react';
-import { auth0Config } from './auth0-config';
-import { useNavigate } from '@tanstack/react-router';
+import { Auth0Provider } from "@auth0/auth0-react";
+import { ReactNode } from "react";
+import { auth0Config } from "@/auth0-config";
+import { useNavigate } from "@tanstack/react-router";
 
 interface Auth0ProviderProps {
   children: ReactNode;
@@ -17,16 +17,13 @@ export const Auth0ProviderWithNavigate = ({ children }: Auth0ProviderProps) => {
   const navigate = useNavigate();
 
   const onRedirectCallback = (appState: AppState | undefined) => {
-    console.log('Auth0 callback received', { appState });
-    navigate({ to: appState?.returnTo || '/dashboard' });
+    console.log("Auth0 callback received", { appState });
+    navigate({ to: appState?.returnTo || "/dashboard" });
   };
 
   return (
-    <Auth0Provider 
-      {...auth0Config}
-      onRedirectCallback={onRedirectCallback}
-    >
+    <Auth0Provider {...auth0Config} onRedirectCallback={onRedirectCallback}>
       {children}
     </Auth0Provider>
   );
-}; 
+};
