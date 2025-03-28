@@ -1,8 +1,8 @@
-import SuspenseWrapper from "@/components/suspense-wrapper";
+import SuspenseWrapper from "@/components/ui/suspense-wrapper";
 import { createFileRoute } from "@tanstack/react-router";
 import { lazy } from "react";
 
-const BlockTrading = lazy(() => import("@/features/platform/BlockTrading"));
+const BlockTrading = lazy(() => import("@/pages/platform/BlockTrading"));
 
 export const Route = createFileRoute("/dashboard/(platform)/block-trading")({
   component: RouteComponent,
