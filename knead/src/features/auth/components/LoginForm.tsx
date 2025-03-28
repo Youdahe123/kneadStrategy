@@ -5,7 +5,6 @@ import { FcGoogle } from "react-icons/fc";
 import { FaChartLine, FaRocket, FaShieldAlt } from "react-icons/fa";
 
 import { useAuth } from "@/hooks/useAuth0";
-import { FirebaseAuthError } from "../types/AuthTypes";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -19,7 +18,6 @@ import { Separator } from "@/components/ui/separator";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 export default function LoginForm() {
-  const [formData, setFormData] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
