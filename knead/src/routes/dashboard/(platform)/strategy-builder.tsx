@@ -1,10 +1,8 @@
-import SuspenseWrapper from "@/components/suspense-wrapper";
+import SuspenseWrapper from "@/components/ui/suspense-wrapper";
 import { createFileRoute } from "@tanstack/react-router";
 import { lazy } from "react";
 
-const StrategyBuilder = lazy(
-  () => import("@/features/platform/StrategyBuilder")
-);
+const StrategyBuilder = lazy(() => import("@/pages/platform/StrategyBuilder"));
 
 export const Route = createFileRoute("/dashboard/(platform)/strategy-builder")({
   component: RouteComponent,

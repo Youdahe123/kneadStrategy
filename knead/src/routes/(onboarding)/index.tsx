@@ -1,7 +1,12 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
+import { lazy } from "react";
+
+const LandingPage = lazy(() => import("@/pages/landing/LandingPage"));
 
 export const Route = createFileRoute("/(onboarding)/")({
-  beforeLoad: () => {
-    throw redirect({ to: "/login" });
-  },
+  component: RouteComponent,
 });
+
+function RouteComponent() {
+  return <LandingPage />;
+}

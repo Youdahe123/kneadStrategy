@@ -1,8 +1,8 @@
-import SuspenseWrapper from "@/components/suspense-wrapper";
+import SuspenseWrapper from "@/components/ui/suspense-wrapper";
 import { createFileRoute } from "@tanstack/react-router";
 import { lazy } from "react";
 
-const ForgotPassword = lazy(() => import("@/features/auth/ForgotPassword"));
+const ForgotPassword = lazy(() => import("@/pages/auth/ForgotPassword"));
 
 export const Route = createFileRoute("/(onboarding)/forgot-password")({
   component: RouteComponent,
