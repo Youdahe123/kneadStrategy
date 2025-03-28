@@ -1,25 +1,29 @@
-import { ChartBarIcon, CursorArrowRaysIcon, ShieldCheckIcon, SparklesIcon } from '@heroicons/react/24/outline';
+import { Puzzle, BarChart2, Shield, Sparkles } from "lucide-react";
 
 const features = [
   {
-    name: 'Visual Strategy Builder',
-    description: 'Build complex trading strategies using our intuitive drag-and-drop interface. No coding required.',
-    icon: CursorArrowRaysIcon,
+    name: "Block-Based Strategy Builder",
+    description:
+      "Build complex trading strategies using our intuitive drag-and-drop blocks. Connect pieces together like a puzzle - no coding required.",
+    icon: Puzzle,
   },
   {
-    name: 'Advanced Analytics',
-    description: 'Get detailed insights into your strategy performance with comprehensive backtesting and analytics.',
-    icon: ChartBarIcon,
+    name: "Advanced Analytics",
+    description:
+      "Get detailed insights into your strategy performance with comprehensive backtesting and visual analytics.",
+    icon: BarChart2,
   },
   {
-    name: 'Risk Management',
-    description: 'Built-in risk management tools to protect your investments and optimize your portfolio.',
-    icon: ShieldCheckIcon,
+    name: "Risk Management",
+    description:
+      "Built-in risk management blocks to protect your investments and optimize your portfolio automatically.",
+    icon: Shield,
   },
   {
-    name: 'AI-Powered Insights',
-    description: 'Leverage machine learning to identify market patterns and optimize your trading strategies.',
-    icon: SparklesIcon,
+    name: "AI-Powered Insights",
+    description:
+      "Leverage machine learning blocks to identify market patterns and optimize your trading strategies.",
+    icon: Sparkles,
   },
 ];
 
@@ -28,12 +32,16 @@ export function Features() {
     <div className="bg-white py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="mx-auto max-w-2xl lg:text-center">
-          <h2 className="text-base font-semibold leading-7 text-indigo-600">Build Better Strategies</h2>
+          <h2 className="text-base font-semibold leading-7 text-knead-brand">
+            Build Better Strategies
+          </h2>
           <p className="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-            Everything you need to create successful trading strategies
+            Visual blocks to create successful trading strategies
           </p>
           <p className="mt-6 text-lg leading-8 text-gray-600">
-            From beginners to professional traders, Knead provides the tools and insights you need to build and deploy successful trading strategies.
+            From beginners to professional traders, Knead provides an intuitive
+            block-building interface and insights you need to build and deploy
+            successful trading strategies without writing code.
           </p>
         </div>
         <div className="mx-auto mt-16 max-w-2xl sm:mt-20 lg:mt-24 lg:max-w-none">
@@ -41,7 +49,10 @@ export function Features() {
             {features.map((feature) => (
               <div key={feature.name} className="flex flex-col">
                 <dt className="flex items-center gap-x-3 text-base font-semibold leading-7 text-gray-900">
-                  <feature.icon className="h-5 w-5 flex-none text-indigo-600" aria-hidden="true" />
+                  <feature.icon
+                    className="h-5 w-5 flex-none text-knead-brand"
+                    aria-hidden="true"
+                  />
                   {feature.name}
                 </dt>
                 <dd className="mt-4 flex flex-auto flex-col text-base leading-7 text-gray-600">
@@ -54,4 +65,4 @@ export function Features() {
       </div>
     </div>
   );
-} 
+}

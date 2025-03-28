@@ -1,4 +1,5 @@
-import { Link } from '@tanstack/react-router';
+import { Link } from "@tanstack/react-router";
+import { DemoView } from "./Demo";
 
 export function Hero() {
   return (
@@ -11,58 +12,44 @@ export function Hero() {
                 Build Your Perfect Investment Strategy with Knead
               </h1>
               <p className="mt-6 text-lg leading-8 text-gray-600">
-                Create, test, and deploy sophisticated trading algorithms with our intuitive visual builder. No coding required.
+                Create, test, and deploy sophisticated trading algorithms with
+                our intuitive block-based builder. Drag, drop, and connect - no
+                coding required.
               </p>
               <div className="mt-10 flex items-center gap-x-6">
                 <Link
                   to="/signup"
-                  className="rounded-md bg-indigo-600 px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                  className="rounded-md bg-knead-brand px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-knead-brand-hover focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-knead-brand"
                 >
                   Get Started
                 </Link>
-                <Link to="/signup" className="text-sm font-semibold leading-6 text-gray-900">
-                  Watch Demo <span aria-hidden="true">→</span>
+                <Link
+                  to="/"
+                  className="text-sm font-semibold leading-6 text-gray-900 flex items-center"
+                >
+                  Watch Demo{" "}
+                  <span aria-hidden="true" className="ml-1">
+                    →
+                  </span>
                 </Link>
               </div>
             </div>
           </div>
         </div>
         <div className="mt-20 sm:mt-24 md:mx-auto md:max-w-2xl lg:mx-0 lg:mt-0 lg:w-screen">
-          <div className="absolute inset-y-0 right-1/2 -z-10 -mr-10 w-[200%] skew-x-[-30deg] bg-white shadow-xl ring-1 ring-gray-900/10 md:-mr-20 lg:-mr-36" aria-hidden="true" />
+          <div
+            className="absolute inset-y-0 right-1/2 -z-10 -mr-10 w-[200%] skew-x-[-30deg] bg-white shadow-xl ring-1 ring-gray-900/10 md:-mr-20 lg:-mr-36"
+            aria-hidden="true"
+          />
           <div className="shadow-lg md:rounded-3xl">
-            <div className="bg-indigo-500 [clip-path:inset(0)] md:[clip-path:inset(0_round_theme(borderRadius.3xl))]">
+            <div className="bg-knead-brand-hover [clip-path:inset(0)] md:[clip-path:inset(0_round_theme(borderRadius.3xl))]">
               <div
                 className="absolute -inset-y-px left-1/2 -z-10 ml-10 w-[200%] skew-x-[-30deg] bg-indigo-100 opacity-20 ring-1 ring-inset ring-white md:ml-20 lg:ml-36"
                 aria-hidden="true"
               />
               <div className="relative px-6 pt-8 sm:pt-16 md:pl-16 md:pr-0">
                 <div className="mx-auto max-w-2xl md:mx-0 md:max-w-none">
-                  <div className="w-screen overflow-hidden rounded-tl-xl bg-gray-900">
-                    <div className="flex bg-gray-800/40 ring-1 ring-white/5">
-                      <div className="-mb-px flex text-sm font-medium leading-6 text-gray-400">
-                        <div className="border-b border-r border-b-white/20 border-r-white/10 bg-white/5 px-4 py-2 text-white">
-                          App.tsx
-                        </div>
-                        <div className="border-r border-gray-600/10 px-4 py-2">AlgorithmBuilder.tsx</div>
-                      </div>
-                    </div>
-                    <div className="px-6 pt-6 pb-14">
-                      {/* Placeholder for code preview */}
-                      <div className="text-white font-mono text-sm">
-                        <div className="text-indigo-400">// Your trading algorithm</div>
-                        <div className="mt-2">const strategy = {'{'}</div>
-                        <div className="ml-4">name: "Custom Strategy",</div>
-                        <div className="ml-4">rules: [</div>
-                        <div className="ml-8">// Define your rules here</div>
-                        <div className="ml-4">],</div>
-                        <div className="ml-4">riskManagement: {'{'}</div>
-                        <div className="ml-8">maxPositionSize: 0.1,</div>
-                        <div className="ml-8">stopLoss: 0.02,</div>
-                        <div className="ml-4">{'}'}</div>
-                        <div>{'}'}</div>
-                      </div>
-                    </div>
-                  </div>
+                  <DemoView />
                 </div>
               </div>
             </div>
@@ -71,4 +58,4 @@ export function Hero() {
       </div>
     </div>
   );
-} 
+}

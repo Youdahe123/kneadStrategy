@@ -1,12 +1,12 @@
-import { Link } from '@tanstack/react-router';
-import { useState } from 'react';
-import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline';
+import { Link } from "@tanstack/react-router";
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
 
 const navigation = [
-  { name: 'Features', href: '#features' },
-  { name: 'Pricing', href: '#pricing' },
-  { name: 'About', href: '#about' },
-  { name: 'Contact', href: '#contact' },
+  { name: "Features", href: "#features" },
+  { name: "Pricing", href: "#pricing" },
+  { name: "About", href: "#about" },
+  { name: "Contact", href: "#contact" },
 ];
 
 export function Navigation() {
@@ -14,10 +14,19 @@ export function Navigation() {
 
   return (
     <header className="absolute inset-x-0 top-0 z-50">
-      <nav className="flex items-center justify-between p-6 lg:px-8" aria-label="Global">
+      <nav
+        className="flex items-center justify-between p-6 lg:px-8"
+        aria-label="Global"
+      >
         <div className="flex lg:flex-1">
           <Link to="/" className="-m-1.5 p-1.5">
-            <span className="text-2xl font-bold text-indigo-600">Knead</span>
+            <img
+              src="/assets/kneadlogo.jpeg"
+              alt="Knead Logo"
+              width={32}
+              height={32}
+              className="rounded-sm"
+            />
           </Link>
         </div>
         <div className="flex lg:hidden">
@@ -27,7 +36,7 @@ export function Navigation() {
             onClick={() => setMobileMenuOpen(true)}
           >
             <span className="sr-only">Open main menu</span>
-            <Bars3Icon className="h-6 w-6" aria-hidden="true" />
+            <Menu className="h-6 w-6" aria-hidden="true" />
           </button>
         </div>
         <div className="hidden lg:flex lg:gap-x-12">
@@ -35,34 +44,45 @@ export function Navigation() {
             <a
               key={item.name}
               href={item.href}
-              className="text-sm font-semibold leading-6 text-gray-900 hover:text-indigo-600"
+              className="text-sm font-semibold leading-6 text-gray-900 hover:text-knead-brand"
             >
               {item.name}
             </a>
           ))}
         </div>
-        <div className="hidden lg:flex lg:flex-1 lg:justify-end">
+        <div className="hidden lg:flex lg:flex-1 lg:justify-end lg:items-center">
           <Link
             to="/login"
-            className="text-sm font-semibold leading-6 text-gray-900 mr-4 hover:text-indigo-600"
+            className="text-sm font-semibold leading-6 text-gray-900 mr-4 hover:text-knead-brand"
           >
             Log in
           </Link>
           <Link
             to="/signup"
-            className="rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+            className="rounded-md bg-knead-brand px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-knead-brand-hover focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-knead-brand"
           >
             Get Started
           </Link>
         </div>
       </nav>
       {/* Mobile menu */}
-      <div className={`lg:hidden ${mobileMenuOpen ? 'fixed inset-0 z-50' : 'hidden'}`}>
-        <div className="fixed inset-0 bg-gray-900/80" onClick={() => setMobileMenuOpen(false)} />
+      <div
+        className={`lg:hidden ${mobileMenuOpen ? "fixed inset-0 z-50" : "hidden"}`}
+      >
+        <div
+          className="fixed inset-0 bg-gray-900/80"
+          onClick={() => setMobileMenuOpen(false)}
+        />
         <div className="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-white px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
           <div className="flex items-center justify-between">
             <Link to="/" className="-m-1.5 p-1.5">
-              <span className="text-2xl font-bold text-indigo-600">Knead</span>
+              <img
+                src="/assets/kneadlogo.jpeg"
+                alt="Knead Logo"
+                width={32}
+                height={32}
+                className="rounded-sm"
+              />{" "}
             </Link>
             <button
               type="button"
@@ -70,7 +90,7 @@ export function Navigation() {
               onClick={() => setMobileMenuOpen(false)}
             >
               <span className="sr-only">Close menu</span>
-              <XMarkIcon className="h-6 w-6" aria-hidden="true" />
+              <X className="h-6 w-6" aria-hidden="true" />
             </button>
           </div>
           <div className="mt-6 flow-root">
@@ -97,7 +117,7 @@ export function Navigation() {
                 </Link>
                 <Link
                   to="/signup"
-                  className="mt-4 block rounded-md bg-indigo-600 px-3 py-2.5 text-center text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                  className="mt-4 block rounded-md bg-knead-brand px-3 py-2.5 text-center text-sm font-semibold text-white shadow-sm hover:bg-knead-brand-hover focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-knead-brand"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   Get Started
@@ -109,4 +129,4 @@ export function Navigation() {
       </div>
     </header>
   );
-} 
+}
