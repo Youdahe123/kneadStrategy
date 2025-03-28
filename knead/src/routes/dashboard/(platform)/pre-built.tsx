@@ -1,9 +1,9 @@
-import SuspenseWrapper from "@/components/suspense-wrapper";
+import SuspenseWrapper from "@/components/ui/suspense-wrapper";
 import { createFileRoute } from "@tanstack/react-router";
 import { lazy } from "react";
 
 const PreBuiltStrategies = lazy(
-  () => import("@/features/platform/PreBuiltStrategies")
+  () => import("@/pages/platform/PreBuiltStrategies")
 );
 
 export const Route = createFileRoute("/dashboard/(platform)/pre-built")({
