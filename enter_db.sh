@@ -20,8 +20,7 @@ docker exec -it $(docker ps --filter "name=engine_mariadb" --format "{{.ID}}") \
 ### CREATE TABLE users (
 #  id INT AUTO_INCREMENT PRIMARY KEY,
 #  username VARCHAR(50) UNIQUE NOT NULL,
-#  password_hash TEXT NOT NULL,
-#  alpaca_id CHAR(36) UNIQUE NOT NULL
+#  alpaca_id CHAR(36) UNIQUE NULL
 #);
 ###
 
