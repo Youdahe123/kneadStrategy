@@ -108,12 +108,11 @@ export default function TradeForm() {
                 min="1"
                 step="1"
                 value={formData.quantity}
-                onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    quantity: parseInt(e.target.value) || 0,
-                  })
-                }
+                onChange={(e) => {
+                  const value =
+                    e.target.value === "" ? "" : parseFloat(e.target.value);
+                  setFormData({ ...formData, quantity: value });
+                }}
               />
             </div>
 

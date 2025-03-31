@@ -13,6 +13,11 @@ export const tradeService = {
     return response.data;
   },
 
+  getOrderById: async (orderId: string): Promise<OrderResponse> => {
+    const response = await axios.get(`${API_BASE_URL}/paper/orders/${orderId}`);
+    return response.data;
+  },
+
   // Place an order
   placeOrder: async (orderData: OrderFormData): Promise<OrderResponse> => {
     const payload = {
