@@ -57,25 +57,32 @@ export class RedisService {
     return `auth:token:${email}`;
   }
 
-  public async storeToken(email: string, token: string): Promise<void> {
-    const key = this.getTokenKey(email);
-    
+  private getAlpacaIdKey(email: string): string {
+    return `auth:alpaca:${email}`;
+  }
+
+  public async storeUserData(email: string, token: string, alpacaId: string): Promise<void> {
     try {
       await this.retryOperation(async () => {
+        const tokenKey = this.getTokenKey(email);
+        const alpacaKey = this.getAlpacaIdKey(email);
+
         const result = await this.client
           .multi()
-          .set(key, token)
-          .expire(key, this.TOKEN_TTL)
+          .set(tokenKey, token)
+          .expire(tokenKey, this.TOKEN_TTL)
+          .set(alpacaKey, alpacaId)
+          .expire(alpacaKey, this.TOKEN_TTL)
           .exec();
 
         if (!result) {
-          throw new Error('Failed to store token in Redis');
+          throw new Error('Failed to store user data in Redis');
         }
 
-        console.log(`Token stored for user ${email} with TTL ${this.TOKEN_TTL}s`);
+        console.log(`User data stored for ${email} with TTL ${this.TOKEN_TTL}s`);
       });
     } catch (error) {
-      console.error('Error storing token with retries:', error);
+      console.error('Error storing user data with retries:', error);
       throw error;
     }
   }
@@ -87,7 +94,6 @@ export class RedisService {
       return await this.retryOperation(async () => {
         const token = await this.client.get(key);
         if (token) {
-          // Get remaining TTL
           const ttl = await this.client.ttl(key);
           console.log(`Retrieved token for ${email}, TTL: ${ttl}s`);
         } else {
@@ -101,16 +107,42 @@ export class RedisService {
     }
   }
 
-  public async removeToken(email: string): Promise<void> {
-    const key = this.getTokenKey(email);
+  public async getAlpacaIdForUser(email: string): Promise<string | null> {
+    const key = this.getAlpacaIdKey(email);
     
     try {
-      await this.retryOperation(async () => {
-        await this.client.del(key);
-        console.log(`Token removed for ${email}`);
+      return await this.retryOperation(async () => {
+        const alpacaId = await this.client.get(key);
+        if (alpacaId) {
+          const ttl = await this.client.ttl(key);
+          console.log(`Retrieved Alpaca ID for ${email}, TTL: ${ttl}s`);
+        } else {
+          console.log(`No Alpaca ID found for ${email}`);
+        }
+        return alpacaId;
       });
     } catch (error) {
-      console.error('Error removing token with retries:', error);
+      console.error('Error retrieving Alpaca ID with retries:', error);
+      throw error;
+    }
+  }
+
+  public async removeUserData(email: string): Promise<void> {
+    try {
+      await this.retryOperation(async () => {
+        const tokenKey = this.getTokenKey(email);
+        const alpacaKey = this.getAlpacaIdKey(email);
+
+        await this.client
+          .multi()
+          .del(tokenKey)
+          .del(alpacaKey)
+          .exec();
+
+        console.log(`User data removed for ${email}`);
+      });
+    } catch (error) {
+      console.error('Error removing user data with retries:', error);
       throw error;
     }
   }

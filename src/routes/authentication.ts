@@ -1,6 +1,7 @@
 import express from 'express';
 import mysql from 'mysql2/promise';
 import cors from 'cors';
+import crypto from 'crypto';
 import { RedisService } from '../services/redisService';
 
 export const router = express.Router();
@@ -31,23 +32,19 @@ router.post('/check-or-create', async (req, res) => {
     try {
       // Check if user exists
       const [rows] = await connection.execute(
-        'SELECT username FROM users WHERE username = ?',
+        'SELECT username, alpaca_id FROM users WHERE username = ?',
         [email]
       ) as [any[], any];
 
       if (rows.length > 0) {
         console.log('User login successful:', email);
-        return res.json({ success: true, message: 'User login successful' });
+        return res.json({ 
+          success: true, 
+          message: 'User login successful',
+          alpacaId: rows[0].alpaca_id
+        });
       }
 
-      // If user doesn't exist, create new user
-      await connection.execute(
-        'INSERT INTO users (username) VALUES (?)',
-        [email]
-      );
-      
-      console.log('New user created:', email);
-      return res.json({ success: true, message: 'New user created' });
     } finally {
       connection.release();
     }
@@ -58,24 +55,24 @@ router.post('/check-or-create', async (req, res) => {
 });
 
 router.post('/store-token', async (req, res) => {
-  const { email, token } = req.body;
+  const { email, token, alpacaId } = req.body;
 
-  if (!email || !token) {
-    return res.status(400).json({ error: 'Email and token are required' });
+  if (!email || !token || !alpacaId) {
+    return res.status(400).json({ error: 'Email, token, and alpacaId are required' });
   }
 
   try {
     const redisService = RedisService.getInstance();
-    await redisService.storeToken(email, token);
+    await redisService.storeUserData(email, token, alpacaId);
     
     res.json({ 
       success: true, 
-      message: 'Token stored successfully',
-      ttl: redisService['TOKEN_TTL'] // Access TTL for response
+      message: 'User data stored successfully',
+      ttl: redisService['TOKEN_TTL']
     });
   } catch (error) {
-    console.error('Error storing token:', error);
-    res.status(500).json({ error: 'Failed to store token' });
+    console.error('Error storing user data:', error);
+    res.status(500).json({ error: 'Failed to store user data' });
   }
 });
 
@@ -89,15 +86,20 @@ router.get('/token/:email', async (req, res) => {
   try {
     const redisService = RedisService.getInstance();
     const token = await redisService.getTokenForUser(email);
+    const alpacaId = await redisService.getAlpacaIdForUser(email);
     
-    if (!token) {
-      return res.status(404).json({ error: 'Token not found' });
+    if (!token || !alpacaId) {
+      return res.status(404).json({ error: 'User data not found' });
     }
 
-    res.json({ success: true, token });
+    res.json({ 
+      success: true, 
+      token,
+      alpacaId
+    });
   } catch (error) {
-    console.error('Error retrieving token:', error);
-    res.status(500).json({ error: 'Failed to retrieve token' });
+    console.error('Error retrieving user data:', error);
+    res.status(500).json({ error: 'Failed to retrieve user data' });
   }
 });
 
