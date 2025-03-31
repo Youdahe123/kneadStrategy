@@ -20,4 +20,7 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./src"), // Maps @ to src directory
     },
   },
+  define: {
+    'process.env': process.env
+  }
 });
