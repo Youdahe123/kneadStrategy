@@ -112,14 +112,13 @@ export const useAuth = () => {
         // Get the token
         const token = await getAccessTokenSilently();
         
-        // Store token and alpaca_id in Redis
+        // Store token mapping in Redis
         const storeResponse = await fetch('http://localhost:3001/auth/store-token', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({ 
-            email: user.email, 
             token,
             alpacaId: data.alpacaId 
           }),
@@ -127,9 +126,9 @@ export const useAuth = () => {
 
         const storeData = await storeResponse.json();
         if (!storeData.success) {
-          console.error('Failed to store user data');
+          console.error('Failed to store token mapping');
         } else {
-          console.log('User data stored successfully with TTL:', storeData.ttl);
+          console.log('Token mapping stored successfully');
         }
       } catch (error) {
         console.error('Error in handleUserAuth:', error);
