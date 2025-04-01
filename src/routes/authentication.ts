@@ -19,6 +19,10 @@ const pool = mysql.createPool({
   queueLimit: 0
 });
 
+const hashToken = (token: string): string => {
+  return crypto.createHash('sha256').update(token).digest('hex');
+};
+
 router.post('/check-or-create', async (req, res) => {
   const { email } = req.body;
 
@@ -55,51 +59,72 @@ router.post('/check-or-create', async (req, res) => {
 });
 
 router.post('/store-token', async (req, res) => {
-  const { email, token, alpacaId } = req.body;
+  const { token, alpacaId } = req.body;
 
-  if (!email || !token || !alpacaId) {
-    return res.status(400).json({ error: 'Email, token, and alpacaId are required' });
+  if (!token || !alpacaId) {
+    return res.status(400).json({ error: 'Token and alpacaId are required' });
   }
 
   try {
     const redisService = RedisService.getInstance();
-    await redisService.storeUserData(email, token, alpacaId);
+    await redisService.storeTokenMapping(token, alpacaId);
     
     res.json({ 
       success: true, 
-      message: 'User data stored successfully',
+      message: 'Token mapping stored successfully',
       ttl: redisService['TOKEN_TTL']
     });
   } catch (error) {
-    console.error('Error storing user data:', error);
-    res.status(500).json({ error: 'Failed to store user data' });
+    console.error('Error storing token mapping:', error);
+    res.status(500).json({ error: 'Failed to store token mapping' });
   }
 });
 
-router.get('/token/:email', async (req, res) => {
-  const { email } = req.params;
+router.post('/remove-token', async (req, res) => {
+  const { token } = req.body;
 
-  if (!email) {
-    return res.status(400).json({ error: 'Email is required' });
+  if (!token) {
+    return res.status(400).json({ error: 'Token is required' });
   }
 
   try {
     const redisService = RedisService.getInstance();
-    const token = await redisService.getTokenForUser(email);
-    const alpacaId = await redisService.getAlpacaIdForUser(email);
+    await redisService.removeTokenMapping(token);
     
-    if (!token || !alpacaId) {
-      return res.status(404).json({ error: 'User data not found' });
+    res.json({ 
+      success: true, 
+      message: 'Token mapping removed successfully'
+    });
+  } catch (error) {
+    console.error('Error removing token mapping:', error);
+    res.status(500).json({ error: 'Failed to remove token mapping' });
+  }
+});
+
+router.get('/alpaca-id', async (req, res) => {
+  const authHeader = req.headers.authorization;
+  
+  if (!authHeader || !authHeader.startsWith('Bearer ')) {
+    return res.status(401).json({ error: 'Bearer token is required' });
+  }
+
+  const token = authHeader.split(' ')[1];
+
+  try {
+    const redisService = RedisService.getInstance();
+    const alpacaId = await redisService.getAlpacaIdFromToken(token);
+    
+    if (!alpacaId) {
+      return res.status(404).json({ error: 'Alpaca ID not found for token' });
     }
 
     res.json({ 
       success: true, 
-      token,
       alpacaId
     });
   } catch (error) {
-    console.error('Error retrieving user data:', error);
-    res.status(500).json({ error: 'Failed to retrieve user data' });
+    console.error('Error retrieving alpaca ID:', error);
+    res.status(500).json({ error: 'Failed to retrieve alpaca ID' });
   }
 });
 

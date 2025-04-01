@@ -1,10 +1,11 @@
 import Redis from 'ioredis';
 import fs from 'fs';
+import crypto from 'crypto';
 
 export class RedisService {
   private static instance: RedisService;
   private client: Redis;
-  private readonly TOKEN_TTL = 900; //15 minutes 
+  private readonly TOKEN_TTL = 100; //15 minutes 
   private readonly MAX_RETRIES = 3; // unsure if this should be increased to 5 or 10, but we'll keep it at 3 for now
   private readonly RETRY_DELAY = 1000; // this is actually 1000 milliseconds
 
@@ -53,96 +54,65 @@ export class RedisService {
     }
   }
 
-  private getTokenKey(email: string): string {
-    return `auth:token:${email}`;
+  private hashToken(token: string): string {
+    return crypto.createHash('sha256').update(token).digest('hex');
   }
 
-  private getAlpacaIdKey(email: string): string {
-    return `auth:alpaca:${email}`;
+  private getAlpacaMapKey(token: string): string {
+    const hashedToken = this.hashToken(token);
+    return `auth:map:${hashedToken}`;
   }
 
-  public async storeUserData(email: string, token: string, alpacaId: string): Promise<void> {
+  public async storeTokenMapping(token: string, alpacaId: string): Promise<void> {
     try {
       await this.retryOperation(async () => {
-        const tokenKey = this.getTokenKey(email);
-        const alpacaKey = this.getAlpacaIdKey(email);
+        const mapKey = this.getAlpacaMapKey(token);
 
         const result = await this.client
           .multi()
-          .set(tokenKey, token)
-          .expire(tokenKey, this.TOKEN_TTL)
-          .set(alpacaKey, alpacaId)
-          .expire(alpacaKey, this.TOKEN_TTL)
+          .set(mapKey, alpacaId)
+          .expire(mapKey, this.TOKEN_TTL)
           .exec();
 
         if (!result) {
-          throw new Error('Failed to store user data in Redis');
+          throw new Error('Failed to store token mapping in Redis');
         }
 
-        console.log(`User data stored for ${email} with TTL ${this.TOKEN_TTL}s`);
+        console.log('Token mapping stored successfully');
       });
     } catch (error) {
-      console.error('Error storing user data with retries:', error);
+      console.error('Error storing token mapping with retries:', error);
       throw error;
     }
   }
 
-  public async getTokenForUser(email: string): Promise<string | null> {
-    const key = this.getTokenKey(email);
-    
-    try {
-      return await this.retryOperation(async () => {
-        const token = await this.client.get(key);
-        if (token) {
-          const ttl = await this.client.ttl(key);
-          console.log(`Retrieved token for ${email}, TTL: ${ttl}s`);
-        } else {
-          console.log(`No token found for ${email}`);
-        }
-        return token;
-      });
-    } catch (error) {
-      console.error('Error retrieving token with retries:', error);
-      throw error;
-    }
-  }
-
-  public async getAlpacaIdForUser(email: string): Promise<string | null> {
-    const key = this.getAlpacaIdKey(email);
+  public async getAlpacaIdFromToken(token: string): Promise<string | null> {
+    const key = this.getAlpacaMapKey(token);
     
     try {
       return await this.retryOperation(async () => {
         const alpacaId = await this.client.get(key);
         if (alpacaId) {
           const ttl = await this.client.ttl(key);
-          console.log(`Retrieved Alpaca ID for ${email}, TTL: ${ttl}s`);
-        } else {
-          console.log(`No Alpaca ID found for ${email}`);
+          console.log('Token mapping retrieved successfully');
         }
         return alpacaId;
       });
     } catch (error) {
-      console.error('Error retrieving Alpaca ID with retries:', error);
+      console.error('Error retrieving alpaca ID with retries:', error);
       throw error;
     }
   }
 
-  public async removeUserData(email: string): Promise<void> {
+  public async removeTokenMapping(token: string): Promise<void> {
     try {
       await this.retryOperation(async () => {
-        const tokenKey = this.getTokenKey(email);
-        const alpacaKey = this.getAlpacaIdKey(email);
-
-        await this.client
-          .multi()
-          .del(tokenKey)
-          .del(alpacaKey)
-          .exec();
-
-        console.log(`User data removed for ${email}`);
+        const mapKey = this.getAlpacaMapKey(token);
+        await this.client.del(mapKey);
+        console.log('Token mapping removed successfully');
       });
     } catch (error) {
-      console.error('Error removing user data with retries:', error);
+      console.error('Error removing token mapping with retries:', error);
       throw error;
     }
   }
