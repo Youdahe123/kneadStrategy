@@ -124,6 +124,16 @@ export default function AppSidebar({
               </div>
               <div className="p-2 hover:bg-accent rounded-md">
                 <Link
+                  to="/dashboard/trade"
+                  className="flex items-center gap-2"
+                  onClick={() => handleTabClick("trade")}
+                >
+                  <TrendingUp className="h-4 w-4" />
+                  <span>Trade</span>
+                </Link>
+              </div>
+              <div className="p-2 hover:bg-accent rounded-md">
+                <Link
                   to="/dashboard/block-trading"
                   className="flex items-center gap-2"
                   onClick={() => handleTabClick("block-trading")}
