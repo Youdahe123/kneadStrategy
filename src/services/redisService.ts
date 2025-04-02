@@ -5,7 +5,7 @@ import crypto from 'crypto';
 export class RedisService {
   private static instance: RedisService;
   private client: Redis;
-  private readonly TOKEN_TTL = 100; //15 minutes 
+  private readonly TOKEN_TTL = 900; //15 minutes 
   private readonly MAX_RETRIES = 3; // unsure if this should be increased to 5 or 10, but we'll keep it at 3 for now
   private readonly RETRY_DELAY = 1000; // this is actually 1000 milliseconds
 
