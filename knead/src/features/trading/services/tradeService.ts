@@ -7,7 +7,6 @@ import {
 const API_BASE_URL = "http://localhost:3001";
 
 export const tradeService = {
-  // Get all orders
   getOrders: async (): Promise<OrderResponse[]> => {
     const response = await axios.get(`${API_BASE_URL}/trader/orders`);
     return response.data;
@@ -20,7 +19,6 @@ export const tradeService = {
     return response.data;
   },
 
-  // Place an order
   placeOrder: async (orderData: OrderFormData): Promise<OrderResponse> => {
     const payload = {
       symbol: orderData.symbol.toUpperCase(),
@@ -37,12 +35,10 @@ export const tradeService = {
     return response.data;
   },
 
-  // Cancel an order
   cancelOrder: async (orderId: string): Promise<void> => {
     await axios.delete(`${API_BASE_URL}/trader/orders/${orderId}`);
   },
 
-  // Cancel all orders
   cancelAllOrders: async (): Promise<void> => {
     await axios.delete(`${API_BASE_URL}/trader/orders`);
   },
