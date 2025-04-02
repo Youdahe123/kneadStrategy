@@ -15,12 +15,10 @@ import { Route as DashboardLayoutImport } from './routes/dashboard/layout'
 import { Route as DashboardIndexImport } from './routes/dashboard/index'
 import { Route as onboardingIndexImport } from './routes/(onboarding)/index'
 import { Route as onboardingTermsImport } from './routes/(onboarding)/terms'
-import { Route as onboardingSuccessImport } from './routes/(onboarding)/success'
 import { Route as onboardingSignupImport } from './routes/(onboarding)/signup'
 import { Route as onboardingPrivacyImport } from './routes/(onboarding)/privacy'
 import { Route as onboardingLoginImport } from './routes/(onboarding)/login'
 import { Route as onboardingForgotPasswordImport } from './routes/(onboarding)/forgot-password'
-import { Route as onboardingCreateAccountImport } from './routes/(onboarding)/createAccount'
 import { Route as DashboardsocialShareImport } from './routes/dashboard/(social)/share'
 import { Route as DashboardsocialCommunityImport } from './routes/dashboard/(social)/community'
 import { Route as DashboardplatformTradeImport } from './routes/dashboard/(platform)/trade'
@@ -57,12 +55,6 @@ const onboardingTermsRoute = onboardingTermsImport.update({
   getParentRoute: () => rootRoute,
 } as any)
 
-const onboardingSuccessRoute = onboardingSuccessImport.update({
-  id: '/(onboarding)/success',
-  path: '/success',
-  getParentRoute: () => rootRoute,
-} as any)
-
 const onboardingSignupRoute = onboardingSignupImport.update({
   id: '/(onboarding)/signup',
   path: '/signup',
@@ -84,12 +76,6 @@ const onboardingLoginRoute = onboardingLoginImport.update({
 const onboardingForgotPasswordRoute = onboardingForgotPasswordImport.update({
   id: '/(onboarding)/forgot-password',
   path: '/forgot-password',
-  getParentRoute: () => rootRoute,
-} as any)
-
-const onboardingCreateAccountRoute = onboardingCreateAccountImport.update({
-  id: '/(onboarding)/createAccount',
-  path: '/createAccount',
   getParentRoute: () => rootRoute,
 } as any)
 
@@ -161,13 +147,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardLayoutImport
       parentRoute: typeof rootRoute
     }
-    '/(onboarding)/createAccount': {
-      id: '/(onboarding)/createAccount'
-      path: '/createAccount'
-      fullPath: '/createAccount'
-      preLoaderRoute: typeof onboardingCreateAccountImport
-      parentRoute: typeof rootRoute
-    }
     '/(onboarding)/forgot-password': {
       id: '/(onboarding)/forgot-password'
       path: '/forgot-password'
@@ -194,13 +173,6 @@ declare module '@tanstack/react-router' {
       path: '/signup'
       fullPath: '/signup'
       preLoaderRoute: typeof onboardingSignupImport
-      parentRoute: typeof rootRoute
-    }
-    '/(onboarding)/success': {
-      id: '/(onboarding)/success'
-      path: '/success'
-      fullPath: '/success'
-      preLoaderRoute: typeof onboardingSuccessImport
       parentRoute: typeof rootRoute
     }
     '/(onboarding)/terms': {
@@ -324,12 +296,10 @@ const DashboardLayoutRouteWithChildren = DashboardLayoutRoute._addFileChildren(
 
 export interface FileRoutesByFullPath {
   '/dashboard': typeof DashboardLayoutRouteWithChildren
-  '/createAccount': typeof onboardingCreateAccountRoute
   '/forgot-password': typeof onboardingForgotPasswordRoute
   '/login': typeof onboardingLoginRoute
   '/privacy': typeof onboardingPrivacyRoute
   '/signup': typeof onboardingSignupRoute
-  '/success': typeof onboardingSuccessRoute
   '/terms': typeof onboardingTermsRoute
   '/': typeof onboardingIndexRoute
   '/dashboard/': typeof DashboardIndexRoute
@@ -345,12 +315,10 @@ export interface FileRoutesByFullPath {
 }
 
 export interface FileRoutesByTo {
-  '/createAccount': typeof onboardingCreateAccountRoute
   '/forgot-password': typeof onboardingForgotPasswordRoute
   '/login': typeof onboardingLoginRoute
   '/privacy': typeof onboardingPrivacyRoute
   '/signup': typeof onboardingSignupRoute
-  '/success': typeof onboardingSuccessRoute
   '/terms': typeof onboardingTermsRoute
   '/': typeof onboardingIndexRoute
   '/dashboard': typeof DashboardIndexRoute
@@ -368,12 +336,10 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRoute
   '/dashboard': typeof DashboardLayoutRouteWithChildren
-  '/(onboarding)/createAccount': typeof onboardingCreateAccountRoute
   '/(onboarding)/forgot-password': typeof onboardingForgotPasswordRoute
   '/(onboarding)/login': typeof onboardingLoginRoute
   '/(onboarding)/privacy': typeof onboardingPrivacyRoute
   '/(onboarding)/signup': typeof onboardingSignupRoute
-  '/(onboarding)/success': typeof onboardingSuccessRoute
   '/(onboarding)/terms': typeof onboardingTermsRoute
   '/(onboarding)/': typeof onboardingIndexRoute
   '/dashboard/': typeof DashboardIndexRoute
@@ -392,12 +358,10 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/dashboard'
-    | '/createAccount'
     | '/forgot-password'
     | '/login'
     | '/privacy'
     | '/signup'
-    | '/success'
     | '/terms'
     | '/'
     | '/dashboard/'
@@ -412,12 +376,10 @@ export interface FileRouteTypes {
     | '/dashboard/share'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/createAccount'
     | '/forgot-password'
     | '/login'
     | '/privacy'
     | '/signup'
-    | '/success'
     | '/terms'
     | '/'
     | '/dashboard'
@@ -433,12 +395,10 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/dashboard'
-    | '/(onboarding)/createAccount'
     | '/(onboarding)/forgot-password'
     | '/(onboarding)/login'
     | '/(onboarding)/privacy'
     | '/(onboarding)/signup'
-    | '/(onboarding)/success'
     | '/(onboarding)/terms'
     | '/(onboarding)/'
     | '/dashboard/'
@@ -456,24 +416,20 @@ export interface FileRouteTypes {
 
 export interface RootRouteChildren {
   DashboardLayoutRoute: typeof DashboardLayoutRouteWithChildren
-  onboardingCreateAccountRoute: typeof onboardingCreateAccountRoute
   onboardingForgotPasswordRoute: typeof onboardingForgotPasswordRoute
   onboardingLoginRoute: typeof onboardingLoginRoute
   onboardingPrivacyRoute: typeof onboardingPrivacyRoute
   onboardingSignupRoute: typeof onboardingSignupRoute
-  onboardingSuccessRoute: typeof onboardingSuccessRoute
   onboardingTermsRoute: typeof onboardingTermsRoute
   onboardingIndexRoute: typeof onboardingIndexRoute
 }
 
 const rootRouteChildren: RootRouteChildren = {
   DashboardLayoutRoute: DashboardLayoutRouteWithChildren,
-  onboardingCreateAccountRoute: onboardingCreateAccountRoute,
   onboardingForgotPasswordRoute: onboardingForgotPasswordRoute,
   onboardingLoginRoute: onboardingLoginRoute,
   onboardingPrivacyRoute: onboardingPrivacyRoute,
   onboardingSignupRoute: onboardingSignupRoute,
-  onboardingSuccessRoute: onboardingSuccessRoute,
   onboardingTermsRoute: onboardingTermsRoute,
   onboardingIndexRoute: onboardingIndexRoute,
 }
@@ -489,12 +445,10 @@ export const routeTree = rootRoute
       "filePath": "__root.tsx",
       "children": [
         "/dashboard",
-        "/(onboarding)/createAccount",
         "/(onboarding)/forgot-password",
         "/(onboarding)/login",
         "/(onboarding)/privacy",
         "/(onboarding)/signup",
-        "/(onboarding)/success",
         "/(onboarding)/terms",
         "/(onboarding)/"
       ]
@@ -514,9 +468,6 @@ export const routeTree = rootRoute
         "/dashboard/(social)/share"
       ]
     },
-    "/(onboarding)/createAccount": {
-      "filePath": "(onboarding)/createAccount.tsx"
-    },
     "/(onboarding)/forgot-password": {
       "filePath": "(onboarding)/forgot-password.tsx"
     },
@@ -528,9 +479,6 @@ export const routeTree = rootRoute
     },
     "/(onboarding)/signup": {
       "filePath": "(onboarding)/signup.tsx"
-    },
-    "/(onboarding)/success": {
-      "filePath": "(onboarding)/success.tsx"
     },
     "/(onboarding)/terms": {
       "filePath": "(onboarding)/terms.tsx"

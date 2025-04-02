@@ -2,7 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { lazy } from "react";
 import SuspenseWrapper from "@/components/ui/suspense-wrapper";
 
-const PrivacyPolicy = lazy(() => import("@/pages/auth/legal/Privacy"));
+const PrivacyPolicy = lazy(
+  () => import("@/features/auth/components/legal/PrivacyPolicy")
+);
 
 export const Route = createFileRoute("/(onboarding)/privacy")({
   component: RouteComponent,
