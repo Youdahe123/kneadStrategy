@@ -5,6 +5,20 @@ import "./index.css";
 import { routeTree } from "./routeTree.gen";
 import { createRouter, Link, RouterProvider } from "@tanstack/react-router";
 
+// Load environment variables
+const env = {
+  AUTH0_DOMAIN: import.meta.env.VITE_AUTH0_DOMAIN,
+  AUTH0_CLIENT_ID: import.meta.env.VITE_AUTH0_CLIENT_ID,
+  AUTH0_CALLBACK_URL: import.meta.env.VITE_AUTH0_CALLBACK_URL,
+};
+
+// Validate required environment variables
+Object.entries(env).forEach(([key, value]) => {
+  if (!value) {
+    throw new Error(`Missing required environment variable: ${key}`);
+  }
+});
+
 const router = createRouter({
   routeTree,
 

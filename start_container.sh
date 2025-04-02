@@ -42,6 +42,7 @@ create_secret "MYSQL_ROOT_PASSWORD" "rootpassword"
 create_secret "MYSQL_DATABASE" "trading_db"
 create_secret "MYSQL_USER" "trading_user"
 create_secret "MYSQL_PASSWORD" "trading_password"
+create_secret "REDIS_PASSWORD" "redis_secure_password123"
 
 
 
