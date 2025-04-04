@@ -21,6 +21,7 @@ export interface NodeData extends Record<string, unknown> {
   quantity?: string;
   variableType?: string;
   name?: string;
+  onChange?: (nodeId: string, newData: any) => void;
 }
 
 export interface Node {
@@ -36,6 +37,8 @@ export interface Edge {
   target: string;
   sourceHandle: string;
   targetHandle: string;
+  animated?: boolean;
+  type?: string;
 }
 
 export const nodeTypes = {

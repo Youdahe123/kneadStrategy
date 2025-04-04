@@ -13,7 +13,7 @@ export const initialNodes: Node[] = [
   {
     id: "1",
     type: "dataNode",
-    position: { x: 150, y: 100 },
+    position: { x: 100, y: 200 },
     data: {
       dataType: "price",
       symbol: "AAPL",
@@ -22,7 +22,7 @@ export const initialNodes: Node[] = [
   {
     id: "2",
     type: "indicatorNode",
-    position: { x: 150, y: 250 },
+    position: { x: 300, y: 200 },
     data: {
       indicatorType: "sma",
       period: "20",
@@ -31,16 +31,16 @@ export const initialNodes: Node[] = [
   {
     id: "3",
     type: "logicNode",
-    position: { x: 400, y: 175 },
+    position: { x: 600, y: 200 },
     data: {
-      logicType: "if",
+      logicType: "ifelse",
       condition: "greater",
     },
   },
   {
     id: "4",
     type: "actionNode",
-    position: { x: 650, y: 100 },
+    position: { x: 600, y: 50 },
     data: {
       actionType: "buy",
       quantity: "100",
@@ -49,7 +49,7 @@ export const initialNodes: Node[] = [
   {
     id: "5",
     type: "actionNode",
-    position: { x: 650, y: 250 },
+    position: { x: 600, y: 350 },
     data: {
       actionType: "sell",
       quantity: "100",
@@ -59,11 +59,13 @@ export const initialNodes: Node[] = [
 
 export const initialEdges: Edge[] = [
   {
-    id: "e1-3",
+    id: "e1-2",
     source: "1",
-    target: "3",
+    target: "2",
     sourceHandle: "output",
     targetHandle: "input",
+    animated: true,
+    type: "step",
   },
   {
     id: "e2-3",
@@ -71,13 +73,17 @@ export const initialEdges: Edge[] = [
     target: "3",
     sourceHandle: "output",
     targetHandle: "input",
+    animated: true,
+    type: "step",
   },
   {
     id: "e3-4",
     source: "3",
     target: "4",
-    sourceHandle: "output",
+    sourceHandle: "ifTrue",
     targetHandle: "input",
+    animated: true,
+    type: "step",
   },
   {
     id: "e3-5",
@@ -85,6 +91,8 @@ export const initialEdges: Edge[] = [
     target: "5",
     sourceHandle: "ifFalse",
     targetHandle: "input",
+    animated: true,
+    type: "step",
   },
 ];
 
@@ -160,6 +168,16 @@ export const blockCategories = [
         description: "Compare values (>, <, =, etc.)",
         defaultData: {
           logicType: "if",
+          condition: "greater",
+          value: "0",
+        },
+      },
+      {
+        type: "logicNode",
+        label: "If-Else",
+        description: "Compare with true and false paths",
+        defaultData: {
+          logicType: "ifelse",
           condition: "greater",
           value: "0",
         },

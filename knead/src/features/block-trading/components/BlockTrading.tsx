@@ -9,13 +9,7 @@ import {
   useReactFlow,
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
-import {
-  ChevronLeft,
-  ChevronRight,
-  Info,
-  PieChart,
-  CheckCircle2,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, Info, CheckCircle2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -23,17 +17,13 @@ import {
   CardContent,
   CardDescription,
   CardHeader,
-  CardFooter,
   CardTitle,
 } from "@/components/ui/card";
 import {
   nodeTypes,
   NodeType,
-  Node,
   Edge,
 } from "@/features/block-trading/types/BlockTradingTypes";
-import { Label } from "@/components/ui/label";
-import { Switch } from "@/components/ui/switch";
 import {
   Tooltip,
   TooltipContent,
@@ -50,109 +40,9 @@ import {
   blockCategories,
 } from "@/features/block-trading/constants";
 
-const PerformanceDisplay = () => {
-  return (
-    <Card className="bg-card text-card-foreground">
-      <CardHeader className="pb-2">
-        <div className="flex justify-between items-center">
-          <div>
-            <CardTitle>Strategy Performance</CardTitle>
-            <CardDescription>
-              Backtest results based on historical data
-            </CardDescription>
-          </div>
-          <div className="flex items-center space-x-2">
-            <div className="flex items-center space-x-2">
-              <Label htmlFor="trading-mode" className="text-sm">
-                Paper
-              </Label>
-              <Switch id="trading-mode" />
-              <Label htmlFor="trading-mode" className="text-sm">
-                Live
-              </Label>
-            </div>
-          </div>
-        </div>
-      </CardHeader>
-      <CardContent>
-        <div className="grid gap-6 md:grid-cols-4">
-          <div className="flex flex-col">
-            <span className="text-sm text-muted-foreground">Total Return</span>
-            <span className="text-xl font-bold text-green-600">
-              {strategyPerformance.totalReturn}
-            </span>
-          </div>
-          <div className="flex flex-col">
-            <span className="text-sm text-muted-foreground">
-              Annualized Return
-            </span>
-            <span className="text-xl font-bold text-green-600">
-              {strategyPerformance.annualizedReturn}
-            </span>
-          </div>
-          <div className="flex flex-col">
-            <span className="text-sm text-muted-foreground">Sharpe Ratio</span>
-            <span className="text-xl font-bold">
-              {strategyPerformance.sharpeRatio}
-            </span>
-          </div>
-          <div className="flex flex-col">
-            <span className="text-sm text-muted-foreground">Max Drawdown</span>
-            <span className="text-xl font-bold text-red-600">
-              {strategyPerformance.maxDrawdown}
-            </span>
-          </div>
-        </div>
-
-        <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="h-[200px] border border-dashed border-border rounded-md p-4 flex items-center justify-center">
-            <div className="flex flex-col items-center gap-2 text-center text-muted-foreground">
-              <PieChart className="h-8 w-8" />
-              <h3 className="text-lg font-medium">Performance Chart</h3>
-              <p className="text-sm">Strategy performance visualization</p>
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-4">
-            <div className="flex flex-col">
-              <span className="text-sm text-muted-foreground">
-                Period Tested
-              </span>
-              <span className="text-sm">
-                {strategyPerformance.periodTested}
-              </span>
-            </div>
-            <div className="flex flex-col">
-              <span className="text-sm text-muted-foreground">Win Rate</span>
-              <span className="text-sm font-medium">
-                {strategyPerformance.winRate}
-              </span>
-            </div>
-            <div className="rounded-md bg-muted p-4">
-              <h4 className="font-medium">Strategy Analysis</h4>
-              <p className="mt-2 text-sm text-muted-foreground">
-                This strategy performs well in trending markets but may struggle
-                during high volatility. Consider adding additional filters to
-                improve performance during market downturns.
-              </p>
-            </div>
-          </div>
-        </div>
-      </CardContent>
-      <CardFooter>
-        <Button variant="outline" className="w-full">
-          Export Backtest Results
-        </Button>
-      </CardFooter>
-    </Card>
-  );
-};
-
 const StrategyBlockEditor = () => {
   const [nodes, setNodes, onNodesChange] = useNodesState(initialNodes);
   const [edges, setEdges, onEdgesChange] = useEdgesState(initialEdges);
-  const [selectedNodeType, setSelectedNodeType] =
-    useState<NodeType>("dataNode");
   const [showTutorial, setShowTutorial] = useState(true);
   const [isBlocksMinimized, setIsBlocksMinimized] = useState(false);
   const { screenToFlowPosition } = useReactFlow();
@@ -163,7 +53,19 @@ const StrategyBlockEditor = () => {
   }, [nodes, edges, validateStrategy]);
 
   const onConnect = useCallback(
-    (params: Connection) => setEdges((eds) => addEdge(params, eds)),
+    (params: Connection) => {
+      if (!params.sourceHandle || !params.targetHandle) return;
+      const newEdge: Edge = {
+        id: `edge_${Date.now()}`,
+        source: params.source,
+        target: params.target,
+        sourceHandle: params.sourceHandle as string,
+        targetHandle: params.targetHandle as string,
+        animated: true,
+        type: "step",
+      };
+      setEdges((eds) => addEdge(newEdge, eds));
+    },
     [setEdges]
   );
 
@@ -175,18 +77,30 @@ const StrategyBlockEditor = () => {
     ) => {
       const blockDefinition = blockCategories
         .flatMap((category) => category.blocks)
-        .find(
-          (block) =>
-            block.type === type && (!blockType || block.label === blockType)
-        );
+        .find((block) => {
+          if (
+            typeof block === "object" &&
+            block !== null &&
+            "type" in block &&
+            "label" in block &&
+            "defaultData" in block
+          ) {
+            return (
+              block.type === type && (!blockType || block.label === blockType)
+            );
+          }
+          return false;
+        }) as { defaultData: Record<string, unknown> } | undefined;
+
+      if (!blockDefinition) return;
 
       const newNode = {
         id: `node_${Date.now()}`,
         type,
         position,
-        data: blockDefinition?.defaultData || {
-          dataType: "price",
-          symbol: "",
+        data: {
+          ...blockDefinition.defaultData,
+          onChange: onNodeDataChange,
         },
       };
 
@@ -195,10 +109,29 @@ const StrategyBlockEditor = () => {
     [setNodes]
   );
 
+  const onNodeDataChange = useCallback(
+    (nodeId: string, newData: Record<string, unknown>) => {
+      setNodes((nds) =>
+        nds.map((node) => {
+          if (node.id === nodeId) {
+            return {
+              ...node,
+              data: {
+                ...newData,
+                onChange: onNodeDataChange,
+              },
+            };
+          }
+          return node;
+        })
+      );
+    },
+    [setNodes]
+  );
+
   const onDragStart = (
     event: React.DragEvent,
     type: NodeType,
-    categoryName: string,
     blockLabel: string
   ) => {
     event.dataTransfer.setData(
