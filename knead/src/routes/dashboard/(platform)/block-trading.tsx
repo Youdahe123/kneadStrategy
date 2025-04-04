@@ -1,5 +1,6 @@
 import SuspenseWrapper from "@/components/ui/suspense-wrapper";
 import { createFileRoute } from "@tanstack/react-router";
+import { ReactFlowProvider } from "@xyflow/react";
 import { lazy } from "react";
 
 const BlockTrading = lazy(
@@ -13,7 +14,9 @@ export const Route = createFileRoute("/dashboard/(platform)/block-trading")({
 function RouteComponent() {
   return (
     <SuspenseWrapper skeletonType="prebuilt-strategies">
-      <BlockTrading />
+      <ReactFlowProvider>
+        <BlockTrading />
+      </ReactFlowProvider>
     </SuspenseWrapper>
   );
 }

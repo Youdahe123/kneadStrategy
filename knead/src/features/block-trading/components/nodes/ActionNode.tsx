@@ -30,8 +30,6 @@ const ActionNode = ({ data }: { data: ActionNodeData }) => {
           <SelectContent>
             <SelectItem value="buy">Buy</SelectItem>
             <SelectItem value="sell">Sell</SelectItem>
-            <SelectItem value="stopLoss">Set Stop Loss</SelectItem>
-            <SelectItem value="takeProfit">Take Profit</SelectItem>
           </SelectContent>
         </Select>
         <div className="flex items-center gap-2">

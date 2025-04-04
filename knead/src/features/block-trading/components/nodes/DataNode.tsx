@@ -27,10 +27,6 @@ const DataNode = ({ data }: { data: DataNodeProps }) => {
           <SelectContent>
             <SelectItem value="price">Get Price</SelectItem>
             <SelectItem value="volume">Get Volume</SelectItem>
-            <SelectItem value="open">Get Open</SelectItem>
-            <SelectItem value="high">Get High</SelectItem>
-            <SelectItem value="low">Get Low</SelectItem>
-            <SelectItem value="close">Get Close</SelectItem>
           </SelectContent>
         </Select>
         <Input

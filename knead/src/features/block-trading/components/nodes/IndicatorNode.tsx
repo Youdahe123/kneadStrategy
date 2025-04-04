@@ -27,9 +27,7 @@ const IndicatorNode = ({ data }: { data: IndicatorNodeData }) => {
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="sma">Simple Moving Average</SelectItem>
-            <SelectItem value="ema">Exponential Moving Average</SelectItem>
             <SelectItem value="rsi">RSI</SelectItem>
-            <SelectItem value="macd">MACD</SelectItem>
             <SelectItem value="bollinger">Bollinger Bands</SelectItem>
           </SelectContent>
         </Select>

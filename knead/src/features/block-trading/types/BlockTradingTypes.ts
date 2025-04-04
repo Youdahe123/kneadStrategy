@@ -1,13 +1,46 @@
-import ActionNode from "../components/nodes/ActionNode";
 import DataNode from "../components/nodes/DataNode";
 import IndicatorNode from "../components/nodes/IndicatorNode";
 import LogicNode from "../components/nodes/LogicNode";
-import VariableNode from "../components/nodes/VariableNode";
+import ActionNode from "../components/nodes/ActionNode";
+
+export type NodeType =
+  | "dataNode"
+  | "indicatorNode"
+  | "logicNode"
+  | "actionNode"
+  | "variableNode";
+
+export interface NodeData extends Record<string, unknown> {
+  dataType?: string;
+  symbol?: string;
+  indicatorType?: string;
+  period?: string;
+  logicType?: string;
+  condition?: string;
+  actionType?: string;
+  quantity?: string;
+  variableType?: string;
+  name?: string;
+}
+
+export interface Node {
+  id: string;
+  type: NodeType;
+  position: { x: number; y: number };
+  data: NodeData;
+}
+
+export interface Edge {
+  id: string;
+  source: string;
+  target: string;
+  sourceHandle: string;
+  targetHandle: string;
+}
 
 export const nodeTypes = {
-  logicNode: LogicNode,
-  actionNode: ActionNode,
   dataNode: DataNode,
   indicatorNode: IndicatorNode,
-  variableNode: VariableNode,
+  logicNode: LogicNode,
+  actionNode: ActionNode,
 };

@@ -42,12 +42,6 @@ const LogicNode = ({ data }: { data: LogicNodeData }) => {
               <SelectItem value="greater">Greater Than &gt;</SelectItem>
               <SelectItem value="less">Less Than &lt;</SelectItem>
               <SelectItem value="equal">Equal To =</SelectItem>
-              <SelectItem value="greaterequal">
-                Greater Than or Equal &gt;=
-              </SelectItem>
-              <SelectItem value="lessequal">
-                Less Than or Equal &lt;=
-              </SelectItem>
             </SelectContent>
           </Select>
         )}
