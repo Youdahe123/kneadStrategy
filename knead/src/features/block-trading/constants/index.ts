@@ -164,16 +164,6 @@ export const blockCategories = [
     blocks: [
       {
         type: "logicNode",
-        label: "Comparison",
-        description: "Compare values (>, <, =, etc.)",
-        defaultData: {
-          logicType: "if",
-          condition: "greater",
-          value: "0",
-        },
-      },
-      {
-        type: "logicNode",
         label: "If-Else",
         description: "Compare with true and false paths",
         defaultData: {

@@ -132,6 +132,7 @@ const StrategyBlockEditor = () => {
   const onDragStart = (
     event: React.DragEvent,
     type: NodeType,
+    categoryName: string,
     blockLabel: string
   ) => {
     event.dataTransfer.setData(
