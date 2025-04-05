@@ -11,6 +11,7 @@ const MarketStatus: React.FC = () => {
   const [marketData, setMarketData] = useState<MarketClockData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
 
   useEffect(() => {
     const fetchMarketStatus = async () => {
@@ -18,6 +19,7 @@ const MarketStatus: React.FC = () => {
         setLoading(true);
         const response = await axios.get("http://localhost:3001/clock");
         setMarketData(response.data);
+        setLastUpdated(new Date());
         setError(null);
       } catch (err) {
         console.error("Failed to fetch market status:", err);
@@ -27,16 +29,47 @@ const MarketStatus: React.FC = () => {
       }
     };
 
-    // Fetch immediately
+    // Helper function to determine if we need to update
+    const shouldUpdate = () => {
+      if (!lastUpdated || !marketData) return true;
+
+      const now = new Date();
+
+      // If it's been more than 12 hours since our last update, update again
+      if (now.getTime() - lastUpdated.getTime() > 12 * 60 * 60 * 1000) {
+        return true;
+      }
+
+      // If market status has changed (open/closed transition), update
+      const isMarketOpen = marketData.is_open;
+      const nextTransitionTime = new Date(
+        isMarketOpen ? marketData.next_close : marketData.next_open
+      );
+
+      if (now > nextTransitionTime) {
+        return true;
+      }
+
+      return false;
+    };
+
+    // Fetch on initial load
     fetchMarketStatus();
 
-    // Update every minute
-    const intervalId = setInterval(fetchMarketStatus, 60000);
+    // Set up a check every hour to see if we need to update
+    const intervalId = setInterval(
+      () => {
+        if (shouldUpdate()) {
+          fetchMarketStatus();
+        }
+      },
+      60 * 60 * 1000
+    ); // Check every hour
 
     return () => clearInterval(intervalId);
-  }, []);
+  }, [lastUpdated, marketData]);
 
-  if (loading) {
+  if (loading && !marketData) {
     return (
       <div className="flex items-center px-3 py-2 text-sm text-muted-foreground italic">
         Loading market status...
@@ -44,7 +77,7 @@ const MarketStatus: React.FC = () => {
     );
   }
 
-  if (error) {
+  if (error && !marketData) {
     return (
       <div className="flex items-center px-3 py-2 text-sm text-destructive">
         Market status unavailable
