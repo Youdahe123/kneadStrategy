@@ -1,103 +1,102 @@
 import { useAuth0 } from '@auth0/auth0-react';
 
-
-
 export const TestJWT = () => {
-  const { user, isAuthenticated, getAccessTokenSilently } = useAuth0();
+  const { isAuthenticated, getAccessTokenSilently, getIdTokenClaims } = useAuth0();
 
   const fetchAlpacaId = async (token: string) => {
-    const response = await fetch('http://localhost:3001/auth/alpaca-id', {
-      headers: {
-        'Authorization': `Bearer ${token}`
-      }
-    });
-    return { response, data: await response.json() };
+    try {
+      const response = await fetch('http://localhost:3001/auth/alpaca-id', {
+        headers: {
+          'Authorization': `Bearer ${token}`
+        }
+      });
+      
+      const data = await response.json();
+      return { response, data };
+    } catch (error) {
+      console.error('Authentication error occurred');
+      throw new Error('Failed to authenticate');
+    }
   };
 
-  const remapTokenToAlpaca = async (token: string, email: string) => {
-    // Delete old token mapping first
+  const remapTokenToAlpaca = async (token: string) => {
     try {
-      await fetch('http://localhost:3001/auth/remove-token', {
+      // Get ID token claims for email
+      const claims = await getIdTokenClaims();
+      
+      if (!claims?.email) {
+        throw new Error('Unable to verify identity');
+      }
+
+      // Check/create user with email from ID token
+      const userResponse = await fetch('http://localhost:3001/auth/check-or-create', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ token }),
+        body: JSON.stringify({ email: claims.email }),
       });
-      console.log('Old token mapping removed');
+
+      const userData = await userResponse.json();
+      if (!userData.success) {
+        throw new Error('Account verification failed');
+      }
+
+      // Store new token mapping
+      const storeResponse = await fetch('http://localhost:3001/auth/store-token', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ 
+          token,
+          alpacaId: userData.alpacaId 
+        }),
+      });
+
+      const storeData = await storeResponse.json();
+      if (!storeData.success) {
+        throw new Error('Session setup failed');
+      }
+
+      return userData.alpacaId;
     } catch (error) {
-      console.warn('Failed to remove old token mapping:', error);
-      // Continue with remapping even if deletion fails
+      console.error('Account setup error occurred');
+      throw new Error('Failed to setup account');
     }
-
-    // First check/create user
-    const userResponse = await fetch('http://localhost:3001/auth/check-or-create', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ email }),
-    });
-
-    const userData = await userResponse.json();
-    if (!userData.success) {
-      throw new Error(`Failed to verify user: ${userData.error}`);
-    }
-
-    // Store new token mapping
-    const storeResponse = await fetch('http://localhost:3001/auth/store-token', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ 
-        token,
-        alpacaId: userData.alpacaId 
-      }),
-    });
-
-    const storeData = await storeResponse.json();
-    if (!storeData.success) {
-      throw new Error(`Failed to store token mapping: ${storeData.error}`);
-    }
-
-    return userData.alpacaId;
   };
 
   const handleTestJWT = async () => {
-    if (!isAuthenticated || !user?.email) {
-      console.log('User not authenticated');
+    if (!isAuthenticated) {
+      console.log('Please sign in to continue');
       return;
     }
 
     try {
-      console.log('Getting access token...');
       const token = await getAccessTokenSilently();
-      console.log('Token received, fetching alpaca ID...');
       
-      // First attempt to get alpaca ID
+      // First attempt to get alpaca ID using access token
       let { response, data } = await fetchAlpacaId(token);
       
-      // If token mapping not found, remap and retry
-      if (response.status === 404) {
-        console.log('Token mapping not found, remapping...');
-        await remapTokenToAlpaca(token, user.email);
-        console.log('Remapping successful, retrying alpaca ID fetch...');
+      // If token mapping not found or invalid, create new mapping
+      if (response.status === 404 || response.status === 401) {
+        await remapTokenToAlpaca(token);
         
-        // Retry the alpaca ID fetch
+        // Retry the alpaca ID fetch once
         ({ response, data } = await fetchAlpacaId(token));
+        
+        if (!response.ok) {
+          throw new Error('Account verification failed');
+        }
       }
 
       if (response.ok) {
-        console.log('Alpaca ID retrieved successfully:', data.alpacaId);
+        console.log('Account verified successfully');
       } else {
-        console.error('Failed to fetch alpaca ID:', {
-          status: response.status,
-          error: data.error
-        });
+        throw new Error('Account verification failed');
       }
     } catch (error) {
-      console.error('Error in handleTestJWT:', error);
+      console.error('An error occurred during authentication');
     }
   };
 

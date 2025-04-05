@@ -25,15 +25,6 @@ docker exec -it $(docker ps --filter "name=engine_mariadb" --format "{{.ID}}") \
 ###
 
 
-### CREATE TABLE jwt_sessions (
-#  token_id CHAR(36) PRIMARY KEY,
-#  user_id INT NOT NULL,
-#  token_hash TEXT NOT NULL,
-#  expires_at DATETIME NOT NULL,
-#  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-#  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
-#);
-###
 
 
 

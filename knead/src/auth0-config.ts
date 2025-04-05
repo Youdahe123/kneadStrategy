@@ -3,7 +3,7 @@ export const auth0Config = {
   clientId: import.meta.env.VITE_AUTH0_CLIENT_ID || '',
   authorizationParams: {
     redirect_uri: import.meta.env.VITE_AUTH0_CALLBACK_URL || 'http://localhost:5173/dashboard',
-    audience: `https://${import.meta.env.VITE_AUTH0_DOMAIN}/api/v2/`,
+    audience: `${import.meta.env.VITE_AUTH0_AUDIENCE}`,
     scope: 'openid profile email',
     returnTo: 'http://localhost:5173'
   }
