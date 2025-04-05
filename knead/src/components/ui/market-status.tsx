@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import axios from "axios";
 
 interface MarketClockData {
@@ -11,7 +11,13 @@ const MarketStatus: React.FC = () => {
   const [marketData, setMarketData] = useState<MarketClockData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
+
+  const lastUpdatedRef = useRef<Date | null>(null);
+  const marketDataRef = useRef<MarketClockData | null>(null);
+
+  useEffect(() => {
+    marketDataRef.current = marketData;
+  }, [marketData]);
 
   useEffect(() => {
     const fetchMarketStatus = async () => {
@@ -19,7 +25,7 @@ const MarketStatus: React.FC = () => {
         setLoading(true);
         const response = await axios.get("http://localhost:3001/clock");
         setMarketData(response.data);
-        setLastUpdated(new Date());
+        lastUpdatedRef.current = new Date();
         setError(null);
       } catch (err) {
         console.error("Failed to fetch market status:", err);
@@ -31,19 +37,24 @@ const MarketStatus: React.FC = () => {
 
     // Helper function to determine if we need to update
     const shouldUpdate = () => {
-      if (!lastUpdated || !marketData) return true;
+      if (!lastUpdatedRef.current || !marketDataRef.current) return true;
 
       const now = new Date();
 
       // If it's been more than 12 hours since our last update, update again
-      if (now.getTime() - lastUpdated.getTime() > 12 * 60 * 60 * 1000) {
+      if (
+        now.getTime() - lastUpdatedRef.current.getTime() >
+        12 * 60 * 60 * 1000
+      ) {
         return true;
       }
 
       // If market status has changed (open/closed transition), update
-      const isMarketOpen = marketData.is_open;
+      const isMarketOpen = marketDataRef.current.is_open;
       const nextTransitionTime = new Date(
-        isMarketOpen ? marketData.next_close : marketData.next_open
+        isMarketOpen
+          ? marketDataRef.current.next_close
+          : marketDataRef.current.next_open
       );
 
       if (now > nextTransitionTime) {
@@ -60,14 +71,17 @@ const MarketStatus: React.FC = () => {
     const intervalId = setInterval(
       () => {
         if (shouldUpdate()) {
+          console.log("Fetching market clock data...");
           fetchMarketStatus();
+        } else {
+          console.log("Market clock data still valid, skipping fetch");
         }
       },
       60 * 60 * 1000
-    ); // Check every hour
+    );
 
     return () => clearInterval(intervalId);
-  }, [lastUpdated, marketData]);
+  }, []);
 
   if (loading && !marketData) {
     return (
