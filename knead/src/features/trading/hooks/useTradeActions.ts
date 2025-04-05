@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { tradeService } from "../services/tradeService";
 import { OrderFormData, OrderResponse } from "../types/TradeTypes";
 
@@ -11,7 +11,7 @@ export const useTradeActions = () => {
   const [orders, setOrders] = useState<OrderResponse[]>([]);
 
   // Fetch all orders
-  const fetchOrders = async () => {
+  const fetchOrders = useCallback(async () => {
     setIsLoading(true);
     setError(null);
     try {
@@ -24,7 +24,7 @@ export const useTradeActions = () => {
     } finally {
       setIsLoading(false);
     }
-  };
+  }, []);
 
   // Place an order
   const placeOrder = async (orderData: OrderFormData) => {
@@ -63,21 +63,24 @@ export const useTradeActions = () => {
   };
 
   // Cancel an order
-  const cancelOrder = async (orderId: string) => {
-    setIsLoading(true);
-    setError(null);
-    try {
-      await tradeService.cancelOrder(orderId);
-      await fetchOrders(); // Refresh orders after cancellation
-    } catch (err: any) {
-      setError(err.response?.data?.error || "Failed to cancel order");
-    } finally {
-      setIsLoading(false);
-    }
-  };
+  const cancelOrder = useCallback(
+    async (orderId: string) => {
+      setIsLoading(true);
+      setError(null);
+      try {
+        await tradeService.cancelOrder(orderId);
+        await fetchOrders(); // Refresh orders after cancellation
+      } catch (err: any) {
+        setError(err.response?.data?.error || "Failed to cancel order");
+      } finally {
+        setIsLoading(false);
+      }
+    },
+    [fetchOrders]
+  );
 
   // Cancel all orders
-  const cancelAllOrders = async () => {
+  const cancelAllOrders = useCallback(async () => {
     setIsLoading(true);
     setError(null);
     try {
@@ -88,7 +91,7 @@ export const useTradeActions = () => {
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [fetchOrders]);
 
   return {
     isLoading,

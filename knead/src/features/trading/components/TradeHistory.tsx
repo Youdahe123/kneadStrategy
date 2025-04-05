@@ -27,11 +27,13 @@ import {
   ChevronLeft,
   ChevronRight,
   Filter,
-  MoreHorizontal,
   ArrowUpRight,
   ArrowDownRight,
   RefreshCw,
   AlertCircle,
+  MoreVertical,
+  Eye,
+  X,
 } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import {
@@ -40,6 +42,7 @@ import {
   OrderResponse,
 } from "@/features/trading/types/TradeTypes";
 import { useTradeActions } from "@/features/trading/hooks/useTradeActions";
+import TradeDetailsModal from "./TradeDetails";
 
 export default function TradeHistory() {
   const {
@@ -55,6 +58,8 @@ export default function TradeHistory() {
   const [searchTerm, setSearchTerm] = useState("");
   const [filterSide, setFilterSide] = useState<FilterSide>("all");
   const [filterStatus, setFilterStatus] = useState<FilterStatus>("all");
+  const [selectedOrderId, setSelectedOrderId] = useState<string | undefined>();
+  const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
 
   const itemsPerPage = 5;
 
@@ -110,6 +115,11 @@ export default function TradeHistory() {
       const price = parseFloat(order.filled_avg_price || "0");
       return sum + qty * price;
     }, 0);
+  };
+
+  const viewTradeDetails = (orderId: string) => {
+    setSelectedOrderId(orderId);
+    setIsDetailsModalOpen(true);
   };
 
   return (
@@ -251,7 +261,11 @@ export default function TradeHistory() {
                 </TableHeader>
                 <TableBody>
                   {paginatedOrders.map((order) => (
-                    <TableRow key={order.id}>
+                    <TableRow
+                      key={order.id}
+                      className="cursor-pointer hover:bg-muted/50"
+                      onClick={() => viewTradeDetails(order.id)}
+                    >
                       <TableCell className="font-medium">
                         {order.symbol}
                       </TableCell>
@@ -304,35 +318,38 @@ export default function TradeHistory() {
                       </TableCell>
                       <TableCell>
                         <DropdownMenu>
-                          <DropdownMenuTrigger asChild>
+                          <DropdownMenuTrigger
+                            asChild
+                            onClick={(e) => e.stopPropagation()}
+                          >
                             <div>
-                              <Button
-                                variant="ghost"
-                                size="icon"
-                                className="h-8 w-8"
-                              >
-                                <MoreHorizontal className="h-4 w-4" />
+                              <Button variant="ghost" className="h-8 w-8 p-0">
+                                <span className="sr-only">Open menu</span>
+                                <MoreVertical className="h-4 w-4" />
                               </Button>
                             </div>
                           </DropdownMenuTrigger>
                           <DropdownMenuContent align="end">
                             <DropdownMenuItem
-                              onClick={() => {
-                                alert(
-                                  `Order details for ${
-                                    order.id
-                                  }: ${JSON.stringify(order)}`
-                                );
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                viewTradeDetails(order.id);
                               }}
                             >
-                              View Details
+                              <Eye className="mr-2 h-4 w-4" />
+                              <span>View Details</span>
                             </DropdownMenuItem>
-                            {(order.status === "new" ||
-                              order.status === "partially_filled") && (
+                            {["new", "accepted", "partially_filled"].includes(
+                              order.status
+                            ) && (
                               <DropdownMenuItem
-                                onClick={() => cancelOrder(order.id)}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  cancelOrder(order.id);
+                                }}
                               >
-                                Cancel Order
+                                <X className="mr-2 h-4 w-4" />
+                                <span>Cancel Order</span>
                               </DropdownMenuItem>
                             )}
                           </DropdownMenuContent>
@@ -433,6 +450,12 @@ export default function TradeHistory() {
           </CardContent>
         </Card>
       </div>
+
+      <TradeDetailsModal
+        isOpen={isDetailsModalOpen}
+        onClose={() => setIsDetailsModalOpen(false)}
+        orderId={selectedOrderId}
+      />
     </div>
   );
 }

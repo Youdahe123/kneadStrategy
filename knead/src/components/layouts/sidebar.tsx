@@ -6,6 +6,7 @@ import {
   History,
   LogOut,
   Puzzle,
+  Share,
   TrendingUp,
   User,
   Users,
@@ -21,7 +22,11 @@ import {
   SidebarGroupContent,
   SidebarMenuButton,
 } from "@/components/ui/sidebar";
-import { Collapsible, CollapsibleTrigger } from "@/components/ui/collapsible";
+import {
+  Collapsible,
+  CollapsibleTrigger,
+  CollapsibleContent,
+} from "@/components/ui/collapsible";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import {
   DropdownMenu,
@@ -101,58 +106,72 @@ export default function AppSidebar({
                 <ChevronDown className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-180" />
               </CollapsibleTrigger>
             </SidebarGroupLabel>
-            <SidebarGroupContent>
-              <div className="p-2 hover:bg-accent rounded-md">
-                <Link
-                  to="/dashboard/strategy-builder"
-                  className="flex items-center gap-2"
-                  onClick={() => handleTabClick("strategy-builder")}
-                >
-                  <Code2 className="h-4 w-4" />
-                  <span>Strategy Builder</span>
-                </Link>
-              </div>
-              <div className="p-2 hover:bg-accent rounded-md">
-                <Link
-                  to="/dashboard/backtesting"
-                  className="flex items-center gap-2"
-                  onClick={() => handleTabClick("backtesting")}
-                >
-                  <History className="h-4 w-4" />
-                  <span>Backtesting</span>
-                </Link>
-              </div>
-              <div className="p-2 hover:bg-accent rounded-md">
-                <Link
-                  to="/dashboard/block-trading"
-                  className="flex items-center gap-2"
-                  onClick={() => handleTabClick("block-trading")}
-                >
-                  <TrendingUp className="h-4 w-4" />
-                  <span>Block Trading</span>
-                </Link>
-              </div>
-              <div className="p-2 hover:bg-accent rounded-md">
-                <Link
-                  to="/dashboard/pre-built"
-                  className="flex items-center gap-2"
-                  onClick={() => handleTabClick("pre-built")}
-                >
-                  <BookOpen className="h-4 w-4" />
-                  <span>Pre-Built Strategies</span>
-                </Link>
-              </div>
-            </SidebarGroupContent>
+            <CollapsibleContent>
+              <SidebarGroupContent>
+                <div className="p-2 hover:bg-accent rounded-md">
+                  <Link
+                    to="/dashboard/strategy-builder"
+                    className="flex items-center gap-2"
+                    onClick={() => handleTabClick("strategy-builder")}
+                  >
+                    <Code2 className="h-4 w-4" />
+                    <span>Strategy Builder</span>
+                  </Link>
+                </div>
+                <div className="p-2 hover:bg-accent rounded-md">
+                  <Link
+                    to="/dashboard/backtesting"
+                    className="flex items-center gap-2"
+                    onClick={() => handleTabClick("backtesting")}
+                  >
+                    <History className="h-4 w-4" />
+                    <span>Backtesting</span>
+                  </Link>
+                </div>
+                <div className="p-2 hover:bg-accent rounded-md">
+                  <Link
+                    to="/dashboard/trade"
+                    className="flex items-center gap-2"
+                    onClick={() => handleTabClick("trade")}
+                  >
+                    <TrendingUp className="h-4 w-4" />
+                    <span>Trade</span>
+                  </Link>
+                </div>
+                <div className="p-2 hover:bg-accent rounded-md">
+                  <Link
+                    to="/dashboard/block-trading"
+                    className="flex items-center gap-2"
+                    onClick={() => handleTabClick("block-trading")}
+                  >
+                    <Puzzle className="h-4 w-4" />
+                    <span>Block Trading</span>
+                  </Link>
+                </div>
+                <div className="p-2 hover:bg-accent rounded-md">
+                  <Link
+                    to="/dashboard/pre-built"
+                    className="flex items-center gap-2"
+                    onClick={() => handleTabClick("pre-built")}
+                  >
+                    <BookOpen className="h-4 w-4" />
+                    <span>Pre-Built Strategies</span>
+                  </Link>
+                </div>
+              </SidebarGroupContent>
+            </CollapsibleContent>
           </SidebarGroup>
+        </Collapsible>
 
-          <Collapsible defaultOpen className="group/collapsible">
-            <SidebarGroup>
-              <SidebarGroupLabel asChild>
-                <CollapsibleTrigger className="text-sidebar-foreground hover:text-sidebar-foreground">
-                  Social
-                  <ChevronDown className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-180" />
-                </CollapsibleTrigger>
-              </SidebarGroupLabel>
+        <Collapsible defaultOpen className="group/collapsible">
+          <SidebarGroup>
+            <SidebarGroupLabel asChild>
+              <CollapsibleTrigger className="text-sidebar-foreground hover:text-sidebar-foreground">
+                Social
+                <ChevronDown className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-180" />
+              </CollapsibleTrigger>
+            </SidebarGroupLabel>
+            <CollapsibleContent>
               <SidebarGroupContent>
                 <div className="p-2 hover:bg-accent rounded-md">
                   <Link
@@ -170,22 +189,24 @@ export default function AppSidebar({
                     className="flex items-center gap-2"
                     onClick={() => handleTabClick("share")}
                   >
-                    <Puzzle className="h-4 w-4" />
+                    <Share className="h-4 w-4" />
                     <span>Share Strategies</span>
                   </Link>
                 </div>
               </SidebarGroupContent>
-            </SidebarGroup>
-          </Collapsible>
+            </CollapsibleContent>
+          </SidebarGroup>
+        </Collapsible>
 
-          <Collapsible defaultOpen className="group/collapsible">
-            <SidebarGroup>
-              <SidebarGroupLabel asChild>
-                <CollapsibleTrigger className="text-sidebar-foreground hover:text-sidebar-foreground">
-                  Account
-                  <ChevronDown className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-180" />
-                </CollapsibleTrigger>
-              </SidebarGroupLabel>
+        <Collapsible defaultOpen className="group/collapsible">
+          <SidebarGroup>
+            <SidebarGroupLabel asChild>
+              <CollapsibleTrigger className="text-sidebar-foreground hover:text-sidebar-foreground">
+                Account
+                <ChevronDown className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-180" />
+              </CollapsibleTrigger>
+            </SidebarGroupLabel>
+            <CollapsibleContent>
               <SidebarGroupContent>
                 <div className="p-2 hover:bg-accent rounded-md">
                   <Link
@@ -208,27 +229,32 @@ export default function AppSidebar({
                   </Link>
                 </div>
               </SidebarGroupContent>
-            </SidebarGroup>
-          </Collapsible>
+            </CollapsibleContent>
+          </SidebarGroup>
         </Collapsible>
       </SidebarContent>
       <SidebarFooter>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <SidebarMenuButton className="w-full">
-              <div className="flex items-center gap-2">
-                <Avatar className="h-8 w-8">
-                  <AvatarImage src={user?.picture} alt={user?.name || "User"} />
-                  <AvatarFallback>{getInitials()}</AvatarFallback>
-                </Avatar>
-                <div className="flex flex-col items-start">
-                  <span className="text-sm font-medium">{user?.name}</span>
-                  <span className="text-xs text-muted-foreground">
-                    {user?.email}
-                  </span>
+            <button className="w-full appearance-none bg-transparent border-none p-0 m-0 cursor-pointer">
+              <SidebarMenuButton className="w-full">
+                <div className="flex items-center gap-2">
+                  <Avatar className="h-8 w-8">
+                    <AvatarImage
+                      src={user?.picture}
+                      alt={user?.name || "User"}
+                    />
+                    <AvatarFallback>{getInitials()}</AvatarFallback>
+                  </Avatar>
+                  <div className="flex flex-col items-start">
+                    <span className="text-sm font-medium">{user?.name}</span>
+                    <span className="text-xs text-muted-foreground">
+                      {user?.email}
+                    </span>
+                  </div>
                 </div>
-              </div>
-            </SidebarMenuButton>
+              </SidebarMenuButton>
+            </button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-56">
             <DropdownMenuItem asChild>
