@@ -1,8 +1,8 @@
 import express from 'express';
 import mysql from 'mysql2/promise';
 import cors from 'cors';
-import crypto from 'crypto';
 import { RedisService } from '../services/redisService';
+import jwt from 'jsonwebtoken';
 
 export const router = express.Router();
 
@@ -18,10 +18,6 @@ const pool = mysql.createPool({
   connectionLimit: 15,
   queueLimit: 0
 });
-
-const hashToken = (token: string): string => {
-  return crypto.createHash('sha256').update(token).digest('hex');
-};
 
 router.post('/check-or-create', async (req, res) => {
   const { email } = req.body;
@@ -49,6 +45,19 @@ router.post('/check-or-create', async (req, res) => {
         });
       }
 
+      // User doesn't exist, create new user with just email until we can get KYC approval from Alpaca and insert their alpaca_id
+      const [result] = await connection.execute(
+        'INSERT INTO users (username) VALUES (?)',
+        [email]
+      ) as [any, any];
+
+      console.log('New user created:', email);
+      return res.json({
+        success: true,
+        message: 'User created successfully',
+        alpacaId: null
+      });
+
     } finally {
       connection.release();
     }
@@ -66,6 +75,10 @@ router.post('/store-token', async (req, res) => {
   }
 
   try {
+    // Debug: Log token contents
+    const decodedToken = jwt.decode(token);
+    console.log('[Debug] Token contents:', JSON.stringify(decodedToken, null, 2));
+    
     const redisService = RedisService.getInstance();
     await redisService.storeTokenMapping(token, alpacaId);
     
@@ -77,6 +90,34 @@ router.post('/store-token', async (req, res) => {
   } catch (error) {
     console.error('Error storing token mapping:', error);
     res.status(500).json({ error: 'Failed to store token mapping' });
+  }
+});
+
+router.post('/get-old-token-mapping', async (req, res) => {
+  const { token } = req.body;
+
+  if (!token) {
+    return res.status(400).json({ error: 'Token is required' });
+  }
+
+  try {
+    const redisService = RedisService.getInstance();
+    const alpacaId = await redisService.getAlpacaIdFromSpecificToken(token);
+    
+    if (!alpacaId) {
+      return res.status(404).json({ 
+        success: false,
+        error: 'No mapping found for token'
+      });
+    }
+
+    res.json({ 
+      success: true, 
+      alpacaId
+    });
+  } catch (error) {
+    console.error('Error getting old token mapping:', error);
+    res.status(500).json({ error: 'Failed to get token mapping' });
   }
 });
 
@@ -105,26 +146,100 @@ router.get('/alpaca-id', async (req, res) => {
   const authHeader = req.headers.authorization;
   
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
-    return res.status(401).json({ error: 'Bearer token is required' });
+    return res.status(401).json({ error: 'Authentication required' });
   }
 
   const token = authHeader.split(' ')[1];
+  const redisService = RedisService.getInstance();
 
   try {
-    const redisService = RedisService.getInstance();
-    const alpacaId = await redisService.getAlpacaIdFromToken(token);
+    console.log('\n[DEBUG] Starting alpaca_id resolution for token...');
+    
+    // First try to get alpaca_id from current token
+    let alpacaId = await redisService.getAlpacaIdFromToken(token);
+    console.log('[DEBUG] Direct token mapping result:', {
+      found: !!alpacaId,
+      alpacaId: alpacaId || 'not found'
+    });
     
     if (!alpacaId) {
-      return res.status(404).json({ error: 'Alpaca ID not found for token' });
+      // Decode token to get email
+      const decodedToken = jwt.decode(token) as any;
+      const email = decodedToken?.email;
+
+      if (!email) {
+        console.log('[DEBUG] No email found in token');
+        return res.status(401).json({ error: 'Authentication required' });
+      }
+
+      console.log('[DEBUG] Attempting permanent user mapping lookup for email:', email);
+      
+      // Try to get alpaca_id from permanent user mapping first
+      alpacaId = await redisService.getAlpacaIdFromEmail(email);
+      console.log('[DEBUG] Permanent user mapping result:', {
+        found: !!alpacaId,
+        alpacaId: alpacaId || 'not found'
+      });
+
+      // If not in permanent mapping, fall back to database
+      if (!alpacaId) {
+        console.log('[DEBUG] Falling back to database lookup');
+        const connection = await pool.getConnection();
+        
+        try {
+          // Look up user by email
+          const [users] = await connection.execute(
+            'SELECT username, alpaca_id FROM users WHERE username = ?',
+            [email]
+          ) as [any[], any];
+
+          if (users.length > 0 && users[0].alpaca_id) {
+            alpacaId = users[0].alpaca_id;
+            console.log('[DEBUG] Database lookup result:', {
+              found: true,
+              alpacaId
+            });
+            
+            // Store both token mapping and permanent user mapping
+            if (alpacaId) {
+              await redisService.storeTokenMapping(token, alpacaId, email);
+              console.log('[DEBUG] Stored new mappings in Redis');
+            }
+          } else {
+            console.log('[DEBUG] User not found in database or no alpaca_id');
+          }
+        } finally {
+          connection.release();
+        }
+      } else {
+        // If found in permanent mapping, just store the token mapping
+        if (alpacaId) {
+          await redisService.storeTokenMapping(token, alpacaId);
+          console.log('[DEBUG] Stored token mapping from permanent user mapping');
+        }
+      }
     }
+
+    if (!alpacaId) {
+      console.log('[DEBUG] No alpaca_id found through any method');
+      return res.status(404).json({ 
+        success: false,
+        error: 'Account setup required' 
+      });
+    }
+
+    console.log('[DEBUG] Final resolution successful:', {
+      alpacaId,
+      source: alpacaId ? 'Found' : 'Not Found'
+    });
 
     res.json({ 
       success: true, 
       alpacaId
     });
   } catch (error) {
-    console.error('Error retrieving alpaca ID:', error);
-    res.status(500).json({ error: 'Failed to retrieve alpaca ID' });
+    console.error('[DEBUG] Error in alpaca_id resolution:', error);
+    res.status(500).json({ error: 'Internal server error' });
   }
 });
 
