@@ -49,6 +49,19 @@ router.post('/check-or-create', async (req, res) => {
         });
       }
 
+      // User doesn't exist, create new user with just email until we can get KYC approval from Alpaca and insert their alpaca_id
+      const [result] = await connection.execute(
+        'INSERT INTO users (username) VALUES (?)',
+        [email]
+      ) as [any, any];
+
+      console.log('New user created:', email);
+      return res.json({
+        success: true,
+        message: 'User created successfully',
+        alpacaId: null
+      });
+
     } finally {
       connection.release();
     }
