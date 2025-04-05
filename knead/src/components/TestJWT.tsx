@@ -1,7 +1,24 @@
 import { useAuth0 } from '@auth0/auth0-react';
+import { useState, useCallback } from 'react';
 
 export const TestJWT = () => {
   const { isAuthenticated, getAccessTokenSilently, getIdTokenClaims } = useAuth0();
+  const [cachedToken, setCachedToken] = useState<string | null>(null);
+  const [lastTokenTime, setLastTokenTime] = useState<number>(0);
+
+  const getToken = useCallback(async () => {
+    const now = Date.now();
+    // Only get a new token if we don't have one or if it's been more than 50 seconds
+    if (!cachedToken || now - lastTokenTime > 50000) {
+      const newToken = await getAccessTokenSilently();
+      setCachedToken(newToken);
+      console.log("HAD TO MAKE NEW TOKEN IN MAPPING")
+      setLastTokenTime(now);
+      return newToken;
+    }
+    console.log("CACHED TOKEN STAYED")
+    return cachedToken;
+  }, [cachedToken, lastTokenTime, getAccessTokenSilently]);
 
   const fetchAlpacaId = async (token: string) => {
     try {
@@ -73,7 +90,8 @@ export const TestJWT = () => {
     }
 
     try {
-      const token = await getAccessTokenSilently();
+      const token = await getToken();
+      console.log('Using token from:', new Date(lastTokenTime).toISOString());
       
       // First attempt to get alpaca ID using access token
       let { response, data } = await fetchAlpacaId(token);
@@ -97,6 +115,8 @@ export const TestJWT = () => {
       }
     } catch (error) {
       console.error('An error occurred during authentication');
+      // Clear cached token on error
+      setCachedToken(null);
     }
   };
 
