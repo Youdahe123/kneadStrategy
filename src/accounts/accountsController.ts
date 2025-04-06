@@ -1,5 +1,5 @@
 import { Route, Controller, Post, Get, Body } from "tsoa";
-import { Account, AccountDetails, Asset } from "./accountModel";
+import { Account, AccountDetails, Asset } from "./accountsModel";
 import {
   AccountsService,
   AccountCreationParams,

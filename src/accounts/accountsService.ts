@@ -5,7 +5,7 @@ import {
   Account,
   AccountDetails,
   Asset,
-} from "./accountModel";
+} from "./accountsModel";
 import axios, { AxiosResponse } from "axios";
 import { AlpacaBrokerClient } from "../alpacaBrokerClient";
 import { isNotEmpty, IsInt } from "class-validator";
