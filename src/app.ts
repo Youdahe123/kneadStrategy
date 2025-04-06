@@ -3,7 +3,6 @@ import cors from "cors";
 import "reflect-metadata";
 import { router as traderRoutes } from "./routes/trader";
 import { router as marketRoutes } from "./routes/market";
-import { router as clockRoutes } from "./routes/clock";
 import { router as authenticationRoutes } from "./routes/authentication";
 import swaggerUi from "swagger-ui-express";
 import swaggerDocument from "../build/swagger.json";
@@ -17,7 +16,6 @@ app.use(json());
 
 app.use("/trader", traderRoutes);
 app.use("/market", marketRoutes);
-app.use("/clock", clockRoutes);
 app.use("/auth", authenticationRoutes);
 
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
