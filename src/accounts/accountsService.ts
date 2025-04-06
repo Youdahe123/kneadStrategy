@@ -4,11 +4,10 @@ import {
   Agreement,
   Account,
   AccountDetails,
-  Asset,
 } from "./accountsModel";
+import { Asset } from "../assets/assetsModel";
 import axios, { AxiosResponse } from "axios";
 import { AlpacaBrokerClient } from "../alpacaBrokerClient";
-import { isNotEmpty, IsInt } from "class-validator";
 
 export interface AccountCreationParams {
   contact: Contact;
@@ -46,6 +45,7 @@ export class AccountsService {
   public async closeAccount(
     closeAccountRequestBody: AccountClosingParams,
   ): Promise<Account> {
+    const { account_id } = closeAccountRequestBody;
     const CLOSE_ACCOUNT: string = `https://broker-api.sandbox.alpaca.markets/v1/accounts/${account_id}/actions/close`;
 
     const { keyId, secretKey } = this.alpacaClient.getCredentials();

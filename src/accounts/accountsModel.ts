@@ -483,21 +483,3 @@ enum AssetAttribute {
   HAS_OPTIONS = "has_options",
   OPTIONS_LATE_CLOSE = "options_late_close",
 }
-
-export interface Asset {
-  id: string;
-  class: AssetClass;
-  exchange: StockExchange | CryptoExchange;
-  symbol: string;
-  name: string;
-  status: AssetStatus;
-  tradable: boolean;
-  marginable: boolean;
-  shortable: boolean;
-  easy_to_borrow: boolean;
-  fractionable: boolean;
-  maintenance_margin_requirement?: number;
-  margin_requirement_long?: string;
-  margin_requirement_short?: string;
-  attributes?: AssetAttribute[];
-}
