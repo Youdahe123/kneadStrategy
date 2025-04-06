@@ -62,8 +62,8 @@ export class AssetsService {
   public async getAssets(
     status: AssetStatus,
     asset_class: AssetClass,
-  ): Promise<Asset> {
-    const response: AxiosResponse<Asset> = await this.alpacaClient[
+  ): Promise<Asset[]> {
+    const response: AxiosResponse<Asset[]> = await this.alpacaClient[
       "alpaca"
     ].getAssets({
       status: status,
