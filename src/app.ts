@@ -3,7 +3,6 @@ import cors from "cors";
 import "reflect-metadata";
 import { router as traderRoutes } from "./routes/trader";
 import { router as marketRoutes } from "./routes/market";
-import { router as assetsRoutes } from "./routes/assets";
 import { router as clockRoutes } from "./routes/clock";
 import { router as authenticationRoutes } from "./routes/authentication";
 import swaggerUi from "swagger-ui-express";
@@ -18,7 +17,6 @@ app.use(json());
 
 app.use("/trader", traderRoutes);
 app.use("/market", marketRoutes);
-app.use("/assets", assetsRoutes); // wont be using this because its for single traders, not broker controlled traders
 app.use("/clock", clockRoutes);
 app.use("/auth", authenticationRoutes);
 
