@@ -10,8 +10,9 @@ export enum OptionContractStatus {
 }
 
 export enum AssetClass {
-  US_EQUITY = "US_EQUITY",
-  CRYPTO = "CRYPTO",
+  US_EQUITY = "us_equity",
+  CRYPTO = "crypto",
+  US_OPTION = "us_option",
 }
 
 enum CryptoExchange {
