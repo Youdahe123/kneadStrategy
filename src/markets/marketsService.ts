@@ -14,7 +14,7 @@ export interface GetMarketAuctionsPathParams {
   symbol: string;
 }
 
-enum AuctionsSortType {
+export enum AuctionsSortType {
   ASCENDING = "asc",
   DESCENDING = "desc",
 }

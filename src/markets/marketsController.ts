@@ -1,9 +1,10 @@
 import { Route, Controller, Post, Get, Body, Query, Path } from "tsoa";
-import { AuctionsSortType, MarketAuctions } from "./marketsModel";
+import { MarketAuctions } from "./marketsModel";
 import {
   GetMarketAuctionsPathParams,
   GetMarketAuctionsQuery,
   MarketsService,
+  AuctionsSortType,
 } from "./marketsService";
 
 @Route("market")
