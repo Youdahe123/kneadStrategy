@@ -75,7 +75,7 @@ export interface GetAllMarketBarsQuery {
   currency?: string;
 }
 
-export type GetLatestBarsQuery = GetLatestMarketQuotesQuery;
+export type GetMarketLatestBarsQuery = GetLatestMarketQuotesQuery;
 
 enum GetMarketConditionsPathParamsTickType {
   TRADE = "trade",
@@ -162,7 +162,7 @@ export class MarketsService {
   }
 
   public async getLatestBars(
-    getLatestBarsQuery: GetLatestBarsQuery,
+    getLatestBarsQuery: GetMarketLatestBarsQuery,
   ): Promise<Partial<MarketBars>> {
     const credentials = this.alpacaClient.getCredentials();
 
