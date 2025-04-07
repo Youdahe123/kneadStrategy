@@ -1,7 +1,7 @@
 import Alpaca from "@alpacahq/alpaca-trade-api";
 import fs from "fs";
 import axios from "axios";
-import { GetMarketBarsQuery, MarketBars } from "./markets/marketsModel";
+import { GetAllMarketBarsQuery } from "./markets/marketsService";
 
 export class AlpacaTraderClient {
   private static instance: AlpacaTraderClient;
@@ -108,7 +108,7 @@ export class AlpacaTraderClient {
     sort,
     feed,
     currency,
-  }: GetMarketBarsQuery) {
+  }: GetAllMarketBarsQuery) {
     try {
       const bars = this.alpaca.getBarsV2(symbol, {
         timeframe,
