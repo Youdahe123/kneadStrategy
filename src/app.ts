@@ -2,7 +2,6 @@ import express, { json } from "express";
 import cors from "cors";
 import "reflect-metadata";
 import { router as traderRoutes } from "./routes/trader";
-import { router as marketRoutes } from "./routes/market";
 import { router as authenticationRoutes } from "./routes/authentication";
 import swaggerUi from "swagger-ui-express";
 import swaggerDocument from "../build/swagger.json";
@@ -15,7 +14,6 @@ app.use(cors());
 app.use(json());
 
 app.use("/trader", traderRoutes);
-app.use("/market", marketRoutes);
 app.use("/auth", authenticationRoutes);
 
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));

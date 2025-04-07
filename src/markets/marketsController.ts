@@ -6,7 +6,7 @@ import {
   MarketsService,
 } from "./marketsService";
 
-@Route("clocks")
+@Route("market")
 export class MarketsController extends Controller {
   @Get("/{symbol}/auctions")
   public async getMarketAuctions(

@@ -19,7 +19,7 @@ import {
   GetOptionSnapshotQuery,
 } from "./assetsService";
 
-@Route("assets")
+@Route("asset")
 export class AssetsController extends Controller {
   @Get()
   public async getAssets(
