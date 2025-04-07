@@ -113,7 +113,7 @@ export interface OptionContract {
   created_at: string;
 }
 
-export enum FeedType {
+export enum AssetsFeedType {
   OPRA = "opra",
   SIP = "sip",
 }

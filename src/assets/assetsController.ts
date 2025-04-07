@@ -7,7 +7,7 @@ import {
   OptionStyle,
   OptionContract,
   OptionChain,
-  FeedType,
+  AssetsFeedType,
   OptionSnapshot,
   OptionContractStatus,
 } from "./assetsModel";
@@ -25,7 +25,7 @@ export class AssetsController extends Controller {
   public async getAssets(
     @Query() status: AssetStatus,
     @Query() asset_class: AssetClass,
-  ): Promise<Asset> {
+  ): Promise<Asset[]> {
     return new AssetsService().getAssets(status, asset_class);
   }
 
@@ -73,7 +73,7 @@ export class AssetsController extends Controller {
   @Get("/options/chain/{underlying_symbol}")
   public async getOptionChain(
     @Path() underlying_symbol: string,
-    @Query() feed?: FeedType,
+    @Query() feed?: AssetsFeedType,
     @Query() limit?: number,
     @Query() updated_since?: string, // ISO 8601: YYYY-MM-DDTHH:mm:ssZ
     @Query() page_token?: string,
@@ -108,7 +108,7 @@ export class AssetsController extends Controller {
   @Get("/options/snapshots")
   public async getOptionSnapshots(
     @Query() symbols: string,
-    @Query() feed?: FeedType,
+    @Query() feed?: AssetsFeedType,
     @Query() updated_since?: string,
     @Query() limit?: number,
     @Query() page_token?: string,

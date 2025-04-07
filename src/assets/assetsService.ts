@@ -6,7 +6,7 @@ import {
   OptionChain,
   OptionType,
   OptionStyle,
-  FeedType,
+  AssetsFeedType,
   OptionSnapshot,
   OptionContractStatus,
 } from "./assetsModel";
@@ -36,7 +36,7 @@ export interface GetOptionChainPathParams {
 }
 
 export interface GetOptionChainQuery {
-  feed?: FeedType;
+  feed?: AssetsFeedType;
   limit?: number;
   updated_since?: string; // ISO 8601: YYYY-MM-DDTHH:mm:ssZ
   page_token?: string;
@@ -50,7 +50,7 @@ export interface GetOptionChainQuery {
 
 export interface GetOptionSnapshotQuery {
   symbols: string; // comma-separated contract symbols (max 100)
-  feed?: FeedType;
+  feed?: AssetsFeedType;
   updated_since?: string; // RFC-3339 (e.g., '2023-04-06T12:00:00Z')
   limit?: number; // max snapshots per page, default 100
   page_token?: string;
