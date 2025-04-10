@@ -18,6 +18,7 @@ import { Route as onboardingTermsImport } from './routes/(onboarding)/terms'
 import { Route as onboardingSignupImport } from './routes/(onboarding)/signup'
 import { Route as onboardingPrivacyImport } from './routes/(onboarding)/privacy'
 import { Route as onboardingLoginImport } from './routes/(onboarding)/login'
+import { Route as onboardingKycImport } from './routes/(onboarding)/kyc'
 import { Route as onboardingForgotPasswordImport } from './routes/(onboarding)/forgot-password'
 import { Route as DashboardsocialShareImport } from './routes/dashboard/(social)/share'
 import { Route as DashboardsocialCommunityImport } from './routes/dashboard/(social)/community'
@@ -70,6 +71,12 @@ const onboardingPrivacyRoute = onboardingPrivacyImport.update({
 const onboardingLoginRoute = onboardingLoginImport.update({
   id: '/(onboarding)/login',
   path: '/login',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const onboardingKycRoute = onboardingKycImport.update({
+  id: '/(onboarding)/kyc',
+  path: '/kyc',
   getParentRoute: () => rootRoute,
 } as any)
 
@@ -152,6 +159,13 @@ declare module '@tanstack/react-router' {
       path: '/forgot-password'
       fullPath: '/forgot-password'
       preLoaderRoute: typeof onboardingForgotPasswordImport
+      parentRoute: typeof rootRoute
+    }
+    '/(onboarding)/kyc': {
+      id: '/(onboarding)/kyc'
+      path: '/kyc'
+      fullPath: '/kyc'
+      preLoaderRoute: typeof onboardingKycImport
       parentRoute: typeof rootRoute
     }
     '/(onboarding)/login': {
@@ -297,6 +311,7 @@ const DashboardLayoutRouteWithChildren = DashboardLayoutRoute._addFileChildren(
 export interface FileRoutesByFullPath {
   '/dashboard': typeof DashboardLayoutRouteWithChildren
   '/forgot-password': typeof onboardingForgotPasswordRoute
+  '/kyc': typeof onboardingKycRoute
   '/login': typeof onboardingLoginRoute
   '/privacy': typeof onboardingPrivacyRoute
   '/signup': typeof onboardingSignupRoute
@@ -316,6 +331,7 @@ export interface FileRoutesByFullPath {
 
 export interface FileRoutesByTo {
   '/forgot-password': typeof onboardingForgotPasswordRoute
+  '/kyc': typeof onboardingKycRoute
   '/login': typeof onboardingLoginRoute
   '/privacy': typeof onboardingPrivacyRoute
   '/signup': typeof onboardingSignupRoute
@@ -337,6 +353,7 @@ export interface FileRoutesById {
   __root__: typeof rootRoute
   '/dashboard': typeof DashboardLayoutRouteWithChildren
   '/(onboarding)/forgot-password': typeof onboardingForgotPasswordRoute
+  '/(onboarding)/kyc': typeof onboardingKycRoute
   '/(onboarding)/login': typeof onboardingLoginRoute
   '/(onboarding)/privacy': typeof onboardingPrivacyRoute
   '/(onboarding)/signup': typeof onboardingSignupRoute
@@ -359,6 +376,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/dashboard'
     | '/forgot-password'
+    | '/kyc'
     | '/login'
     | '/privacy'
     | '/signup'
@@ -377,6 +395,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/forgot-password'
+    | '/kyc'
     | '/login'
     | '/privacy'
     | '/signup'
@@ -396,6 +415,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/dashboard'
     | '/(onboarding)/forgot-password'
+    | '/(onboarding)/kyc'
     | '/(onboarding)/login'
     | '/(onboarding)/privacy'
     | '/(onboarding)/signup'
@@ -417,6 +437,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   DashboardLayoutRoute: typeof DashboardLayoutRouteWithChildren
   onboardingForgotPasswordRoute: typeof onboardingForgotPasswordRoute
+  onboardingKycRoute: typeof onboardingKycRoute
   onboardingLoginRoute: typeof onboardingLoginRoute
   onboardingPrivacyRoute: typeof onboardingPrivacyRoute
   onboardingSignupRoute: typeof onboardingSignupRoute
@@ -427,6 +448,7 @@ export interface RootRouteChildren {
 const rootRouteChildren: RootRouteChildren = {
   DashboardLayoutRoute: DashboardLayoutRouteWithChildren,
   onboardingForgotPasswordRoute: onboardingForgotPasswordRoute,
+  onboardingKycRoute: onboardingKycRoute,
   onboardingLoginRoute: onboardingLoginRoute,
   onboardingPrivacyRoute: onboardingPrivacyRoute,
   onboardingSignupRoute: onboardingSignupRoute,
@@ -446,6 +468,7 @@ export const routeTree = rootRoute
       "children": [
         "/dashboard",
         "/(onboarding)/forgot-password",
+        "/(onboarding)/kyc",
         "/(onboarding)/login",
         "/(onboarding)/privacy",
         "/(onboarding)/signup",
@@ -470,6 +493,9 @@ export const routeTree = rootRoute
     },
     "/(onboarding)/forgot-password": {
       "filePath": "(onboarding)/forgot-password.tsx"
+    },
+    "/(onboarding)/kyc": {
+      "filePath": "(onboarding)/kyc.tsx"
     },
     "/(onboarding)/login": {
       "filePath": "(onboarding)/login.tsx"

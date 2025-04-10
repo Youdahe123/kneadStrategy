@@ -60,7 +60,7 @@ export default function SignUpForm() {
       setSuccess(true);
       setError("");
       setTimeout(() => {
-        navigate({ to: "/login" });
+        navigate({ to: "/kyc" });
       }, 2000);
     } catch (err) {
       console.error("Error signing up:", err);
@@ -103,7 +103,7 @@ export default function SignUpForm() {
                 <CheckCircle2 className="h-4 w-4" />
                 <AlertTitle>Success!</AlertTitle>
                 <AlertDescription>
-                  Account created successfully. Redirecting to login...
+                  Account created successfully. Redirecting to KYC...
                 </AlertDescription>
               </Alert>
             )}

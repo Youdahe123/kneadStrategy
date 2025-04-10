@@ -4,6 +4,7 @@ import AppSidebar from "@/components/layouts/sidebar";
 import Navbar from "@/components/layouts/navbar";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import ProtectedRoute from "@/features/auth/components/ProtectedRoute";
+import { KycGuard } from "@/components/kyc/KycGuard";
 
 export const Route = createFileRoute("/dashboard")({
   component: DashboardLayout,
@@ -41,23 +42,24 @@ function DashboardLayout() {
   };
 
   return (
-    <ProtectedRoute>
-      <SidebarProvider>
-        <div className="flex w-full min-h-screen bg-background">
-          <AppSidebar
-            activeTab={activeTab}
-            setActiveTab={handleTabChange}
-            isOpen={isSidebarOpen}
-            setIsOpen={setIsSidebarOpen}
-          />
-          <div className="flex w-full flex-col min-h-screen">
-            <Navbar />
-            <main className="w-full h-full flex flex-col items-center overflow-auto">
-              <Outlet />
-            </main>
+    <KycGuard>
+      <ProtectedRoute>
+        <SidebarProvider>
+          <div className="flex w-full min-h-screen bg-background">
+            <AppSidebar
+              setActiveTab={handleTabChange}
+              isOpen={isSidebarOpen}
+              setIsOpen={setIsSidebarOpen}
+            />
+            <div className="flex w-full flex-col min-h-screen">
+              <Navbar />
+              <main className="w-full h-full flex flex-col items-center overflow-auto">
+                <Outlet />
+              </main>
+            </div>
           </div>
-        </div>
-      </SidebarProvider>
-    </ProtectedRoute>
+        </SidebarProvider>
+      </ProtectedRoute>
+    </KycGuard>
   );
 }
