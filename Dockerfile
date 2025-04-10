@@ -13,4 +13,4 @@ RUN npm run build
 
 EXPOSE 3001
 
-RUN npm start
+CMD ["node", "dist/src/server.js"]
