@@ -31,7 +31,7 @@ export class AssetsController extends Controller {
   }
 
   @Get("{symbol}")
-  public async getAsset(@Path() symbol: AssetStatus): Promise<Asset> {
+  public async getAsset(@Path() symbol: string): Promise<Asset> {
     return new AssetsService().getAsset(symbol);
   }
 
