@@ -1,4 +1,4 @@
-import { Route, Controller, Post, Get, Body } from "tsoa";
+import { Route, Controller, Post, Get, Body, Tags } from "tsoa";
 import { Account, AccountDetails } from "./accountsModel";
 import { Asset } from "../assets/assetsModel";
 import {
@@ -8,6 +8,7 @@ import {
 } from "./accountsService";
 
 @Route("account")
+@Tags("Broker Account")
 export class AccountsController extends Controller {
   @Post("/createAccount")
   public async createAccount(

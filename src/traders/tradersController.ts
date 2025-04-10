@@ -1,4 +1,14 @@
-import { Route, Controller, Post, Get, Delete, Body, Query, Path } from "tsoa";
+import {
+  Route,
+  Controller,
+  Post,
+  Get,
+  Delete,
+  Body,
+  Query,
+  Path,
+  Tags,
+} from "tsoa";
 import {
   TraderOrder,
   TraderPosition,
@@ -37,6 +47,7 @@ import {
 } from "./tradersService";
 
 @Route("trader")
+@Tags("Trader")
 export class TradersController extends Controller {
   @Post("{account_id}/orders")
   public async createOrder(

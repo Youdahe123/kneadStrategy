@@ -1,4 +1,4 @@
-import { Route, Controller, Post, Get, Body, Query, Path } from "tsoa";
+import { Route, Controller, Post, Get, Body, Query, Path, Tags } from "tsoa";
 import { MarketAuctions } from "./marketsModel";
 import {
   GetMarketAuctionsPathParams,
@@ -8,6 +8,7 @@ import {
 } from "./marketsService";
 
 @Route("market")
+@Tags("Market")
 export class MarketsController extends Controller {
   @Get("/{symbol}/auctions")
   public async getMarketAuctions(

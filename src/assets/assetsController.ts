@@ -1,4 +1,4 @@
-import { Route, Controller, Post, Get, Body, Query, Path } from "tsoa";
+import { Route, Controller, Post, Get, Body, Query, Path, Tags } from "tsoa";
 import {
   Asset,
   AssetStatus,
@@ -20,6 +20,7 @@ import {
 } from "./assetsService";
 
 @Route("asset")
+@Tags("Asset")
 export class AssetsController extends Controller {
   @Get()
   public async getAssets(
