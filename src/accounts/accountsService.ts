@@ -110,4 +110,29 @@ export class AccountsService {
     console.log("Broker accounts assets:", response.data);
     return response.data;
   }
+
+  public async getAccountKYCStatus(account_id: string): Promise<Account> {
+    try {
+      const { keyId, secretKey } = this.alpacaClient.getCredentials();
+      
+      const response: AxiosResponse<Account> = await axios.get(
+        `https://broker-api.sandbox.alpaca.markets/v1/accounts/${account_id}`,
+        {
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Basic ${Buffer.from(`${keyId}:${secretKey}`).toString("base64")}`,
+          },
+        },
+      );
+
+      console.log("Account KYC Status:", response.data);
+      return response.data;
+    } catch (error: any) {
+      console.error(
+        "Alpaca API Error:",
+        error.response?.data || error.message
+      );
+      throw error;
+    }
+  }
 }

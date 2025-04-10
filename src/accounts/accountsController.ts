@@ -1,4 +1,4 @@
-import { Route, Controller, Post, Get, Body, Tags } from "tsoa";
+import { Route, Controller, Post, Get, Body, Path, Tags } from "tsoa";
 import { Account, AccountDetails } from "./accountsModel";
 import { Asset } from "../assets/assetsModel";
 import {
@@ -37,5 +37,12 @@ export class AccountsController extends Controller {
   @Get("/brokerAssets")
   public async getBrokerAssets(): Promise<Asset[]> {
     return new AccountsService().getBrokerAssets();
+  }
+
+  @Get("/{account_id}/kyc")
+  public async getAccountKYCStatus(
+    @Path() account_id: string
+  ): Promise<Account> {
+    return new AccountsService().getAccountKYCStatus(account_id);
   }
 }
