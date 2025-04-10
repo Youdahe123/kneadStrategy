@@ -1,17 +1,15 @@
 {
   "compilerOptions": {
     "outDir": "./dist",
-    "rootDir": "./src",
     "module": "CommonJS",
     "target": "ESNext",
-    "lib": ["ESNext"],
-    "strict": true,
     "esModuleInterop": true,
     "moduleResolution": "node",
-    "types": ["node", "express"],
-    "typeRoots": ["./node_modules/@types"],
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "resolveJsonModule": true
   },
-  
-  "include": ["src/**/*", "src/types.d.ts"]
+  "include": ["src/**/*"],
+  "exclude": ["build/**/*"]
 }

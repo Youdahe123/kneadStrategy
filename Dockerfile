@@ -1,4 +1,4 @@
-FROM node:16-bullseye
+FROM node:22.14-bullseye
 
 WORKDIR /app
 
@@ -13,5 +13,4 @@ RUN npm run build
 
 EXPOSE 3001
 
-CMD ["node", "dist/server.js"]
-
+CMD ["node", "dist/src/server.js"]
