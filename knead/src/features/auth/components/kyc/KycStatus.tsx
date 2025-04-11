@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { CircleDashed, CircleCheck, CircleX } from "lucide-react";
 import {
   Card,
@@ -8,7 +8,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { useAuth } from "@/features/auth";
+import { useAuthSession } from "@/features/auth";
 import { AccountStatusType } from "@/types/account";
 
 interface KycStatusResponse {
@@ -26,15 +26,37 @@ interface KycStatusResponse {
 export function KycStatus() {
   const [status, setStatus] = useState<KycStatusResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const { getToken, isAuthenticated, loading } = useAuth();
+  const {
+    getToken,
+    fetchAlpacaId,
+    verifyOrSetup,
+    alpacaId: currentAlpacaId,
+  } = useAuthSession();
+  const isVerifiedRef = useRef(false);
 
   useEffect(() => {
     const fetchStatus = async () => {
-      if (!isAuthenticated || loading) {
-        return;
-      }
-
       try {
+        // First try to use the current Alpaca ID from state
+        if (currentAlpacaId) {
+          console.log(
+            "[KYC Status] Using existing Alpaca ID:",
+            currentAlpacaId
+          );
+          const token = await getToken();
+          await fetchKycStatus(token, currentAlpacaId);
+          return;
+        }
+
+        // If no current Alpaca ID, verify or setup the session
+        if (!isVerifiedRef.current) {
+          const isVerified = await verifyOrSetup();
+          if (!isVerified) {
+            throw new Error("Failed to verify user session");
+          }
+          isVerifiedRef.current = true;
+        }
+
         const token = await getToken();
         console.log(
           "[KYC Status] Got token:",
@@ -45,86 +67,13 @@ export function KycStatus() {
           throw new Error("No authentication token available");
         }
 
-        // First, get the account ID
-        console.log("[KYC Status] Making request to /account/details");
-        const accountResponse = await fetch(
-          "http://localhost:3001/account/details/",
-          {
-            method: "GET",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: `Bearer ${token}`,
-            },
-          }
-        );
-
-        console.log(
-          "[KYC Status] Account response status:",
-          accountResponse.status
-        );
-
-        if (!accountResponse.ok) {
-          const responseText = await accountResponse.json();
-          console.error("[KYC Status] Error response:", responseText);
-
-          let errorMessage;
-          try {
-            const errorData = JSON.parse(responseText);
-            errorMessage =
-              errorData.message || "Failed to fetch account details";
-          } catch (e) {
-            console.error("[KYC Status] Error parsing JSON:", e);
-            errorMessage = `Failed to fetch account details (${accountResponse.status})`;
-          }
-
-          throw new Error(errorMessage);
+        // Fetch the Alpaca ID
+        const { success, alpacaId } = await fetchAlpacaId();
+        if (!success || !alpacaId) {
+          throw new Error("No Alpaca ID found");
         }
 
-        const accountData = await accountResponse.json();
-        console.log("[KYC Status] Account data:", accountData);
-
-        if (!accountData.id) {
-          throw new Error("No account ID found in response");
-        }
-
-        // Then fetch the KYC status using the account ID
-        console.log(
-          "[KYC Status] Fetching KYC status for account:",
-          accountData.id
-        );
-        const kycResponse = await fetch(
-          `http://localhost:3001/account/${accountData.id}/kyc`,
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-              "Content-Type": "application/json",
-            },
-          }
-        );
-
-        console.log("[KYC Status] KYC response status:", kycResponse.status);
-
-        if (!kycResponse.ok) {
-          const responseText = await kycResponse.text();
-          console.error("[KYC Status] KYC Error response:", responseText);
-
-          let errorMessage;
-          try {
-            const errorData = JSON.parse(responseText);
-            errorMessage = errorData.message || "Failed to fetch KYC status";
-          } catch (e) {
-            console.error("[KYC Status] Error parsing JSON:", e);
-            errorMessage = `Failed to fetch KYC status (${kycResponse.status})`;
-          }
-
-          throw new Error(errorMessage);
-        }
-
-        const kycData = await kycResponse.json();
-        console.log("[KYC Status] KYC data:", kycData);
-
-        setStatus(kycData);
-        setError(null);
+        await fetchKycStatus(token, alpacaId);
       } catch (err) {
         console.error("[KYC Status] Error:", err);
         setError(
@@ -133,8 +82,45 @@ export function KycStatus() {
       }
     };
 
+    const fetchKycStatus = async (token: string, alpacaId: string) => {
+      console.log("[KYC Status] Fetching KYC status for account:", alpacaId);
+      const kycResponse = await fetch(
+        `http://localhost:3001/account/${alpacaId}/kyc`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
+        }
+      );
+
+      console.log("[KYC Status] KYC response status:", kycResponse.status);
+
+      if (!kycResponse.ok) {
+        const responseText = await kycResponse.text();
+        console.error("[KYC Status] KYC Error response:", responseText);
+
+        let errorMessage;
+        try {
+          const errorData = JSON.parse(responseText);
+          errorMessage = errorData.message || "Failed to fetch KYC status";
+        } catch (e) {
+          console.error("[KYC Status] Error parsing JSON:", e);
+          errorMessage = `Failed to fetch KYC status (${kycResponse.status})`;
+        }
+
+        throw new Error(errorMessage);
+      }
+
+      const kycData = await kycResponse.json();
+      console.log("[KYC Status] KYC data:", kycData);
+
+      setStatus(kycData);
+      setError(null);
+    };
+
     fetchStatus();
-  }, [getToken, isAuthenticated, loading]);
+  }, [getToken, fetchAlpacaId]);
 
   if (error) {
     return (
