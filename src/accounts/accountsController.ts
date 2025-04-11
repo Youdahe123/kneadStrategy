@@ -1,4 +1,4 @@
-import { Route, Controller, Post, Get, Body, Path, Tags } from "tsoa";
+import { Route, Controller, Post, Get, Body, Tags } from "tsoa";
 import { Account, AccountDetails } from "./accountsModel";
 import { Asset } from "../assets/assetsModel";
 import {
