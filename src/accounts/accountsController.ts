@@ -1,4 +1,4 @@
-import { Route, Controller, Post, Get, Body, Tags } from "tsoa";
+import { Route, Controller, Post, Get, Body, Tags, Path } from "tsoa";
 import { Account, AccountDetails } from "./accountsModel";
 import { Asset } from "../assets/assetsModel";
 import {
@@ -12,14 +12,14 @@ import {
 export class AccountsController extends Controller {
   @Post("/createAccount")
   public async createAccount(
-    @Body() createAccountRequestBody: AccountCreationParams,
+    @Body() createAccountRequestBody: AccountCreationParams
   ): Promise<Account> {
     return new AccountsService().createAccount(createAccountRequestBody);
   }
 
   @Post("/closeAccount")
   public async closeAccount(
-    @Body() closeAccountRequestBody: AccountClosingParams,
+    @Body() closeAccountRequestBody: AccountClosingParams
   ): Promise<Account> {
     return new AccountsService().closeAccount(closeAccountRequestBody);
   }
