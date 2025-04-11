@@ -1,10 +1,10 @@
 import { useState, useEffect } from "react";
-import { useAuth } from "@/features/auth";
+import { useAuth0 } from "@auth0/auth0-react";
 import { ProfileFormData } from "../types/AccountTypes";
 import { accountService } from "../services/accountService";
 
 export const useAccountSettings = () => {
-  const { currentUser } = useAuth();
+  const { user } = useAuth0();
 
   const [profileData, setProfileData] = useState<ProfileFormData>({
     displayName: "",
@@ -19,17 +19,15 @@ export const useAccountSettings = () => {
 
   // Initialize profile data from current user
   useEffect(() => {
-    if (currentUser) {
-      const displayName = currentUser.displayName || "";
-
+    if (user) {
       setProfileData({
-        displayName: displayName,
-        email: currentUser.email || "",
-        phoneNumber: currentUser.phoneNumber || "",
+        displayName: user.name || "",
+        email: user.email || "",
+        phoneNumber: user.phone_number || "",
         bio: profileData.bio,
       });
     }
-  }, [currentUser]);
+  }, [user]);
 
   const updateProfileData = (field: keyof ProfileFormData, value: string) => {
     setProfileData((prev) => ({
@@ -54,7 +52,7 @@ export const useAccountSettings = () => {
     setError(null);
 
     try {
-      await accountService.updateUserProfile(data.displayName);
+      await accountService.updateUserProfile(user, data.displayName);
       setProfileData(data);
       setSuccess(true);
 
@@ -62,9 +60,13 @@ export const useAccountSettings = () => {
       setTimeout(() => {
         setSuccess(false);
       }, 3000);
-    } catch (err: any) {
+    } catch (err) {
       console.error("Error updating user profile:", err);
-      setError(err.message || "An error occurred. Please try again later");
+      setError(
+        err instanceof Error
+          ? err.message
+          : "An error occurred. Please try again later"
+      );
     } finally {
       setIsLoading(false);
     }

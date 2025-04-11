@@ -18,11 +18,17 @@ export const Auth0ProviderWithNavigate = ({ children }: Auth0ProviderProps) => {
 
   const onRedirectCallback = (appState: AppState | undefined) => {
     console.log("Auth0 callback received", { appState });
-    navigate({ to: appState?.returnTo || "/dashboard" });
+    const returnTo = appState?.returnTo || "/dashboard";
+    console.log("Redirecting to:", returnTo);
+    navigate({ to: returnTo });
   };
 
   return (
-    <Auth0Provider {...auth0Config} onRedirectCallback={onRedirectCallback}>
+    <Auth0Provider
+      {...auth0Config}
+      onRedirectCallback={onRedirectCallback}
+      cacheLocation="localstorage"
+    >
       {children}
     </Auth0Provider>
   );

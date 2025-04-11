@@ -1,26 +1,28 @@
-import { useEffect } from "react";
-import { useNavigate } from "@tanstack/react-router";
 import { useAuth0 } from "@auth0/auth0-react";
+import { useEffect } from "react";
 
 interface ProtectedRouteProps {
   children: React.ReactNode;
 }
 
-const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
-  const { isAuthenticated, isLoading } = useAuth0();
-  const navigate = useNavigate();
+export function ProtectedRoute({ children }: ProtectedRouteProps) {
+  const { isAuthenticated, isLoading, loginWithRedirect } = useAuth0();
 
   useEffect(() => {
     if (!isLoading && !isAuthenticated) {
-      navigate({ to: "/login" });
+      loginWithRedirect({
+        appState: { returnTo: window.location.pathname },
+      });
     }
-  }, [isAuthenticated, isLoading, navigate]);
+  }, [isLoading, isAuthenticated, loginWithRedirect]);
 
   if (isLoading) {
     return <div>Loading...</div>;
   }
 
-  return isAuthenticated ? <>{children}</> : null;
-};
+  if (!isAuthenticated) {
+    return null; // The redirect will happen in the useEffect
+  }
 
-export default ProtectedRoute;
+  return <>{children}</>;
+}

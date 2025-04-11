@@ -1,66 +1,69 @@
-import { useEffect, useState } from "react";
-import { useNavigate } from "@tanstack/react-router";
-import { KycStatus as KycStatusType } from "@/types/kyc";
-import { KycPending } from "./KycPending";
-import { KycForm } from "./KycForm";
+// import { useEffect, useState } from "react";
+// import { useNavigate } from "@tanstack/react-router";
+// import { KycStatus } from "./KycStatus";
+// import { KycPending } from "./KycPending";
 
 interface Props {
   children: React.ReactNode;
 }
 
 export function KycGuard({ children }: Props) {
-  const [kycStatus, setKycStatus] = useState<KycStatusType | null>(null);
-  const [loading, setLoading] = useState(true);
-  const navigate = useNavigate();
+  // const [kycStatus, setKycStatus] = useState<string>("loading");
+  // const [error, setError] = useState<string | null>(null);
+  // const navigate = useNavigate();
 
-  useEffect(() => {
-    const checkKycStatus = async () => {
-      try {
-        const response = await fetch(
-          "http://localhost:3001/account/kycStatus",
-          {
-            headers: {
-              Authorization: `Bearer ${localStorage.getItem("token")}`,
-            },
-          }
-        );
+  // useEffect(() => {
+  //   const checkKycStatus = async () => {
+  //     try {
+  //       const response = await fetch("http://localhost:3001/kyc/status", {
+  //         headers: {
+  //           Authorization: `Bearer ${localStorage.getItem("token")}`,
+  //         },
+  //       });
 
-        if (!response.ok) {
-          throw new Error("Failed to fetch KYC status");
-        }
+  //       if (!response.ok) {
+  //         throw new Error("Failed to fetch KYC status");
+  //       }
 
-        const data = await response.json();
-        setKycStatus(data.kyc_status);
-      } catch (error) {
-        console.error("Failed to fetch KYC status:", error);
-        navigate({ to: "/login" });
-      } finally {
-        setLoading(false);
-      }
-    };
+  //       const data = await response.json();
+  //       setKycStatus(data.status);
 
-    checkKycStatus();
-  }, [navigate]);
+  //       // If KYC is not verified, redirect to KYC page
+  //       if (data.status !== "pass") {
+  //         navigate({ to: "/kyc" });
+  //       }
+  //     } catch (err) {
+  //       console.error(err);
+  //       setError("Failed to verify KYC status. Please try again later.");
+  //     }
+  //   };
 
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center min-h-screen">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
-      </div>
-    );
-  }
+  //   checkKycStatus();
+  // }, [navigate]);
 
-  if (!kycStatus) {
-    return <KycForm />;
-  }
+  // if (error) {
+  //   return (
+  //     <div className="container mx-auto py-8">
+  //       <div className="text-red-500">{error}</div>
+  //     </div>
+  //   );
+  // }
 
-  if (kycStatus === "pending") {
-    return <KycPending />;
-  }
+  // if (kycStatus === "loading") {
+  //   return (
+  //     <div className="container mx-auto py-8">
+  //       <div>Loading KYC status...</div>
+  //     </div>
+  //   );
+  // }
 
-  if (kycStatus === "rejected") {
-    return <KycForm />;
-  }
+  // if (kycStatus === "pending" || kycStatus === "submitted") {
+  //   return <KycPending />;
+  // }
+
+  // if (kycStatus === "not_started" || kycStatus === "rejected") {
+  //   return <KycStatus />;
+  // }
 
   return <>{children}</>;
 }

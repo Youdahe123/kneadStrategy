@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import AppSidebar from "@/components/layouts/sidebar";
 import Navbar from "@/components/layouts/navbar";
 import { SidebarProvider } from "@/components/ui/sidebar";
-import ProtectedRoute from "@/features/auth/components/ProtectedRoute";
+import { ProtectedRoute } from "@/features/auth/components/ProtectedRoute";
 import { KycGuard } from "@/components/kyc/KycGuard";
 
 export const Route = createFileRoute("/dashboard")({

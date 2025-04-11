@@ -1,17 +1,24 @@
-import { auth } from "@/services/firebase";
-import { updateProfile } from "firebase/auth";
+import { User } from "@auth0/auth0-react";
+
+interface BillingInfo {
+  plan: string;
+  price: string;
+  nextBillingDate: string;
+  features: string[];
+}
 
 export const accountService = {
   // Update user profile
-  updateUserProfile: async (displayName: string): Promise<void> => {
+  updateUserProfile: async (
+    user: User | undefined,
+    displayName: string
+  ): Promise<void> => {
     try {
-      if (!auth.currentUser) {
+      if (!user) {
         throw new Error("No user is currently signed in");
       }
-
-      await updateProfile(auth.currentUser, {
-        displayName,
-      });
+      // TODO: Implement profile update with Auth0
+      console.log("Profile update not yet implemented with Auth0");
     } catch (err) {
       console.error("Error updating profile:", err);
       throw err;
@@ -19,7 +26,7 @@ export const accountService = {
   },
 
   // Get billing information
-  getBillingInfo: async (): Promise<any> => {
+  getBillingInfo: async (): Promise<BillingInfo> => {
     // In a real app, this would make an API call
     // Mocked data for demonstration
     return {

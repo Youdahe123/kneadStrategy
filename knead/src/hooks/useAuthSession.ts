@@ -1,6 +1,6 @@
-import { useAuth0 } from '@auth0/auth0-react';
-import { useCallback, useEffect, useMemo, useState, useRef } from 'react';
-import { AuthService, AuthServiceConfig } from '../services/AuthService';
+import { useAuth0 } from "@auth0/auth0-react";
+import { useCallback, useEffect, useState, useRef } from "react";
+import { AuthService, AuthServiceConfig } from "../services/AuthService";
 
 export interface UseAuthSessionOptions extends Partial<AuthServiceConfig> {
   autoVerify?: boolean;
@@ -13,11 +13,12 @@ export interface AuthSessionState {
 }
 
 export function useAuthSession(options: UseAuthSessionOptions = {}) {
-  const { getAccessTokenSilently, getIdTokenClaims, isAuthenticated } = useAuth0();
+  const { getAccessTokenSilently, getIdTokenClaims, isAuthenticated, user } =
+    useAuth0();
   const [state, setState] = useState<AuthSessionState>({
     isVerifying: false,
     error: null,
-    alpacaId: undefined
+    alpacaId: undefined,
   });
 
   // Use useRef to keep a stable reference to the service instance
@@ -28,8 +29,11 @@ export function useAuthSession(options: UseAuthSessionOptions = {}) {
   const authService = authServiceRef.current;
 
   const verifyOrSetup = useCallback(async () => {
-    if (!isAuthenticated) {
-      setState(prev => ({ ...prev, error: new Error('Not authenticated') }));
+    if (!user?.email) {
+      setState((prev) => ({
+        ...prev,
+        error: new Error("No user email found"),
+      }));
       return false;
     }
 
@@ -38,52 +42,65 @@ export function useAuthSession(options: UseAuthSessionOptions = {}) {
       return false;
     }
 
-    setState(prev => ({ ...prev, isVerifying: true, error: null }));
+    setState((prev) => ({ ...prev, isVerifying: true, error: null }));
 
     try {
-      // Get fresh token
-      const token = await authService.getToken(getAccessTokenSilently);
-      
-      // Try to fetch alpaca ID
-      let result = await authService.fetchAlpacaId(token);
-      
-      // If not found or unauthorized, try remapping
-      if (!result.success) {
-        const claims = await getIdTokenClaims();
-        if (!claims?.email) {
-          throw new Error('Unable to verify identity');
-        }
+      // Get the Auth0 token
+      const token = await getAccessTokenSilently();
 
-        result = await authService.remapTokenToAlpaca(token, claims.email);
-        if (!result.success) {
-          throw new Error('Failed to setup account');
-        }
+      // Check if we already have an Alpaca ID mapped to this token
+      const { success: hasAlpacaId, alpacaId } =
+        await authService.fetchAlpacaId(token);
+
+      if (hasAlpacaId && alpacaId) {
+        setState((prev) => ({
+          ...prev,
+          isVerifying: false,
+          alpacaId: alpacaId,
+        }));
+        return true;
       }
 
-      setState(prev => ({
+      // If no Alpaca ID is mapped, create a new mapping
+      const { success } = await authService.remapTokenToAlpaca(
+        token,
+        user.email
+      );
+      if (!success) {
+        throw new Error("Failed to setup account");
+      }
+
+      setState((prev) => ({
         ...prev,
         isVerifying: false,
-        alpacaId: result.alpacaId
+        alpacaId: alpacaId,
       }));
 
       return true;
     } catch (error) {
       authService.clearToken();
-      setState(prev => ({
+      setState((prev) => ({
         ...prev,
         isVerifying: false,
-        error: error as Error
+        error: error as Error,
       }));
       return false;
     }
-  }, [authService, getAccessTokenSilently, getIdTokenClaims, isAuthenticated, state.isVerifying]);
+  }, [
+    authService,
+    getAccessTokenSilently,
+    getIdTokenClaims,
+    isAuthenticated,
+    state.isVerifying,
+    user,
+  ]);
 
   // Expose service methods wrapped with state management
   const getToken = useCallback(async () => {
     try {
       return await authService.getToken(getAccessTokenSilently);
     } catch (error) {
-      setState(prev => ({ ...prev, error: error as Error }));
+      setState((prev) => ({ ...prev, error: error as Error }));
       throw error;
     }
   }, [authService, getAccessTokenSilently]);
@@ -93,27 +110,27 @@ export function useAuthSession(options: UseAuthSessionOptions = {}) {
       const token = await getToken();
       const result = await authService.fetchAlpacaId(token);
       if (result.success) {
-        setState(prev => ({ ...prev, alpacaId: result.alpacaId }));
+        setState((prev) => ({ ...prev, alpacaId: result.alpacaId }));
       }
       return result;
     } catch (error) {
-      setState(prev => ({ ...prev, error: error as Error }));
+      setState((prev) => ({ ...prev, error: error as Error }));
       throw error;
     }
   }, [authService, getToken]);
 
-  // Auto-verify on mount if enabled and authenticated
+  // Auto-verify on mount if enabled
   useEffect(() => {
-    if (options.autoVerify && isAuthenticated && !state.alpacaId && !state.error) {
+    if (options.autoVerify && user) {
       verifyOrSetup().catch(console.error);
     }
-  }, [isAuthenticated, options.autoVerify, state.alpacaId, state.error, verifyOrSetup]);
+  }, [options.autoVerify, user, verifyOrSetup]);
 
   return {
     ...state,
     getToken,
     fetchAlpacaId,
     verifyOrSetup,
-    getCurrentAlpacaId: () => authService.getCurrentAlpacaId()
+    getCurrentAlpacaId: () => authService.getCurrentAlpacaId(),
   };
-} 
+}

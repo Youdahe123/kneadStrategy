@@ -3,7 +3,15 @@ import { SidebarTrigger } from "@/components/ui/sidebar";
 import { ModeToggle } from "@/components/ui/mode-toggle";
 import MarketStatus from "../ui/market-status";
 import { TestJWT } from "@/components/TestJWT";
-
+import { KycStatus } from "@/components/kyc/KycStatus";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Shield } from "lucide-react";
 
 export default function Navbar() {
   return (
@@ -11,16 +19,32 @@ export default function Navbar() {
       <SidebarTrigger className="cursor-pointer" />
       <div className="flex items-center gap-4">
         <TestJWT />
-        <ModeToggle />
-        <Button variant="ghost" size="sm">
-          Help
-        </Button>
+
+        <Dialog>
+          <DialogTrigger asChild>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="flex items-center gap-2"
+            >
+              <Shield className="h-4 w-4" />
+              KYC Status
+            </Button>
+          </DialogTrigger>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>KYC Verification Status</DialogTitle>
+            </DialogHeader>
+            <KycStatus />
+          </DialogContent>
+        </Dialog>
         <div className="flex items-center gap-4">
           <MarketStatus />
           <Button variant="outline" size="sm">
             New Strategy
           </Button>
         </div>
+        <ModeToggle />
       </div>
     </header>
   );
