@@ -4,6 +4,7 @@ import {
   Agreement,
   Account,
   AccountDetails,
+  CryptoStatusType,
 } from "./accountsModel";
 import { Asset } from "../assets/assetsModel";
 import axios, { AxiosResponse } from "axios";
@@ -111,7 +112,9 @@ export class AccountsService {
     return response.data;
   }
 
-  public async getAccountKYCStatus(account_id: string): Promise<Account> {
+  public async getAccountKYCStatus(
+    account_id: string
+  ): Promise<{ cryptoStatus: CryptoStatusType; kyc_results: Account['kyc_results'] }> {
     try {
       const { keyId, secretKey } = this.alpacaClient.getCredentials();
       
@@ -125,8 +128,14 @@ export class AccountsService {
         },
       );
 
-      console.log("Account KYC Status:", response.data);
-      return response.data;
+      // Extract only the required fields
+      const kycStatus = {
+        cryptoStatus: response.data.cryptoStatus,
+        kyc_results: response.data.kyc_results
+      };
+
+      console.log("Account KYC Status:", kycStatus);
+      return kycStatus;
     } catch (error: any) {
       console.error(
         "Alpaca API Error:",
