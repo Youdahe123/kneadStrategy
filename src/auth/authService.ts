@@ -15,7 +15,7 @@ export interface AuthCheckOrCreateMessage {
 
 export interface StoreTokenRequestBody {
   token: string;
-  alpacaId: string | null;
+  alpacaId: string;
 }
 
 export type StoreTokenMessage = Partial<AuthCheckOrCreateMessage> & {
@@ -45,7 +45,7 @@ export class AuthService {
   private redisService = RedisService.getInstance();
 
   async checkOrCreate(
-    checkOrCreateRequestBody: CheckOrCreateRequestBody
+    checkOrCreateRequestBody: CheckOrCreateRequestBody,
   ): Promise<AuthCheckOrCreateMessage> {
     const { email } = checkOrCreateRequestBody;
 
@@ -56,7 +56,7 @@ export class AuthService {
         // Check if user exists
         const [rows] = (await connection.execute(
           "SELECT username, alpaca_id FROM users WHERE username = ?",
-          [email]
+          [email],
         )) as [any[], any];
 
         if (rows.length > 0) {
@@ -71,7 +71,7 @@ export class AuthService {
         // User doesn't exist, create new user with just email until we can get KYC approval from Alpaca and insert their alpaca_id
         const [result] = (await connection.execute(
           "INSERT INTO users (username) VALUES (?)",
-          [email]
+          [email],
         )) as [any, any];
 
         console.log("New user created:", email);
@@ -94,14 +94,14 @@ export class AuthService {
   }
 
   async storeToken(
-    storeTokenRequestBody: StoreTokenRequestBody
+    storeTokenRequestBody: StoreTokenRequestBody,
   ): Promise<StoreTokenMessage> {
     const { token, alpacaId } = storeTokenRequestBody;
 
-    if (!token) {
+    if (!token || !alpacaId) {
       return {
         success: false,
-        message: "Token is required",
+        message: "Token and alpacaId are required",
         ttl: 0,
       };
     }
@@ -111,12 +111,10 @@ export class AuthService {
       const decodedToken = jwt.decode(token);
       console.log(
         "[Debug] Token contents:",
-        JSON.stringify(decodedToken, null, 2)
+        JSON.stringify(decodedToken, null, 2),
       );
 
-      if (alpacaId) {
-        await this.redisService.storeTokenMapping(token, alpacaId);
-      }
+      await this.redisService.storeTokenMapping(token, alpacaId);
 
       return {
         success: true,
@@ -134,7 +132,7 @@ export class AuthService {
   }
 
   async createOldTokenMapping(
-    createOldTokenMappingRequestBody: CreateOldTokenMappingRequestBody
+    createOldTokenMappingRequestBody: CreateOldTokenMappingRequestBody,
   ): Promise<CreateOldTokenMappingMessage> {
     const { token } = createOldTokenMappingRequestBody;
 
@@ -162,7 +160,7 @@ export class AuthService {
   }
 
   async removeToken(
-    removeTokenRequestBody: RemoveTokenRequestBody
+    removeTokenRequestBody: RemoveTokenRequestBody,
   ): Promise<RemoveTokenMessage> {
     const { token } = removeTokenRequestBody;
 
@@ -191,7 +189,7 @@ export class AuthService {
   }
 
   async getAlpacaId(
-    getAlpacaIdRequestAuthHeader: string
+    getAlpacaIdRequestAuthHeader: string,
   ): Promise<GetAlpacaIdMessage> {
     const authHeader = getAlpacaIdRequestAuthHeader;
 
@@ -229,7 +227,7 @@ export class AuthService {
 
         console.log(
           "[DEBUG] Attempting permanent user mapping lookup for email:",
-          email
+          email,
         );
 
         // Try to get alpaca_id from permanent user mapping first
@@ -248,7 +246,7 @@ export class AuthService {
             // Look up user by email
             const [users] = (await connection.execute(
               "SELECT username, alpaca_id FROM users WHERE username = ?",
-              [email]
+              [email],
             )) as [any[], any];
 
             if (users.length > 0 && users[0].alpaca_id) {
@@ -263,7 +261,7 @@ export class AuthService {
                 await this.redisService.storeTokenMapping(
                   token,
                   alpacaId,
-                  email
+                  email,
                 );
                 console.log("[DEBUG] Stored new mappings in Redis");
               }
@@ -278,7 +276,7 @@ export class AuthService {
           if (alpacaId) {
             await this.redisService.storeTokenMapping(token, alpacaId);
             console.log(
-              "[DEBUG] Stored token mapping from permanent user mapping"
+              "[DEBUG] Stored token mapping from permanent user mapping",
             );
           }
         }
