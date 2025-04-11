@@ -207,7 +207,7 @@ export function KycStatus() {
       icon: CircleX,
       title: "KYC Rejected",
       description:
-        status.kyc_results.additional_information ||
+        (status.kyc_results?.additional_information) ||
         "Your KYC verification was rejected. Please submit again with correct information.",
       color: "text-red-500",
     },
