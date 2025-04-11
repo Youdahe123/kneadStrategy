@@ -17,7 +17,7 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
   }, [isLoading, isAuthenticated, loginWithRedirect]);
 
   if (isLoading) {
-    return <div>Loading...</div>;
+    return;
   }
 
   if (!isAuthenticated) {
