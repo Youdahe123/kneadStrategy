@@ -1,15 +1,15 @@
-import React from 'react';
-import { useNavigate } from '@tanstack/react-router';
-import { useAuth0 } from '@auth0/auth0-react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { useEffect } from "react";
+import { useNavigate } from "@tanstack/react-router";
+import { useAuth0 } from "@auth0/auth0-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const Callback = () => {
   const navigate = useNavigate();
   const { isAuthenticated, isLoading } = useAuth0();
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (!isLoading && isAuthenticated) {
-      navigate({ to: '/dashboard' });
+      navigate({ to: "/dashboard" });
     }
   }, [isLoading, isAuthenticated, navigate]);
 
@@ -31,4 +31,4 @@ const Callback = () => {
   return null;
 };
 
-export default Callback; 
+export default Callback;

@@ -1,6 +1,6 @@
 import { AlertCircle } from "lucide-react";
 import { useState } from "react";
-import { useAuthSession } from "@/hooks/useAuthSession";
+import { useAuthSession } from "@/features/auth/hooks/useAuthSession";
 import { toast } from "sonner";
 import {
   Card,

@@ -1,6 +1,9 @@
 import { useAuth0 } from "@auth0/auth0-react";
 import { useCallback, useEffect, useState, useRef } from "react";
-import { AuthService, AuthServiceConfig } from "../services/AuthService";
+import {
+  AuthService,
+  AuthServiceConfig,
+} from "@/features/auth/services/authService";
 
 export interface UseAuthSessionOptions extends Partial<AuthServiceConfig> {
   autoVerify?: boolean;
@@ -22,7 +25,7 @@ export function useAuthSession(options: UseAuthSessionOptions = {}) {
   });
 
   // Use useRef to keep a stable reference to the service instance
-  const authServiceRef = useRef<AuthService>();
+  const authServiceRef = useRef<AuthService>(new AuthService(options));
   if (!authServiceRef.current) {
     authServiceRef.current = new AuthService(options);
   }

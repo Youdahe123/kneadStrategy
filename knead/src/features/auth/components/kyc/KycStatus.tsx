@@ -8,7 +8,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { useAuth } from "@/hooks/useAuth0";
+import { useAuth } from "@/features/auth";
 import { AccountStatusType } from "@/types/account";
 
 interface KycStatusResponse {
@@ -64,7 +64,7 @@ export function KycStatus() {
         );
 
         if (!accountResponse.ok) {
-          const responseText = await accountResponse.text();
+          const responseText = await accountResponse.json();
           console.error("[KYC Status] Error response:", responseText);
 
           let errorMessage;
@@ -73,6 +73,7 @@ export function KycStatus() {
             errorMessage =
               errorData.message || "Failed to fetch account details";
           } catch (e) {
+            console.error("[KYC Status] Error parsing JSON:", e);
             errorMessage = `Failed to fetch account details (${accountResponse.status})`;
           }
 
@@ -112,6 +113,7 @@ export function KycStatus() {
             const errorData = JSON.parse(responseText);
             errorMessage = errorData.message || "Failed to fetch KYC status";
           } catch (e) {
+            console.error("[KYC Status] Error parsing JSON:", e);
             errorMessage = `Failed to fetch KYC status (${kycResponse.status})`;
           }
 

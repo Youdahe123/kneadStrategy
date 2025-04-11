@@ -5,3 +5,6 @@ export { ProtectedRoute } from "./components/ProtectedRoute";
 export { default as Legal } from "./components/legal/Terms";
 export { default as PrivacyPolicy } from "./components/legal/PrivacyPolicy";
 export { default as ForgotPassword } from "./components/ForgotPassword";
+
+export { useAuthSession } from "./hooks/useAuthSession";
+export { useAuth } from "./hooks/useAuth0";

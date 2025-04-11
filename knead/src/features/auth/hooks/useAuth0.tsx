@@ -14,34 +14,14 @@ export const useAuth = () => {
   } = useAuth0();
   const navigate = useNavigate();
 
-  // Log initial mount and Auth0 state
   useEffect(() => {
-    console.log("[Auth Hook] Initial mount with state:", {
-      isAuthenticated,
-      isLoading,
-      hasUser: !!user,
-      userEmail: user?.email,
-      hasError: !!error,
-    });
-  }, []);
-
-  useEffect(() => {
-    console.log("[Auth Hook] Auth state changed:", {
-      isAuthenticated,
-      isLoading,
-      hasUser: !!user,
-      userEmail: user?.email,
-      hasError: !!error,
-    });
     if (!isLoading && !isAuthenticated) {
-      console.log("[Auth Hook] Redirecting to login page");
       navigate({ to: "/login" });
     }
   }, [isAuthenticated, isLoading, navigate, user, error]);
 
   const signIn = async () => {
     try {
-      console.log("[Auth Hook] Initiating sign in...");
       await loginWithRedirect();
     } catch (err) {
       console.error("[Auth Hook] Error logging in:", err);
@@ -51,7 +31,6 @@ export const useAuth = () => {
 
   const logOut = async () => {
     try {
-      console.log("[Auth Hook] Initiating logout...");
       await logout({ logoutParams: { returnTo: window.location.origin } });
       navigate({ to: "/login" });
     } catch (err) {
@@ -62,7 +41,6 @@ export const useAuth = () => {
 
   const getToken = async () => {
     try {
-      console.log("[Auth Hook] Getting access token...");
       return await getAccessTokenSilently();
     } catch (err) {
       console.error("[Auth Hook] Error getting token:", err);
@@ -70,26 +48,14 @@ export const useAuth = () => {
     }
   };
 
-  // Check or create user in database when authenticated
   useEffect(() => {
     const handleUserAuth = async () => {
-      console.log("[Auth Hook] handleUserAuth triggered:", {
-        isAuthenticated,
-        isLoading,
-        hasUser: !!user,
-        userEmail: user?.email,
-        hasError: !!error,
-      });
-
       if (!isAuthenticated || !user?.email) {
-        console.log("[Auth Hook] Not authenticated or no user email");
         return;
       }
 
       try {
-        console.log("[Auth Hook] Getting access token...");
         const token = await getAccessTokenSilently();
-        console.log("[Auth Hook] Got access token");
 
         const response = await fetch(
           "http://localhost:3001/auth/check-or-create",
@@ -116,7 +82,6 @@ export const useAuth = () => {
         }
 
         const data = await response.json();
-        console.log("[Auth Hook] Check/create response:", data);
 
         if (!data.success) {
           console.error(
@@ -155,7 +120,6 @@ export const useAuth = () => {
         }
 
         const storeData = await storeResponse.json();
-        console.log("[Auth Hook] Store token response:", storeData);
 
         if (!storeData.success) {
           console.error(
@@ -164,8 +128,6 @@ export const useAuth = () => {
           );
           throw new Error(storeData.message || "Failed to store token mapping");
         }
-
-        console.log("[Auth Hook] Authentication flow completed successfully");
       } catch (error) {
         console.error("[Auth Hook] Error in handleUserAuth:", error);
         throw error;

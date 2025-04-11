@@ -17,9 +17,7 @@ export const Auth0ProviderWithNavigate = ({ children }: Auth0ProviderProps) => {
   const navigate = useNavigate();
 
   const onRedirectCallback = (appState: AppState | undefined) => {
-    console.log("Auth0 callback received", { appState });
     const returnTo = appState?.returnTo || "/dashboard";
-    console.log("Redirecting to:", returnTo);
     navigate({ to: returnTo });
   };
 

@@ -4,7 +4,7 @@ import AppSidebar from "@/components/layouts/sidebar";
 import Navbar from "@/components/layouts/navbar";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { ProtectedRoute } from "@/features/auth/components/ProtectedRoute";
-import { KycGuard } from "@/components/kyc/KycGuard";
+import { KycGuard } from "@/features/auth/components/kyc/KycGuard";
 
 export const Route = createFileRoute("/dashboard")({
   component: DashboardLayout,

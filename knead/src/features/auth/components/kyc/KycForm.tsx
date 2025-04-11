@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -131,6 +131,7 @@ export default function KycForm() {
   const [currentStep, setCurrentStep] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const progressRef = useRef<HTMLDivElement>(undefined!);
   const navigate = useNavigate();
   const { user } = useAuth0();
 
@@ -368,6 +369,7 @@ export default function KycForm() {
         </CardDescription>
         <div className="mt-4">
           <Progress
+            ref={progressRef}
             value={(currentStep + 1) * (100 / steps.length)}
             className="h-2"
           />

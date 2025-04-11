@@ -3,13 +3,14 @@ import { SidebarTrigger } from "@/components/ui/sidebar";
 import { ModeToggle } from "@/components/ui/mode-toggle";
 import MarketStatus from "../ui/market-status";
 import { TestJWT } from "@/components/TestJWT";
-import { KycStatus } from "@/components/kyc/KycStatus";
+import { KycStatus } from "@/features/auth/components/kyc/KycStatus";
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
+  DialogDescription,
 } from "@/components/ui/dialog";
 import { Shield } from "lucide-react";
 
@@ -34,6 +35,10 @@ export default function Navbar() {
           <DialogContent>
             <DialogHeader>
               <DialogTitle>KYC Verification Status</DialogTitle>
+              <DialogDescription>
+                View your current KYC verification status and any pending
+                requirements.
+              </DialogDescription>
             </DialogHeader>
             <KycStatus />
           </DialogContent>

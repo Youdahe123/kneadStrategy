@@ -1,4 +1,4 @@
-import { useAuthSession } from "../hooks/useAuthSession";
+import { useAuthSession } from "../features/auth/hooks/useAuthSession";
 
 export const TestJWT = () => {
   const { isVerifying, error, verifyOrSetup } = useAuthSession({

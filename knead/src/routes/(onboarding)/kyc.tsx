@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import KycForm from "@/components/kyc/KycForm";
-import { KycStatus } from "@/components/kyc/KycStatus";
+import KycForm from "@/features/auth/components/kyc/KycForm";
+import { KycStatus } from "@/features/auth/components/kyc/KycStatus";
 import { ProtectedRoute } from "@/features/auth/components/ProtectedRoute";
 
 export const Route = createFileRoute("/(onboarding)/kyc")({
