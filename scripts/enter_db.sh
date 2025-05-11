@@ -17,11 +17,11 @@ docker exec -it $(docker ps --filter "name=engine_mariadb" --format "{{.ID}}") \
 
 # the table schema:
 
-### CREATE TABLE users (
+## CREATE TABLE users (
 #  id INT AUTO_INCREMENT PRIMARY KEY,
 #  username VARCHAR(50) UNIQUE NOT NULL,
 #  alpaca_id CHAR(36) UNIQUE NULL
-#);
+# );
 ###
 
 

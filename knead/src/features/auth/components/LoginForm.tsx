@@ -4,7 +4,7 @@ import { AlertCircle } from "lucide-react";
 import { FcGoogle } from "react-icons/fc";
 import { FaChartLine, FaRocket, FaShieldAlt } from "react-icons/fa";
 
-import { useAuth } from "@/hooks/useAuth0";
+import { useAuth0 } from "@auth0/auth0-react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -22,7 +22,7 @@ export default function LoginForm() {
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
   const routerState = useRouterState();
-  const { signIn } = useAuth();
+  const { loginWithRedirect } = useAuth0();
 
   const from =
     routerState.location.state && "from" in routerState.location.state
@@ -33,7 +33,7 @@ export default function LoginForm() {
     e.preventDefault();
     setIsLoading(true);
     try {
-      await signIn();
+      await loginWithRedirect();
       setError("");
       navigate({ to: from, replace: true });
     } catch (err) {

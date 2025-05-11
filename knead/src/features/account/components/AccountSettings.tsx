@@ -1,9 +1,9 @@
 import { AlertCircle, CheckCircle2 } from "lucide-react";
+import { useAuth0 } from "@auth0/auth0-react";
 
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { useAuth } from "@/features/auth";
 
 import { useAccountSettings } from "@/features/account/hooks/useAccountSettings";
 
@@ -13,7 +13,7 @@ import Notifications from "./Notifications";
 import Security from "./Security";
 
 export default function AccountSettings() {
-  const { currentUser, refreshUser } = useAuth();
+  const { user } = useAuth0();
   const {
     profileData,
     handleInputChange,
@@ -25,7 +25,6 @@ export default function AccountSettings() {
 
   const handleSaveChanges = async () => {
     await updateProfile(profileData);
-    refreshUser();
   };
 
   return (
@@ -96,7 +95,7 @@ export default function AccountSettings() {
           <div className="w-full min-w-0">
             <TabsContent value="profile">
               <ProfileForm
-                currentUser={currentUser}
+                currentUser={user}
                 formData={profileData}
                 onChange={handleInputChange}
                 isLoading={isLoading}
