@@ -1,6 +1,6 @@
 export interface Contact {
   email_address: string;
-  phone_number: string; // should include the country code, format: “+15555555555”
+  phone_number: string; // should include the country code, format: "+15555555555"
   street_address: string[]; //The user's street address. If multiple lines in address, pass in as additional array elements. Maximum of 3 objects in array
   unit: string; //The specific apartment number if applicable
   city: string;
@@ -85,7 +85,7 @@ enum AccountStatusType {
   ACCOUNT_CLOSED = "ACCOUNT_CLOSED",
 }
 
-enum CryptoStatusType {
+export enum CryptoStatusType {
   INACTIVE = "INACTIVE",
   ONBOARDING = "ONBOARDING",
   SUBMITTED = "SUBMITTED",

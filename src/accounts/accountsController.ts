@@ -1,5 +1,5 @@
-import { Route, Controller, Post, Get, Body, Tags, Path } from "tsoa";
-import { Account, AccountDetails } from "./accountsModel";
+import { Route, Controller, Post, Get, Body, Path, Tags } from "tsoa";
+import { Account, AccountDetails, CryptoStatusType } from "./accountsModel";
 import { Asset } from "../assets/assetsModel";
 import {
   AccountsService,
@@ -42,7 +42,7 @@ export class AccountsController extends Controller {
   @Get("/{account_id}/kyc")
   public async getAccountKYCStatus(
     @Path() account_id: string
-  ): Promise<Account> {
+  ): Promise<{ cryptoStatus: CryptoStatusType; kyc_results: Account['kyc_results'] }> {
     return new AccountsService().getAccountKYCStatus(account_id);
   }
 }
