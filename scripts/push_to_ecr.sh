@@ -28,6 +28,8 @@ Note:
   Replace <aws_account_id> with your 12-digit AWS account ID before running.
 '
 
+set -euo pipefail
+
 if [ "$#" -ne 1 ]; then
   echo "Error: Missing image tag argument."
   echo "Usage: ./push-to-ecr.sh <image-tag>"
@@ -35,33 +37,27 @@ if [ "$#" -ne 1 ]; then
 fi
 
 IMAGE_TAG=$1
-AWS_ACCOUNT_ID="<aws_account_id>"
+AWS_ACCOUNT_ID="SET THIS TO YOUR AWS ID "
 AWS_REGION="us-east-1"
 ECR_REPO="knead/backend"
-IMAGE_NAME="knead-backend"
+LOCAL_IMAGE_NAME="engine"
+ECR_IMAGE_URI="$AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/$ECR_REPO:$IMAGE_TAG"
 
-echo "Logging in to AWS ECR..."
-aws ecr get-login-password --region $AWS_REGION | docker login --username AWS --password-stdin $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com
-if [ $? -ne 0 ]; then
-  echo "Failed to login to ECR."
-  exit 1
-fi
+echo "Authenticating Docker to AWS ECR..."
 
-echo "Building Docker image '$IMAGE_NAME'..."
-docker build -t $IMAGE_NAME .
-if [ $? -ne 0 ]; then
-  echo "Docker build failed."
-  exit 1
-fi
+# Disable Docker credential helpers
+export DOCKER_CONFIG=$(mktemp -d)
 
-echo "Tagging image as $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/$ECR_REPO:$IMAGE_TAG"
-docker tag $IMAGE_NAME:latest $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/$ECR_REPO:$IMAGE_TAG
 
-echo "Pushing image to ECR..."
-docker push $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/$ECR_REPO:$IMAGE_TAG
-if [ $? -ne 0 ]; then
-  echo "Docker push failed."
-  exit 1
-fi
+aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin $AWS_ACCOUNT_ID.dkr.ecr.us-east-1.amazonaws.com
 
-echo "Successfully pushed $IMAGE_NAME:$IMAGE_TAG to ECR."
+echo "Building Docker image locally with tag: $LOCAL_IMAGE_NAME:latest ..."
+docker build --no-cache -t "$LOCAL_IMAGE_NAME:latest" .
+
+echo "Tagging local image as $ECR_IMAGE_URI ..."
+docker tag "$LOCAL_IMAGE_NAME:latest" "$ECR_IMAGE_URI"
+
+echo "Pushing image $ECR_IMAGE_URI to ECR..."
+docker push "$ECR_IMAGE_URI"
+
+echo "Success! Image pushed: $ECR_IMAGE_URI"
