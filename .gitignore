@@ -5,3 +5,5 @@
 .DS_Store
 .env
 AWSCLIV2.pkg
+# dotenvx: encrypted .env files are committed, the private keys never are
+.env.keys
